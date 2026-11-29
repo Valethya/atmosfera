@@ -7,7 +7,8 @@
 
 /* MÓVIL */
 :root {
-  --type-hero: 3.75rem;
+  --type-hero: 4.5rem;
+  --hero-star-size: 2rem;
   --type-section-title: 1.875rem;
   --type-item-title: 1.375rem;
   --type-body: 1.125rem;
@@ -22,7 +23,8 @@
 /* TABLET */
 @media (min-width: 760px) and (max-width: 1023px) {
   :root {
-    --type-hero: 6.5rem;
+    --type-hero: 7.5rem;
+    --hero-star-size: 3rem;
     --type-section-title: 3rem;
     --type-item-title: 1.5rem;
     --type-body: 1.125rem;
@@ -38,7 +40,8 @@
 /* ESCRITORIO */
 @media (min-width: 1024px) {
   :root {
-    --type-hero: 9rem;
+    --type-hero: 10rem;
+    --hero-star-size: 4rem;
     --type-section-title: 4rem;
     --type-item-title: 1.875rem;
     --type-body: 1.125rem;
@@ -51,10 +54,21 @@
   }
 }
 
+/* En móviles compactos el nombre completo conserva un tamaño que cabe. */
+@media (max-width: 374px) {
+  :root {
+    --type-hero: 3.75rem;
+    --hero-star-size: 1.5rem;
+  }
+}
+
 /* Identidad y navegación */
 body { font-size: var(--type-body); }
 .hero h1 { font-size: var(--type-hero); }
-.brand-name,
+.hero-title-row .brand-star {
+  width: var(--hero-star-size);
+  height: var(--hero-star-size);
+}
 .section-index,
 .accordion-num,
 .process-num,
