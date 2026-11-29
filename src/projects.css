@@ -1,51 +1,7 @@
 /* A featured website, built from DAM's own artwork and video posters. */
 .projects {
-  --projects-surface-fade: 192px;
   isolation: isolate;
   scroll-margin-top: 0;
-}
-
-/* The same translucent, blurred surface as the navigation menu. */
-.projects::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  top: -64px;
-  bottom: -64px;
-  left: 50%;
-  width: 100vw;
-  transform: translateX(-50%);
-  background: rgba(245, 245, 245, .76);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  /* Feather only the backdrop, preserving sharp text and project imagery. */
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    transparent 0,
-    rgba(0, 0, 0, .156) calc(var(--projects-surface-fade) * .25),
-    rgba(0, 0, 0, .5) calc(var(--projects-surface-fade) * .5),
-    rgba(0, 0, 0, .844) calc(var(--projects-surface-fade) * .75),
-    #000 var(--projects-surface-fade),
-    #000 calc(100% - var(--projects-surface-fade)),
-    rgba(0, 0, 0, .844) calc(100% - var(--projects-surface-fade) * .75),
-    rgba(0, 0, 0, .5) calc(100% - var(--projects-surface-fade) * .5),
-    rgba(0, 0, 0, .156) calc(100% - var(--projects-surface-fade) * .25),
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    transparent 0,
-    rgba(0, 0, 0, .156) calc(var(--projects-surface-fade) * .25),
-    rgba(0, 0, 0, .5) calc(var(--projects-surface-fade) * .5),
-    rgba(0, 0, 0, .844) calc(var(--projects-surface-fade) * .75),
-    #000 var(--projects-surface-fade),
-    #000 calc(100% - var(--projects-surface-fade)),
-    rgba(0, 0, 0, .844) calc(100% - var(--projects-surface-fade) * .75),
-    rgba(0, 0, 0, .5) calc(100% - var(--projects-surface-fade) * .5),
-    rgba(0, 0, 0, .156) calc(100% - var(--projects-surface-fade) * .25),
-    transparent 100%
-  );
-  pointer-events: none;
 }
 
 .featured-project {
@@ -198,4 +154,22 @@
 
 @media (prefers-reduced-motion: reduce) {
   .project-link { transition: none; }
+}
+
+/* Preserve each section's layout inside its shared reading surface. */
+.process > .section-veil,
+.faq > .section-veil,
+.closing > .section-veil {
+  grid-row: 1 / -1;
+  display: grid;
+  grid-template-rows: inherit;
+  gap: inherit;
+  min-width: 0;
+}
+.principle > .section-veil {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
+  flex: 1;
+  min-width: 0;
 }
