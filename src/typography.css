@@ -8,14 +8,15 @@
 /* MÓVIL */
 :root {
   --type-hero: 4.5rem;
-  --hero-star-size: 2rem;
+  --hero-star-size: 2.25rem;
+  --type-kicker: 1.25rem;
   --type-section-title: 1.875rem;
   --type-item-title: 1.375rem;
   --type-body: 1.125rem;
   --type-support: 1rem;
   --type-label: .875rem;
   --type-button: 1rem;
-  --type-claim: 1.625rem;
+  --type-claim: 1.5rem;
   --type-quote: 1.5rem;
   --type-menu: 1.375rem;
 }
@@ -24,14 +25,15 @@
 @media (min-width: 760px) and (max-width: 1023px) {
   :root {
     --type-hero: 7.5rem;
-    --hero-star-size: 3rem;
+    --hero-star-size: 3.5rem;
+    --type-kicker: 1.25rem;
     --type-section-title: 3rem;
     --type-item-title: 1.5rem;
     --type-body: 1.125rem;
     --type-support: 1rem;
     --type-label: .875rem;
     --type-button: 1rem;
-    --type-claim: 1.75rem;
+    --type-claim: 1.625rem;
     --type-quote: 2.25rem;
     --type-menu: 1.625rem;
   }
@@ -41,7 +43,8 @@
 @media (min-width: 1024px) {
   :root {
     --type-hero: 10rem;
-    --hero-star-size: 4rem;
+    --hero-star-size: 4.5rem;
+    --type-kicker: 1.5rem;
     --type-section-title: 4rem;
     --type-item-title: 1.875rem;
     --type-body: 1.125rem;
@@ -58,7 +61,7 @@
 @media (max-width: 374px) {
   :root {
     --type-hero: 3.75rem;
-    --hero-star-size: 1.5rem;
+    --hero-star-size: 1.75rem;
   }
 }
 
@@ -125,7 +128,7 @@ body { font-size: var(--type-body); }
 
 /* La portada conserva su jerarquía y el bloque comercial separado. */
 .hero-bottom .hero-claim { font-size: var(--type-claim); }
-.hero-kicker,
+.hero-kicker { font-size: var(--type-kicker); }
 .hero-bottom small,
 .text-link,
 .closing-coordinates { font-size: var(--type-support); }
