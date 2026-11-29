@@ -13,12 +13,10 @@ function stripLegacyGoogleFontImport() {
       const normalizedId = id.replaceAll('\\', '/');
       if (!normalizedId.endsWith('/src/landing-v2.css')) return null;
 
-      if (!code.includes(legacyGoogleFontImport)) {
-        throw new Error('Expected legacy Bricolage Grotesque Google Fonts import was not found.');
-      }
+      if (!code.includes(legacyGoogleFontImport)) return null;
 
       return {
-        code: code.replace(`${legacyGoogleFontImport}\n\n`, ''),
+        code: code.replace(legacyGoogleFontImport, ''),
         map: null,
       };
     },
