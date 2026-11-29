@@ -1,9 +1,23 @@
 /* A featured website, built from DAM's own artwork and video posters. */
 .projects {
-  background: var(--paper);
-  box-shadow: 0 0 0 100vmax var(--paper);
-  clip-path: inset(0 -100vmax);
+  isolation: isolate;
   scroll-margin-top: 0;
+}
+
+/* The same translucent, blurred surface as the navigation menu. */
+.projects::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  background: rgba(245, 245, 245, .76);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  pointer-events: none;
 }
 
 .featured-project {
@@ -21,24 +35,11 @@
   padding: 0 5% 12% 0;
 }
 
-.project-visual::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: 25% 12% -8% -35%;
-  background:
-    radial-gradient(ellipse at 70% 70%, #075dff 0%, #321049 22%, transparent 50%),
-    radial-gradient(ellipse at 35% 45%, #ff5a00 0%, #e8291f 30%, transparent 65%);
-  filter: blur(30px);
-  opacity: .62;
-  pointer-events: none;
-}
-
 .project-browser {
   overflow: hidden;
   border-radius: 7px;
   background: #222;
-  box-shadow: 0 10px 30px #0002;
+  box-shadow: 0 6px 18px #0001;
 }
 
 .project-browser-bar {
@@ -117,7 +118,7 @@
   border: 2px solid #272727;
   border-radius: 12px;
   background: #080808;
-  box-shadow: 0 8px 18px #0003;
+  box-shadow: 0 5px 12px #0002;
 }
 .project-phone-bar { position: relative; height: 26px; }
 .project-phone-bar .project-preview-menu { width: 12px; right: 8%; top: 7px; }
