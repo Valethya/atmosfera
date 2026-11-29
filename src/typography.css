@@ -61,8 +61,10 @@
 @media (max-width: 374px) {
   :root {
     --type-hero: 3.75rem;
-    --hero-star-size: 1.75rem;
+    --hero-star-size: 2.1875rem;
   }
+
+  .hero-center { left: .75rem; }
 }
 
 /* Identidad y navegación */
