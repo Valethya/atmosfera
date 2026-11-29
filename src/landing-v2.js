@@ -61,13 +61,6 @@ const mobileFrames = [
     blue:   { x: 67, y: 58, sx: 1.06, sy: 1.18, r: 6,   o: .94 },
   },
   {
-    id: 'proyectos',
-    halo:   { x: 24, y: 60, sx: 1.30, sy: 1.10, r: 0, o: .40 },
-    orange: { x: 20, y: 58, sx: 1.10, sy: .90, r: 0, o: .58 },
-    red:    { x: 31, y: 65, sx: .90, sy: .85, r: 0, o: .54 },
-    blue:   { x: 41, y: 72, sx: .72, sy: .70, r: 0, o: .70 },
-  },
-  {
     id: 'refraccion',
     halo:   { x: 43, y: 49, sx: 1.96, sy: 1.28, r: -10, o: .55 },
     orange: { x: 35, y: 43, sx: 1.70, sy: .92,  r: -17, o: .77 },
@@ -94,6 +87,13 @@ const mobileFrames = [
     orange: { x: 20, y: 43, sx: 1.65, sy: 1.10, r: -12, o: .74 },
     red:    { x: 34, y: 51, sx: 1.48, sy: 1.16, r: -6,  o: .71 },
     blue:   { x: 46, y: 59, sx: 1.12, sy: .98,  r: 6,   o: .90 },
+  },
+  {
+    id: 'proyectos',
+    halo:   { x: 24, y: 60, sx: 1.30, sy: 1.10, r: 0, o: .40 },
+    orange: { x: 20, y: 58, sx: 1.10, sy: .90, r: 0, o: .58 },
+    red:    { x: 31, y: 65, sx: .90, sy: .85, r: 0, o: .54 },
+    blue:   { x: 41, y: 72, sx: .72, sy: .70, r: 0, o: .70 },
   },
   {
     id: 'preguntas',
@@ -127,13 +127,6 @@ const desktopFrames = [
     blue:   { x: 66, y: 57, sx: 1.02, sy: 1.12, r: 5,   o: .92 },
   },
   {
-    id: 'proyectos',
-    halo:   { x: 20, y: 65, sx: 1.40, sy: 1.15, r: 0, o: .40 },
-    orange: { x: 16, y: 61, sx: 1.20, sy: .95, r: 0, o: .58 },
-    red:    { x: 29, y: 70, sx: 1.00, sy: .90, r: 0, o: .54 },
-    blue:   { x: 39, y: 76, sx: .78, sy: .72, r: 0, o: .70 },
-  },
-  {
     id: 'refraccion',
     halo:   { x: 45, y: 48, sx: 1.82, sy: 1.22, r: -9,  o: .53 },
     orange: { x: 38, y: 43, sx: 1.58, sy: .90,  r: -15, o: .74 },
@@ -160,6 +153,13 @@ const desktopFrames = [
     orange: { x: 28, y: 43, sx: 1.55, sy: 1.02, r: -11, o: .71 },
     red:    { x: 40, y: 51, sx: 1.38, sy: 1.10, r: -6, o: .68 },
     blue:   { x: 51, y: 59, sx: 1.04, sy: .94, r: 5, o: .88 },
+  },
+  {
+    id: 'proyectos',
+    halo:   { x: 20, y: 65, sx: 1.40, sy: 1.15, r: 0, o: .40 },
+    orange: { x: 16, y: 61, sx: 1.20, sy: .95, r: 0, o: .58 },
+    red:    { x: 29, y: 70, sx: 1.00, sy: .90, r: 0, o: .54 },
+    blue:   { x: 39, y: 76, sx: .78, sy: .72, r: 0, o: .70 },
   },
   {
     id: 'preguntas',
