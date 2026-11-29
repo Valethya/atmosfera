@@ -8,7 +8,7 @@
 /* MÓVIL */
 :root {
   --type-hero: 4.5rem;
-  --hero-star-size: 2.25rem;
+  --hero-star-size: 2.625rem;
   --type-kicker: 1.25rem;
   --type-section-title: 1.875rem;
   --type-item-title: 1.375rem;
@@ -25,7 +25,7 @@
 @media (min-width: 760px) and (max-width: 1023px) {
   :root {
     --type-hero: 7.5rem;
-    --hero-star-size: 3.5rem;
+    --hero-star-size: 4.375rem;
     --type-kicker: 1.25rem;
     --type-section-title: 3rem;
     --type-item-title: 1.5rem;
@@ -43,7 +43,7 @@
 @media (min-width: 1024px) {
   :root {
     --type-hero: 10rem;
-    --hero-star-size: 4.5rem;
+    --hero-star-size: 5.875rem;
     --type-kicker: 1.5rem;
     --type-section-title: 4rem;
     --type-item-title: 1.875rem;
@@ -64,7 +64,7 @@
     --hero-star-size: 2.1875rem;
   }
 
-  .hero-center { left: .75rem; }
+  .hero-center { left: .75rem; right: 1rem; }
 }
 
 /* Identidad y navegación */

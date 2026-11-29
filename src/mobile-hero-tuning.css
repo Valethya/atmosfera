@@ -9,8 +9,8 @@
   .hero-center {
     position: absolute;
     top: 24svh;
-    left: 1rem;
-    right: 1rem;
+    left: .5rem;
+    right: .5rem;
     transform: none;
     text-align: center;
   }
