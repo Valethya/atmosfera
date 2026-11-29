@@ -18,7 +18,6 @@ em {
 
 .section-lead {
   margin: 0;
-  font-size: clamp(30px, 7.4vw, 64px);
   line-height: .98;
   letter-spacing: -0.055em;
   font-weight: 500;
@@ -27,7 +26,6 @@ em {
 .section-copy {
   margin: 22px 0 0;
   width: min(500px, 94%);
-  font-size: clamp(12px, 3.2vw, 15px);
   line-height: 1.5;
   color: rgba(17,17,17,.66);
 }
@@ -39,7 +37,6 @@ em {
 .hero-bottom .hero-description {
   width: min(430px, 88%);
   margin: 0 auto 18px;
-  font-size: 10px;
   line-height: 1.45;
   letter-spacing: -0.01em;
   color: rgba(17,17,17,.66);
@@ -71,7 +68,6 @@ em {
 
 .accordion-num {
   padding-top: 3px;
-  font-size: 10px;
   line-height: 1.2;
 }
 
@@ -81,14 +77,12 @@ em {
 }
 
 .accordion-heading strong {
-  font-size: clamp(17px, 4.5vw, 24px);
   line-height: 1.03;
   letter-spacing: -0.035em;
   font-weight: 600;
 }
 
 .accordion-heading small {
-  font-size: 9px;
   line-height: 1.2;
   color: rgba(17,17,17,.58);
 }
@@ -130,7 +124,6 @@ em {
 .accordion-body p {
   margin: 0;
   max-width: 560px;
-  font-size: 12px;
   line-height: 1.5;
   color: rgba(17,17,17,.68);
 }
@@ -139,7 +132,6 @@ em {
   margin-top: 18px !important;
   padding-top: 12px;
   border-top: 1px solid rgba(17,17,17,.18);
-  font-size: 9px !important;
   line-height: 1.35 !important;
   letter-spacing: .03em;
   text-transform: uppercase;
@@ -169,7 +161,6 @@ em {
 .principle-lead {
   margin: 0;
   width: min(780px, 96%);
-  font-size: clamp(38px, 9.5vw, 82px);
   line-height: .94;
   letter-spacing: -0.06em;
   font-weight: 600;
@@ -182,7 +173,6 @@ em {
 
 .principle-copy p {
   margin: 0 0 18px;
-  font-size: 13px;
   line-height: 1.5;
   color: rgba(17,17,17,.68);
 }
@@ -192,7 +182,6 @@ em {
   margin: clamp(54px, 9svh, 96px) 0 0;
   padding-top: 18px;
   border-top: 1px solid var(--line);
-  font-size: clamp(23px, 5.8vw, 42px);
   line-height: 1.03;
   letter-spacing: -0.045em;
 }
@@ -217,13 +206,11 @@ em {
 
 .agenda-condition p {
   margin: 0 0 16px;
-  font-size: 12px;
   line-height: 1.5;
   color: rgba(17,17,17,.68);
 }
 
 .text-link {
-  font-size: 10px;
   font-weight: 500;
   letter-spacing: .01em;
 }
@@ -246,7 +233,6 @@ em {
 }
 
 .faq .accordion-heading strong {
-  font-size: clamp(16px, 4.2vw, 22px);
   line-height: 1.15;
 }
 
@@ -269,7 +255,6 @@ em {
 
 .closing-lead {
   margin: 0;
-  font-size: clamp(42px, 10.5vw, 92px);
   line-height: .91;
   letter-spacing: -0.065em;
   font-weight: 600;
@@ -278,7 +263,6 @@ em {
 .closing-copy {
   width: min(440px, 92%);
   margin: 26px 0 26px;
-  font-size: 13px;
   line-height: 1.5;
   color: rgba(17,17,17,.68);
 }
@@ -290,7 +274,6 @@ em {
 .closing-coordinates {
   justify-self: end;
   text-align: right;
-  font-size: 9px;
   line-height: 1.55;
   color: rgba(17,17,17,.56);
 }
@@ -303,7 +286,6 @@ em {
   .hero-bottom .hero-description {
     width: min(360px, 88%);
     margin-bottom: 14px;
-    font-size: 9px;
     line-height: 1.4;
   }
 
@@ -336,14 +318,6 @@ em {
     width: min(760px, 68vw);
   }
 
-  .section-copy {
-    font-size: 14px;
-  }
-
-  .hero-bottom .hero-description {
-    font-size: 12px;
-  }
-
   .editorial-accordion {
     width: min(760px, 68vw);
     margin-left: auto;
@@ -354,24 +328,8 @@ em {
     padding: 22px 0 21px;
   }
 
-  .accordion-num {
-    font-size: 11px;
-  }
-
-  .accordion-heading strong {
-    font-size: clamp(20px, 2.4vw, 30px);
-  }
-
-  .accordion-heading small {
-    font-size: 10px;
-  }
-
   .accordion-body {
     padding: 0 56px 28px 68px;
-  }
-
-  .accordion-body p {
-    font-size: 13px;
   }
 
   .offer .editorial-accordion {
@@ -390,9 +348,6 @@ em {
     width: min(820px, 72vw);
   }
 
-  .closing-coordinates {
-    font-size: 10px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -401,40 +356,3 @@ em {
     transition: none;
   }
 }
-
-
-/* Readability pass for compact supporting copy, especially on laptop screens. */
-.section-copy,
-.principle-copy p,
-.accordion-body p,
-.agenda-condition p,
-.closing-copy {
-  font-size: 16px;
-}
-
-.hero-bottom .hero-description {
-  font-size: 14px;
-}
-
-.closing-coordinates {
-  font-size: 14px;
-}
-
-@media (min-width: 760px) {
-  .closing-coordinates {
-    font-size: 14px;
-  }
-}
-
-
-/* Small labels stay readable through type size and the existing soft radial veil. */
-.accordion-num,
-.accordion-heading small {
-  font-size: 13px;
-}
-
-.accordion-note {
-  font-size: 12.5px;
-}
-
-

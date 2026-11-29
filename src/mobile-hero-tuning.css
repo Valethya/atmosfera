@@ -9,24 +9,22 @@
   .hero-center {
     position: absolute;
     top: 24svh;
-    left: var(--page-pad);
-    right: var(--page-pad);
+    left: .5rem;
+    right: .5rem;
     transform: none;
     text-align: center;
   }
 
   .hero-title-row {
-    gap: 6px;
+    gap: 0;
   }
 
   .hero-title-row .brand-star {
     width: 24px;
     height: 24px;
-    font-size: 27px;
   }
 
   .hero h1 {
-    font-size: clamp(42px, 11.4vw, 52px);
     line-height: .95;
     letter-spacing: -0.06em;
     font-weight: 600;
@@ -34,7 +32,6 @@
 
   .hero-kicker {
     margin-top: 10px;
-    font-size: 11px;
   }
 
   .hero-bottom {
@@ -48,13 +45,11 @@
 
   .hero-bottom p {
     margin-bottom: 14px;
-    font-size: 17px;
     line-height: 1.05;
   }
 
   .hero-bottom small {
     margin-top: 3px;
-    font-size: 8px;
   }
 
   .hero .cta {

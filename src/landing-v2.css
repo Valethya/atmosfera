@@ -31,7 +31,7 @@ button { border: 0; background: none; padding: 0; }
   inset: 0 0 auto 0;
   height: var(--header-h);
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: 1fr auto;
   align-items: center;
   padding: 0 var(--page-pad);
   z-index: 40;
@@ -47,11 +47,6 @@ button { border: 0; background: none; padding: 0; }
   transform: translateY(-1px);
 }
 .brand-star::before { content: none; }
-.brand-name {
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-}
 .menu-toggle {
   justify-self: end;
   width: 28px;
@@ -163,7 +158,6 @@ body.loaded .color-field { opacity: 1; }
   display: flex;
   align-items: baseline;
   gap: 8px;
-  font-size: 14px;
   line-height: 1;
 }
 .section-index span { font-weight: 400; }
@@ -185,17 +179,15 @@ body.loaded .color-field { opacity: 1; }
   justify-content: center;
   gap: 8px;
 }
-.hero-title-row .brand-star { width: 28px; height: 28px; font-size: 31px; }
+.hero-title-row .brand-star { width: 28px; height: 28px; }
 .hero h1 {
   margin: 0;
-  font-size: clamp(40px, 12vw, 70px);
   line-height: .94;
   letter-spacing: -0.065em;
   font-weight: 600;
 }
 .hero-kicker {
   margin: 14px 0 0;
-  font-size: 12px;
   letter-spacing: -0.025em;
 }
 .hero-bottom {
@@ -204,14 +196,12 @@ body.loaded .color-field { opacity: 1; }
 }
 .hero-bottom p {
   margin: 0 0 16px;
-  font-size: clamp(17px, 4.5vw, 24px);
   line-height: 1.06;
   letter-spacing: -0.035em;
 }
 .hero-bottom small {
   display: block;
   margin-top: 4px;
-  font-size: 8px;
   font-weight: 400;
   opacity: .64;
   letter-spacing: 0;
@@ -224,7 +214,6 @@ body.loaded .color-field { opacity: 1; }
   padding: 0 20px;
   background: #0e0e0e;
   color: white;
-  font-size: 10px;
   transition: transform .2s ease, opacity .2s ease;
 }
 .cta:hover { transform: translateY(-2px); }
@@ -248,21 +237,18 @@ body.loaded .color-field { opacity: 1; }
   display: flex;
   align-items: baseline;
   gap: 5px;
-  font-size: clamp(15px, 4vw, 19px);
   letter-spacing: -0.025em;
 }
 .offer-main .num { font-weight: 400; }
 .offer-main strong { font-weight: 600; }
 .offer-sub {
   margin: 5px 0 0;
-  font-size: 9px;
   color: rgba(17,17,17,.68);
 }
 .offer-message {
   margin: 54px auto 6vh;
   width: min(340px, 88%);
   text-align: center;
-  font-size: clamp(24px, 6.2vw, 34px);
   line-height: 1.03;
   letter-spacing: -0.045em;
 }
@@ -276,7 +262,6 @@ body.loaded .color-field { opacity: 1; }
 .process-statement {
   margin: clamp(52px, 9vh, 96px) 0 0;
   width: min(650px, 94%);
-  font-size: clamp(32px, 8.1vw, 72px);
   line-height: .98;
   letter-spacing: -0.055em;
   font-weight: 500;
@@ -295,12 +280,10 @@ body.loaded .color-field { opacity: 1; }
   border-bottom: 1px solid var(--line);
 }
 .process-num {
-  font-size: 10px;
   padding-top: 4px;
 }
 .process-item h3 {
   margin: 0;
-  font-size: clamp(17px, 4.4vw, 22px);
   line-height: 1;
   letter-spacing: -0.035em;
   font-weight: 600;
@@ -308,7 +291,6 @@ body.loaded .color-field { opacity: 1; }
 .process-item p {
   margin: 8px 0 0;
   max-width: 480px;
-  font-size: 11px;
   line-height: 1.35;
   color: rgba(17,17,17,.68);
 }
@@ -322,7 +304,6 @@ body.loaded .color-field { opacity: 1; }
 }
 .experience-statement {
   margin: clamp(58px, 10vh, 112px) 0 0;
-  font-size: clamp(38px, 10.3vw, 84px);
   line-height: .92;
   letter-spacing: -0.065em;
   font-weight: 600;
@@ -330,7 +311,6 @@ body.loaded .color-field { opacity: 1; }
 .experience-lead {
   width: min(360px, 90%);
   margin: 20px 0 0 auto;
-  font-size: clamp(15px, 4vw, 20px);
   line-height: 1.15;
   letter-spacing: -0.03em;
 }
@@ -347,13 +327,11 @@ body.loaded .color-field { opacity: 1; }
   border-bottom: 1px solid var(--line);
 }
 .experience-pair span {
-  font-size: 10px;
   font-weight: 600;
 }
 .experience-pair p {
   margin: 0;
   max-width: 430px;
-  font-size: clamp(15px, 4vw, 20px);
   line-height: 1.08;
   letter-spacing: -0.03em;
 }
@@ -361,7 +339,6 @@ body.loaded .color-field { opacity: 1; }
   margin: 10px 0 4vh auto;
   width: min(360px, 90%);
   text-align: right;
-  font-size: clamp(24px, 6.2vw, 38px);
   line-height: .98;
   letter-spacing: -0.045em;
 }
@@ -374,9 +351,8 @@ body.loaded .color-field { opacity: 1; }
   gap: 8px;
   padding: 34px var(--page-pad);
   border-top: 1px solid rgba(17,17,17,.24);
-  font-size: 9px;
 }
-.site-footer .brand-star { width: 18px; height: 18px; font-size: 20px; }
+.site-footer .brand-star { width: 18px; height: 18px; }
 .site-footer span:nth-child(3) { display: none; }
 .site-footer span:last-child { justify-self: end; }
 
@@ -413,7 +389,6 @@ body.menu-open .menu-overlay { opacity: 1; visibility: visible; }
 .menu-link {
   padding: 11px 0;
   border-bottom: 1px solid var(--line);
-  font-size: clamp(16px, 5vw, 26px);
   letter-spacing: -0.03em;
   transition: padding-left .2s ease;
 }
@@ -421,11 +396,10 @@ body.menu-open .menu-overlay { opacity: 1; visibility: visible; }
 
 @media (min-width: 760px) {
   :root { --header-h: 84px; }
-  .brand-name { font-size: 13px; }
+
   .section { min-height: 100vh; }
   .hero-center { transform: translateY(-2vh); }
-  .hero h1 { font-size: clamp(72px, 8vw, 132px); }
-  .hero-kicker { font-size: 14px; }
+
   .hero-bottom { padding-bottom: 6vh; }
   .offer,
   .process,
@@ -435,14 +409,14 @@ body.menu-open .menu-overlay { opacity: 1; visibility: visible; }
   .process-statement { width: min(760px, 72vw); }
   .process-list { width: min(760px, 68vw); margin-left: auto; }
   .process-item { grid-template-columns: 64px 1fr; padding: 22px 0 24px; }
-  .process-item p { font-size: 13px; }
+
   .experience-statement { width: min(820px, 74vw); }
   .experience-lead { margin-right: 8vw; }
   .experience-pairs { width: min(760px, 68vw); margin-left: auto; }
   .experience-pair { grid-template-columns: 110px 1fr; padding: 22px 0; }
   .experience-close { margin-right: 7vw; }
   .field-layer { width: min(680px, 60vw); }
-  .site-footer { grid-template-columns: auto 1fr auto auto; font-size: 10px; }
+  .site-footer { grid-template-columns: auto 1fr auto auto; }
   .site-footer span:nth-child(3) { display: inline; margin-right: 36px; }
 }
 

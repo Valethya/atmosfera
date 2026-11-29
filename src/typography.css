@@ -1,0 +1,143 @@
+/*
+ * Escala tipográfica compartida por toda la página.
+ * El mismo tipo de contenido usa la misma variable en todas las secciones.
+ * Valores fijos en rem; 1rem = 16px con el ajuste habitual del navegador.
+ * Móvil: hasta 759px. Tablet: 760–1023px. Escritorio: desde 1024px.
+ */
+
+/* MÓVIL */
+:root {
+  --type-hero: 4.5rem;
+  --hero-star-size: 2.625rem;
+  --type-kicker: 1.25rem;
+  --type-section-title: 1.875rem;
+  --type-item-title: 1.375rem;
+  --type-body: 1.125rem;
+  --type-support: 1rem;
+  --type-label: .875rem;
+  --type-button: 1rem;
+  --type-claim: 1.5rem;
+  --type-quote: 1.5rem;
+  --type-menu: 1.375rem;
+}
+
+/* TABLET */
+@media (min-width: 760px) and (max-width: 1023px) {
+  :root {
+    --type-hero: 7.5rem;
+    --hero-star-size: 4.375rem;
+    --type-kicker: 1.25rem;
+    --type-section-title: 3rem;
+    --type-item-title: 1.5rem;
+    --type-body: 1.125rem;
+    --type-support: 1rem;
+    --type-label: .875rem;
+    --type-button: 1rem;
+    --type-claim: 1.625rem;
+    --type-quote: 2.25rem;
+    --type-menu: 1.625rem;
+  }
+}
+
+/* ESCRITORIO */
+@media (min-width: 1024px) {
+  :root {
+    --type-hero: 10rem;
+    --hero-star-size: 5.875rem;
+    --type-kicker: 1.5rem;
+    --type-section-title: 4rem;
+    --type-item-title: 1.875rem;
+    --type-body: 1.125rem;
+    --type-support: 1rem;
+    --type-label: .875rem;
+    --type-button: 1rem;
+    --type-claim: 1.75rem;
+    --type-quote: 2.625rem;
+    --type-menu: 1.625rem;
+  }
+}
+
+/* En móviles compactos el nombre completo conserva un tamaño que cabe. */
+@media (max-width: 374px) {
+  :root {
+    --type-hero: 3.75rem;
+    --hero-star-size: 2.1875rem;
+  }
+
+  .hero-center { left: .75rem; right: 1rem; }
+}
+
+/* Identidad y navegación */
+body { font-size: var(--type-body); }
+.hero h1 { font-size: var(--type-hero); }
+.hero-title-row .brand-star {
+  width: var(--hero-star-size);
+  height: var(--hero-star-size);
+}
+.section-index,
+.accordion-num,
+.process-num,
+.experience-pair span,
+.site-footer { font-size: var(--type-label); }
+.menu-link { font-size: var(--type-menu); }
+.cta { font-size: var(--type-button); }
+
+/* Todos los titulares de sección comparten tamaño y tratamiento. */
+.section-lead,
+.principle-lead,
+.closing-lead,
+.process-statement,
+.experience-statement,
+.offer-message,
+.experience-close {
+  font-size: var(--type-section-title);
+  line-height: 1.05;
+  letter-spacing: -.055em;
+  font-weight: 500;
+}
+
+/* Servicios, proceso y preguntas frecuentes comparten los mismos títulos. */
+.accordion-heading strong,
+.offer .accordion-heading strong,
+.faq .accordion-heading strong,
+.process-item h3,
+.offer-main {
+  font-size: var(--type-item-title);
+  line-height: 1.15;
+  letter-spacing: -.035em;
+  font-weight: 600;
+}
+
+/* Todos los párrafos y bajadas descriptivas usan el mismo cuerpo. */
+.section-copy,
+.offer .section-copy,
+.accordion-heading small,
+.offer .accordion-heading small,
+.accordion-body p,
+.offer .accordion-body p,
+.principle-copy p,
+.agenda-condition p,
+.closing-copy,
+.process-item p,
+.experience-lead,
+.experience-pair p,
+.offer-sub,
+.hero-bottom .hero-description {
+  font-size: var(--type-body);
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+
+/* La portada conserva su jerarquía y el bloque comercial separado. */
+.hero-bottom .hero-claim { font-size: var(--type-claim); }
+.hero-kicker { font-size: var(--type-kicker); }
+.hero-bottom small,
+.text-link,
+.closing-coordinates { font-size: var(--type-support); }
+.principle blockquote { font-size: var(--type-quote); }
+
+/* Notas auxiliares, iguales en todos los desplegables. */
+.accordion-note {
+  font-size: var(--type-label) !important;
+  line-height: 1.5 !important;
+}
