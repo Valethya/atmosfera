@@ -1,4 +1,4 @@
-/* Mobile reading sizes and a hero that grows naturally with its content. */
+/* Mobile reading sizes with the original hero composition. */
 
 @media (max-width: 759px) {
   .brand-name {
@@ -6,28 +6,13 @@
   }
 
   .hero {
-    padding-top: max(calc(var(--header-h) + 2rem), 18svh);
-    padding-bottom: 3rem;
-  }
-
-  .hero-center {
-    position: relative;
-    top: auto;
-    left: auto;
-    right: auto;
+    /* Allow the larger copy to fit on short screens without overlapping. */
+    min-height: max(100svh, 44rem);
   }
 
   .hero-kicker {
     font-size: 1rem;
     line-height: 1.4;
-  }
-
-  .hero-bottom {
-    position: relative;
-    left: auto;
-    right: auto;
-    bottom: auto;
-    margin-top: clamp(3rem, 12svh, 7rem);
   }
 
   .hero-bottom .hero-claim {
