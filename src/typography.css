@@ -1,0 +1,132 @@
+/*
+ * Todos los tamaños de letra se editan aquí, por rango de pantalla.
+ * Se usan valores fijos en rem: 1rem = 16px con el ajuste habitual del navegador.
+ * Móvil: hasta 759px. Tablet: 760–1023px. Escritorio: desde 1024px.
+ */
+
+/* MÓVIL */
+:root {
+  --type-brand: .875rem;
+  --type-label: .875rem;
+  --type-number: .8125rem;
+  --type-note: .875rem;
+  --type-body: 1rem;
+  --type-support: 1rem;
+  --type-hero: 3rem;
+  --type-kicker: 1rem;
+  --type-claim: 1.625rem;
+  --type-hero-description: 1.125rem;
+  --type-button: 1rem;
+  --type-section-title: 1.875rem;
+  --type-service-title: 1.375rem;
+  --type-service-copy: 1.125rem;
+  --type-accordion-title: 1.25rem;
+  --type-faq-title: 1.25rem;
+  --type-principle-title: 2.375rem;
+  --type-quote: 1.5rem;
+  --type-closing-title: 2.625rem;
+  --type-message: 1.625rem;
+  --type-menu: 1.375rem;
+}
+
+/* TABLET */
+@media (min-width: 760px) and (max-width: 1023px) {
+  :root {
+    --type-brand: .875rem;
+    --type-label: .875rem;
+    --type-number: .875rem;
+    --type-note: .875rem;
+    --type-body: 1.125rem;
+    --type-support: 1rem;
+    --type-hero: 5rem;
+    --type-kicker: 1.125rem;
+    --type-claim: 1.75rem;
+    --type-hero-description: 1.125rem;
+    --type-button: 1rem;
+    --type-section-title: 3rem;
+    --type-service-title: 1.5rem;
+    --type-service-copy: 1.125rem;
+    --type-accordion-title: 1.5rem;
+    --type-faq-title: 1.5rem;
+    --type-principle-title: 4rem;
+    --type-quote: 2.25rem;
+    --type-closing-title: 4.5rem;
+    --type-message: 2.125rem;
+    --type-menu: 1.625rem;
+  }
+}
+
+/* ESCRITORIO */
+@media (min-width: 1024px) {
+  :root {
+    --type-brand: .875rem;
+    --type-label: .875rem;
+    --type-number: .875rem;
+    --type-note: .875rem;
+    --type-body: 1.125rem;
+    --type-support: 1rem;
+    --type-hero: 7rem;
+    --type-kicker: 1.125rem;
+    --type-claim: 1.75rem;
+    --type-hero-description: 1.125rem;
+    --type-button: 1rem;
+    --type-section-title: 4rem;
+    --type-service-title: 1.875rem;
+    --type-service-copy: 1.125rem;
+    --type-accordion-title: 1.875rem;
+    --type-faq-title: 1.625rem;
+    --type-principle-title: 5.125rem;
+    --type-quote: 2.625rem;
+    --type-closing-title: 5.75rem;
+    --type-message: 2.375rem;
+    --type-menu: 1.625rem;
+  }
+}
+
+body { font-size: var(--type-body); }
+.brand-name { font-size: var(--type-brand); }
+.section-index { font-size: var(--type-label); }
+.hero h1 { font-size: var(--type-hero); }
+.hero-kicker { font-size: var(--type-kicker); }
+.hero-bottom p { font-size: var(--type-claim); }
+.hero-bottom small { font-size: var(--type-support); }
+.hero-bottom .hero-description { font-size: var(--type-hero-description); }
+.cta { font-size: var(--type-button); }
+.section-lead { font-size: var(--type-section-title); }
+
+.section-copy,
+.accordion-body p,
+.principle-copy p,
+.agenda-condition p,
+.closing-copy,
+.process-item p { font-size: var(--type-body); }
+
+.accordion-heading strong,
+.process-item h3 { font-size: var(--type-accordion-title); }
+.accordion-heading small { font-size: var(--type-support); }
+.accordion-num,
+.process-num { font-size: var(--type-number); }
+.accordion-note { font-size: var(--type-note) !important; }
+
+.offer .accordion-heading strong,
+.offer-main { font-size: var(--type-service-title); }
+.offer .section-copy,
+.offer .accordion-heading small,
+.offer .accordion-body p,
+.experience-lead,
+.experience-pair p { font-size: var(--type-service-copy); }
+
+.principle-lead,
+.process-statement,
+.experience-statement { font-size: var(--type-principle-title); }
+.principle blockquote { font-size: var(--type-quote); }
+.closing-lead { font-size: var(--type-closing-title); }
+.offer-message,
+.experience-close { font-size: var(--type-message); }
+.faq .accordion-heading strong { font-size: var(--type-faq-title); }
+.text-link,
+.offer-sub,
+.closing-coordinates { font-size: var(--type-support); }
+.experience-pair span,
+.site-footer { font-size: var(--type-label); }
+.menu-link { font-size: var(--type-menu); }

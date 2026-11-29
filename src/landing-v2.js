@@ -5,6 +5,7 @@ import './nav-gradient.css';
 import './mobile-hero-tuning.css';
 import './refraction-experiment.css';
 import './content-expansion.js';
+import './typography.css';
 
 const body = document.body;
 const field = document.querySelector('.color-field');
