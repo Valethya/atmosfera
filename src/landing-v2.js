@@ -5,6 +5,7 @@ import './nav-gradient.css';
 import './mobile-hero-tuning.css';
 import './refraction-experiment.css';
 import './content-expansion.js';
+import './projects.css';
 import './typography.css';
 
 const body = document.body;
@@ -58,6 +59,13 @@ const mobileFrames = [
     orange: { x: 52, y: 40, sx: 1.42, sy: 1.18, r: -8,  o: .78 },
     red:    { x: 61, y: 47, sx: 1.30, sy: 1.42, r: -12, o: .76 },
     blue:   { x: 67, y: 58, sx: 1.06, sy: 1.18, r: 6,   o: .94 },
+  },
+  {
+    id: 'proyectos',
+    halo:   { x: 24, y: 60, sx: 1.30, sy: 1.10, r: 0, o: .40 },
+    orange: { x: 20, y: 58, sx: 1.10, sy: .90, r: 0, o: .58 },
+    red:    { x: 31, y: 65, sx: .90, sy: .85, r: 0, o: .54 },
+    blue:   { x: 41, y: 72, sx: .72, sy: .70, r: 0, o: .70 },
   },
   {
     id: 'refraccion',
@@ -117,6 +125,13 @@ const desktopFrames = [
     orange: { x: 54, y: 40, sx: 1.38, sy: 1.14, r: -8,  o: .76 },
     red:    { x: 61, y: 47, sx: 1.25, sy: 1.34, r: -11, o: .74 },
     blue:   { x: 66, y: 57, sx: 1.02, sy: 1.12, r: 5,   o: .92 },
+  },
+  {
+    id: 'proyectos',
+    halo:   { x: 20, y: 65, sx: 1.40, sy: 1.15, r: 0, o: .40 },
+    orange: { x: 16, y: 61, sx: 1.20, sy: .95, r: 0, o: .58 },
+    red:    { x: 29, y: 70, sx: 1.00, sy: .90, r: 0, o: .54 },
+    blue:   { x: 39, y: 76, sx: .78, sy: .72, r: 0, o: .70 },
   },
   {
     id: 'refraccion',
