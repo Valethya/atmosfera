@@ -1,5 +1,6 @@
 /* A featured website, built from DAM's own artwork and video posters. */
 .projects {
+  --projects-surface-fade: 192px;
   isolation: isolate;
   scroll-margin-top: 0;
 }
@@ -9,14 +10,41 @@
   content: '';
   position: absolute;
   z-index: -1;
-  top: 0;
-  bottom: 0;
+  top: -64px;
+  bottom: -64px;
   left: 50%;
   width: 100vw;
   transform: translateX(-50%);
   background: rgba(245, 245, 245, .76);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
+  /* Feather only the backdrop, preserving sharp text and project imagery. */
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    rgba(0, 0, 0, .156) calc(var(--projects-surface-fade) * .25),
+    rgba(0, 0, 0, .5) calc(var(--projects-surface-fade) * .5),
+    rgba(0, 0, 0, .844) calc(var(--projects-surface-fade) * .75),
+    #000 var(--projects-surface-fade),
+    #000 calc(100% - var(--projects-surface-fade)),
+    rgba(0, 0, 0, .844) calc(100% - var(--projects-surface-fade) * .75),
+    rgba(0, 0, 0, .5) calc(100% - var(--projects-surface-fade) * .5),
+    rgba(0, 0, 0, .156) calc(100% - var(--projects-surface-fade) * .25),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    rgba(0, 0, 0, .156) calc(var(--projects-surface-fade) * .25),
+    rgba(0, 0, 0, .5) calc(var(--projects-surface-fade) * .5),
+    rgba(0, 0, 0, .844) calc(var(--projects-surface-fade) * .75),
+    #000 var(--projects-surface-fade),
+    #000 calc(100% - var(--projects-surface-fade)),
+    rgba(0, 0, 0, .844) calc(100% - var(--projects-surface-fade) * .75),
+    rgba(0, 0, 0, .5) calc(100% - var(--projects-surface-fade) * .5),
+    rgba(0, 0, 0, .156) calc(100% - var(--projects-surface-fade) * .25),
+    transparent 100%
+  );
   pointer-events: none;
 }
 
