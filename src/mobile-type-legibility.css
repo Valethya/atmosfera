@@ -1,9 +1,57 @@
-/* Mobile typography legibility experiment.
- * This file only overrides text sizing/contrast below 760px so the visual-v1
- * branch remains untouched while we evaluate the denser content on phone.
- */
+/* Mobile reading sizes and a hero that grows naturally with its content. */
 
 @media (max-width: 759px) {
+  .brand-name {
+    font-size: .875rem;
+  }
+
+  .hero {
+    padding-top: max(calc(var(--header-h) + 2rem), 18svh);
+    padding-bottom: 3rem;
+  }
+
+  .hero-center {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+  }
+
+  .hero-kicker {
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  .hero-bottom {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    margin-top: clamp(3rem, 12svh, 7rem);
+  }
+
+  .hero-bottom .hero-claim {
+    font-size: clamp(1.5rem, 6.5vw, 1.75rem);
+    line-height: 1.15;
+    margin-bottom: 1.25rem;
+  }
+
+  .hero-bottom small {
+    margin-top: .625rem;
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  .cta,
+  .hero .cta {
+    min-width: 10rem;
+    min-height: 2.75rem;
+    height: auto;
+    padding: .75rem 1.5rem;
+    font-size: 1rem;
+    line-height: 1.25;
+  }
+
   .section-copy {
     width: min(520px, 96%);
     font-size: 16px;
@@ -13,7 +61,7 @@
 
   .hero-bottom .hero-description {
     width: min(370px, 90%);
-    font-size: 14px;
+    font-size: 1.125rem;
     line-height: 1.5;
     color: rgba(17,17,17,.76);
   }
@@ -23,7 +71,7 @@
   }
 
   .accordion-heading small {
-    font-size: 13.5px;
+    font-size: 1rem;
     line-height: 1.35;
     color: rgba(17,17,17,.72);
   }
@@ -41,7 +89,7 @@
   .accordion-note {
     margin-top: 20px !important;
     padding-top: 14px;
-    font-size: 12.5px !important;
+    font-size: .875rem !important;
     line-height: 1.5 !important;
     letter-spacing: .025em;
     color: rgba(17,17,17,.78) !important;
@@ -69,7 +117,7 @@
   }
 
   .text-link {
-    font-size: 14px;
+    font-size: 1rem;
     line-height: 1.4;
   }
 
@@ -90,7 +138,7 @@
   }
 
   .closing-coordinates {
-    font-size: 14px;
+    font-size: 1rem;
     line-height: 1.65;
     color: rgba(17,17,17,.68);
   }
