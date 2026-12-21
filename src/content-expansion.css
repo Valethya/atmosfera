@@ -381,7 +381,7 @@ main .section.closing { padding-bottom: calc(2 * var(--air)); }
   gap: clamp(32px, 5vw, 68px);
 }
 .content-section:not(.projects)::after {
-  --reading-veil: rgb(245 245 245 / 90%);
+  --reading-veil: rgb(245 245 245 / 72%);
   content: '';
   position: absolute;
   z-index: -1;
@@ -392,12 +392,12 @@ main .section.closing { padding-bottom: calc(2 * var(--air)); }
   transform: translateX(-50%);
   background: linear-gradient(
     transparent,
-    rgb(245 245 245 / 13%) calc(var(--air) * .25),
-    rgb(245 245 245 / 77%) calc(var(--air) * .75),
+    rgb(245 245 245 / 11%) calc(var(--air) * .25),
+    rgb(245 245 245 / 61%) calc(var(--air) * .75),
     var(--reading-veil) var(--air),
     var(--reading-veil) calc(100% - var(--air)),
-    rgb(245 245 245 / 77%) calc(100% - var(--air) * .75),
-    rgb(245 245 245 / 13%) calc(100% - var(--air) * .25),
+    rgb(245 245 245 / 61%) calc(100% - var(--air) * .75),
+    rgb(245 245 245 / 11%) calc(100% - var(--air) * .25),
     transparent
   );
 }
