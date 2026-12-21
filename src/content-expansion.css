@@ -363,7 +363,7 @@ em {
   --air: clamp(104px, 16svh, 140px);
   isolation: isolate;
   min-height: auto;
-  padding-block: var(--air);
+  padding-block: clamp(60px, 10vh, 120px);
   gap: clamp(32px, 5vw, 68px);
 }
 .content-section:not(.projects)::after {
@@ -387,7 +387,20 @@ em {
 }
 .section-index strong {
   border-bottom: 1px solid var(--line);
-  padding-bottom: 12px;
+  font-size: clamp(1.8rem, 3.4vw, 3.1rem);
+  font-weight: 800;
+  line-height: .98;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+  padding-bottom: 18px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .section-index strong.reveal {
+    transition: opacity .88s cubic-bezier(.2,.7,.2,1), transform .88s cubic-bezier(.2,.7,.2,1);
+  }
+  .section-index strong.reveal:not(.is-visible) {
+    transform: translateX(-5vw);
+  }
 }
 .section-index span {
   font-size: clamp(6rem, 18vw, 15rem);
@@ -418,7 +431,7 @@ em {
     align-items: start;
   }
   .content-section .section-lead { font-size: clamp(2.5rem, 3.6vw, 3.25rem); }
-  .content-section .editorial-accordion { margin-top: 82px; }
+  .content-section .editorial-accordion { margin-top: clamp(125px, 12vw, 170px); }
   .offer .editorial-item summary { padding-block: clamp(30px, 3vw, 44px); }
   .content-section .section-copy,
   .content-section .accordion-heading small { font-size: 1.2rem; }
