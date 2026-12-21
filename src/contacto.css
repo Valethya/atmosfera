@@ -1,0 +1,36 @@
+.section.closing { grid-template-rows: auto auto auto; }
+.contact {
+  min-width: 0;
+  display: grid;
+  gap: 24px;
+  align-self: start;
+  color: var(--ink);
+}
+.contact label { display: grid; gap: 8px; font-size: 1.15rem; font-weight: 600; }
+.contact :is(input, textarea) {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 4px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  font: 400 1.125rem/1.45 'Bricolage Grotesque Variable', sans-serif;
+  color: inherit;
+  background: transparent;
+}
+.contact textarea { resize: vertical; }
+.contact :focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.contact p { margin: 0; font-size: 1rem; line-height: 1.45; }
+.contact .cta { justify-self: start; cursor: pointer; min-height: 48px; }
+.contact .cta:disabled { opacity: .7; cursor: progress; }
+.contact-email { overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: 4px; }
+.contact-trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.contact [role=status]:empty { display: none; }
+@media (min-width: 900px) {
+  .section.closing {
+    grid-template-columns: minmax(0,44fr) minmax(0,50fr);
+    grid-template-rows: auto auto;
+  }
+  .contact { margin-top: 100px; }
+  .closing-coordinates { grid-column: 1 / -1; }
+}
