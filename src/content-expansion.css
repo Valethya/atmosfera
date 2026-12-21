@@ -357,16 +357,31 @@ em {
   }
 }
 
-/* El velo sigue la altura del contenido incluso al abrir un acordeón.
-   Los extremos transparentes dejan visible el campo de color fijo. */
+/* Cada sección aporta la mitad de la separación entre contenidos. */
+main {
+  --air: clamp(96px, 13svh, 128px);
+  --hero-tail: max(5.5svh, 36px);
+}
+@media (min-width: 760px) {
+  main { --hero-tail: calc(34px + 6vh); }
+}
+main .hero {
+  margin-bottom: max(0px, var(--air) - var(--hero-tail));
+}
+/* El puente óptico ocupa el espacio compartido sin añadir una tercera separación. */
+main .refraction-bridge {
+  min-height: var(--air);
+  margin-block: calc(var(--air) * -.5);
+}
+main .section.closing { padding-bottom: calc(2 * var(--air)); }
 .section.content-section {
-  --air: clamp(104px, 16svh, 140px);
   isolation: isolate;
   min-height: auto;
-  padding-block: clamp(60px, 10vh, 120px);
+  padding-block: var(--air);
   gap: clamp(32px, 5vw, 68px);
 }
 .content-section:not(.projects)::after {
+  --reading-veil: rgb(245 245 245 / 90%);
   content: '';
   position: absolute;
   z-index: -1;
@@ -375,8 +390,16 @@ em {
   left: 50%;
   width: 100vw;
   transform: translateX(-50%);
-  background: linear-gradient(transparent, rgb(245 245 245 / 79%) var(--air),
-    rgb(245 245 245 / 79%) calc(100% - var(--air)), transparent);
+  background: linear-gradient(
+    transparent,
+    rgb(245 245 245 / 13%) calc(var(--air) * .25),
+    rgb(245 245 245 / 77%) calc(var(--air) * .75),
+    var(--reading-veil) var(--air),
+    var(--reading-veil) calc(100% - var(--air)),
+    rgb(245 245 245 / 77%) calc(100% - var(--air) * .75),
+    rgb(245 245 245 / 13%) calc(100% - var(--air) * .25),
+    transparent
+  );
 }
 .content-section .section-index {
   flex-direction: column-reverse;
@@ -423,7 +446,7 @@ em {
 .section.principle .principle-content { margin-top: 0; }
 
 @media (min-width: 900px) {
-  .section.content-section { --air: clamp(130px, 17svh, 176px); }
+  main { --air: clamp(148px, 18svh, 210px); }
   .section:is(.offer,.process,.faq) {
     display: grid;
     grid-template-columns: minmax(0, 44fr) minmax(0, 50fr);
