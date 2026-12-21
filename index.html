@@ -54,7 +54,7 @@
             "name": "Atmósfera",
             "alternateName": "Atmósfera Studio",
             "url": "https://www.atmosferastudio.cl/",
-            "email": "hola@atmosferastudio.cl",
+            "email": "valentinarojas@atmosferastudio.cl",
             "description": "Diseño y desarrollo de landing pages, catálogos digitales y páginas informativas para negocios y profesionales independientes en Chile.",
             "areaServed": {
               "@type": "Country",
@@ -353,13 +353,31 @@
               <span>06</span>
               <strong class="reveal">HABLEMOS</strong>
             </h2>
+
+            <div class="section-intro reveal">
+              <p class="section-lead">Hablemos de tu proyecto.</p>
+              <p class="section-copy">¿A qué se dedica tu negocio y qué te gustaría que tus clientes pudieran hacer en tu web?</p>
+            </div>
           </div>
 
-          <div class="closing-content reading-veil reveal">
-            <p class="closing-lead">Hablemos de la web<br />que necesita tu negocio.</p>
-            <p class="closing-copy">Cuéntanos qué necesitas presentar: servicios, productos o información. Te orientamos sobre el tipo de página y el alcance adecuados.</p>
-            <a class="cta" href="mailto:hola@atmosferastudio.cl">Conversemos sobre tu web ↗</a>
-          </div>
+          <form class="contact" id="contacto" aria-label="Consulta sobre tu proyecto" method="post" action="/api/contacto">
+            <label>Nombre
+              <input name="nombre" autocomplete="name" maxlength="90" required pattern=".*\S.*" />
+            </label>
+            <label>Correo electrónico
+              <input name="correo" type="email" autocomplete="email" maxlength="254" required />
+            </label>
+            <label>Cuéntanos sobre tu proyecto
+              <textarea name="mensaje" rows="5" maxlength="1800" required></textarea>
+            </label>
+            <div class="contact-trap" aria-hidden="true">
+              <label>Deja este campo vacío<input tabindex="-1" autocomplete="off" name="website" /></label>
+            </div>
+            <p>En Atmósfera usaremos tus datos para responder a tu consulta. Evita incluir información sensible.</p>
+            <button type="submit" class="cta">Enviar consulta</button>
+            <p role="status" aria-live="polite"></p>
+            <a class="contact-email" href="mailto:valentinarojas@atmosferastudio.cl">valentinarojas@atmosferastudio.cl</a>
+          </form>
 
           <div class="closing-coordinates reading-veil reading-veil--message">33° 26' S<br />70° 39' O<br /><br />Santiago, Chile</div>
         </section>
@@ -386,5 +404,6 @@
     </div>
 
     <script type="module" src="/src/landing-v2.js"></script>
+    <script type="module" src="/src/contacto.js"></script>
   </body>
 </html>
