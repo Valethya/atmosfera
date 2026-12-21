@@ -1,0 +1,10 @@
+{
+  "name": "atmosfera-web",
+  "main": "worker.js",
+  "compatibility_date": "2026-05-01",
+  "assets": { "directory": "./dist", "binding": "ASSETS" },
+  "send_email": [{ "name": "EMAIL" }],
+  "ratelimits": [
+    { "name": "CONTACT_LIMIT", "namespace_id": "6021", "simple": { "limit": 5, "period": 60 } }
+  ]
+}
