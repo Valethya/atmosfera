@@ -357,10 +357,24 @@ em {
   }
 }
 
-/* El velo sigue la altura del contenido incluso al abrir un acordeón.
-   El centro de cada transición deja la mancha a plena intensidad. */
-.section.content-section {
+/* Cada sección aporta la mitad de la separación entre contenidos. */
+main {
   --air: clamp(96px, 13svh, 128px);
+  --hero-tail: max(5.5svh, 36px);
+}
+@media (min-width: 760px) {
+  main { --hero-tail: calc(34px + 6vh); }
+}
+main .hero {
+  margin-bottom: max(0px, var(--air) - var(--hero-tail));
+}
+/* El puente óptico ocupa el espacio compartido sin añadir una tercera separación. */
+main .refraction-bridge {
+  min-height: var(--air);
+  margin-block: calc(var(--air) * -.5);
+}
+main .section.closing { padding-bottom: calc(2 * var(--air)); }
+.section.content-section {
   isolation: isolate;
   min-height: auto;
   padding-block: var(--air);
@@ -432,7 +446,7 @@ em {
 .section.principle .principle-content { margin-top: 0; }
 
 @media (min-width: 900px) {
-  .section.content-section { --air: clamp(148px, 18svh, 210px); }
+  main { --air: clamp(148px, 18svh, 210px); }
   .section:is(.offer,.process,.faq) {
     display: grid;
     grid-template-columns: minmax(0, 44fr) minmax(0, 50fr);
