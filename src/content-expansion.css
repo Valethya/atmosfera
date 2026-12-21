@@ -358,7 +358,7 @@ em {
 }
 
 /* El velo sigue la altura del contenido incluso al abrir un acordeón.
-   La transición conserva un velo parcial para evitar franjas saturadas. */
+   El centro de cada transición deja la mancha a plena intensidad. */
 .section.content-section {
   --air: clamp(96px, 13svh, 128px);
   isolation: isolate;
@@ -366,12 +366,8 @@ em {
   padding-block: var(--air);
   gap: clamp(32px, 5vw, 68px);
 }
-main {
-  --transition-veil: rgb(245 245 245 / 54%);
-  --reading-veil: rgb(245 245 245 / 87%);
-}
-.refraction-bridge { background: var(--transition-veil); }
-.content-section::after {
+.content-section:not(.projects)::after {
+  --reading-veil: rgb(245 245 245 / 90%);
   content: '';
   position: absolute;
   z-index: -1;
@@ -381,19 +377,15 @@ main {
   width: 100vw;
   transform: translateX(-50%);
   background: linear-gradient(
-    var(--transition-veil),
-    rgb(245 245 245 / 59%) calc(var(--air) * .25),
-    rgb(245 245 245 / 82%) calc(var(--air) * .75),
+    transparent,
+    rgb(245 245 245 / 13%) calc(var(--air) * .25),
+    rgb(245 245 245 / 77%) calc(var(--air) * .75),
     var(--reading-veil) var(--air),
     var(--reading-veil) calc(100% - var(--air)),
-    rgb(245 245 245 / 82%) calc(100% - var(--air) * .75),
-    rgb(245 245 245 / 59%) calc(100% - var(--air) * .25),
-    var(--transition-veil)
+    rgb(245 245 245 / 77%) calc(100% - var(--air) * .75),
+    rgb(245 245 245 / 13%) calc(100% - var(--air) * .25),
+    transparent
   );
-}
-.content-section.projects::after { background: var(--transition-veil); }
-.content-section.offer::after {
-  mask-image: linear-gradient(transparent, black var(--air));
 }
 .content-section .section-index {
   flex-direction: column-reverse;
