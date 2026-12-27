@@ -49,3 +49,17 @@ mobile.addEventListener('change', positionPanels);
 positionPanels();
 selectStep(0, false);
 controls.hidden = false;
+
+// Animate each item once as it enters view. Content stays visible without JS.
+if ('IntersectionObserver' in window) {
+  const entrance = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entrance.unobserve(entry.target);
+      if (!mobile.matches || entry.boundingClientRect.top < 0) continue;
+      entry.target.classList.add('arrive');
+      setTimeout(() => entry.target.classList.remove('arrive'), 650);
+    }
+  });
+  document.querySelectorAll('.showcase .sample, .service-copy').forEach(item => entrance.observe(item));
+}
