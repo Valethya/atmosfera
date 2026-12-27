@@ -67,7 +67,14 @@
 }
 @media (min-width: 801px) {
   .pitch h3 { font-size: clamp(2.35rem, 4.15vw, 4rem); letter-spacing: -.015em; }
-  .pitch { font-size: clamp(1rem, 1.32vw, 1.22rem); }
+  .pitch {
+    position: relative;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    font-size: clamp(1rem, 1.32vw, 1.22rem);
+  }
   .showcase.dam { grid-template-columns: 48% 52%; }
   .dam .sample { width: min(100%, 68svh); max-width: 100%; }
   .menu .sample { width: min(85%, 44svh); }
@@ -76,8 +83,34 @@
 .pitch strong { font-size: 1.16em; }
 .pitch p { margin: 1.4em 0 .3em; }
 .pitch ul { margin: 0; padding-inline-start: 1.15em; }
-.pitch a, .detail a { display: inline-block; font-weight: 650; text-decoration: underline; text-underline-offset: .24em; }
-.pitch a { margin-top: 1.3em; }
+.detail a { display: inline-block; font-weight: 650; text-decoration: underline; text-underline-offset: .24em; }
+.pitch a {
+  position: absolute;
+  top: calc(100% + .75rem);
+  left: clamp(1.5rem, 2.5vw, 3rem);
+  display: inline-flex;
+  align-items: center;
+  gap: .85rem;
+  min-height: 3rem;
+  padding: .7rem 1.25rem;
+  border: 1px solid #171717;
+  border-radius: 999px;
+  background: white;
+  color: #171717;
+  font-size: 1rem;
+  font-weight: 650;
+  text-decoration: none;
+  box-shadow: 0 4px 12px #0001;
+}
+.pitch a::after {
+  content: '';
+  width: .8rem;
+  height: .8rem;
+  background: currentColor;
+  clip-path: polygon(16% 0,100% 0,100% 84%,86% 84%,86% 24%,10% 100%,0 90%,76% 14%,16% 14%);
+}
+.pitch a:is(:hover, :focus-visible) { background: #171717; color: white; }
+.pitch a:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 .sample {
   position: relative;
   justify-self: center;
@@ -224,7 +257,8 @@
   }
   .service-copy strong { font-size: 1.25rem; }
   .pitch p { margin-top: 1em; }
-  .pitch a { padding-block: .6rem; margin-top: .45rem; }
+  .pitch a { left: 50%; transform: translateX(-50%); width: max-content; max-width: 100%; }
+  .showcase, .showcase.menu { padding-bottom: 6.25rem; }
   .timeline { display: block; min-height: auto; padding-block: 3rem 5rem; }
   .step-controls:not([hidden]) {
     display: block;
