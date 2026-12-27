@@ -63,3 +63,15 @@ if ('IntersectionObserver' in window) {
   });
   document.querySelectorAll('.showcase .sample, .service-copy').forEach(item => entrance.observe(item));
 }
+
+// Observe the lettering itself, not the generous space around the chapter.
+const offerHeading = document.getElementById('offer-title');
+if (offerHeading && 'IntersectionObserver' in window &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const chapterEntrance = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    chapterEntrance.disconnect();
+    offerHeading.classList.add('enter-chapter');
+  });
+  chapterEntrance.observe(offerHeading.querySelector('strong'));
+}

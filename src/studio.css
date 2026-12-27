@@ -288,3 +288,15 @@
     from { opacity: 0; transform: translateY(5px); }
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  #offer-title.enter-chapter > * {
+    --offset: clamp(36px, 9vw, 132px);
+    animation: chapter-in 720ms cubic-bezier(.2,.75,.25,1) backwards;
+  }
+  #offer-title.enter-chapter > span { --offset: clamp(-132px, -9vw, -36px); }
+  @keyframes chapter-in {
+    from { opacity: 0; transform: translateX(var(--offset)); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+}
