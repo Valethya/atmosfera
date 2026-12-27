@@ -2,18 +2,38 @@ const controls = document.querySelector('.step-controls');
 const buttons = [...controls.querySelectorAll('button')];
 const panels = buttons.map(button => document.getElementById(button.getAttribute('aria-controls')));
 
-function selectStep(index) {
+const copy = document.querySelector('.step-copy');
+const mobile = window.matchMedia('(max-width: 800px)');
+
+function positionPanels() {
+  panels.forEach((panel, i) => {
+    if (mobile.matches) buttons[i].after(panel);
+    else copy.append(panel);
+  });
+}
+
+function selectStep(index, reveal = true) {
   buttons.forEach((button, i) => {
     button.setAttribute('aria-pressed', String(index === i));
+    button.setAttribute('aria-expanded', String(index === i));
     panels[i].hidden = index !== i;
   });
   controls.style.setProperty('--step', index);
+  if (mobile.matches && reveal) {
+    const top = buttons[index].getBoundingClientRect().top;
+    const bottom = panels[index].getBoundingClientRect().bottom;
+    if (top < 80 || bottom > window.innerHeight - 16) {
+      buttons[index].scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+  }
 }
 
 buttons.forEach((button, i) => {
   button.addEventListener('click', () => selectStep(i));
   button.addEventListener('keydown', event => {
     const target = {
+      ArrowDown: mobile.matches ? Math.min(i + 1, buttons.length - 1) : undefined,
+      ArrowUp: mobile.matches ? Math.max(i - 1, 0) : undefined,
       ArrowRight: Math.min(i + 1, buttons.length - 1),
       ArrowLeft: Math.max(i - 1, 0),
       Home: 0,
@@ -25,5 +45,7 @@ buttons.forEach((button, i) => {
     buttons[target].focus();
   });
 });
-selectStep(0);
+mobile.addEventListener('change', positionPanels);
+positionPanels();
+selectStep(0, false);
 controls.hidden = false;
