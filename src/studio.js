@@ -68,10 +68,18 @@ if ('IntersectionObserver' in window) {
 const offerHeading = document.getElementById('offer-title');
 if (offerHeading && 'IntersectionObserver' in window &&
     !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let ready = true;
   const chapterEntrance = new IntersectionObserver(entries => {
-    if (!entries.some(entry => entry.isIntersecting)) return;
-    chapterEntrance.disconnect();
-    offerHeading.classList.add('enter-chapter');
+    for (const entry of entries) {
+      if (!entry.isIntersecting) {
+        // Rearm only once the lettering is entirely below the viewport.
+        ready = entry.boundingClientRect.top >= (entry.rootBounds?.bottom ?? window.innerHeight);
+        offerHeading.classList.remove('enter-chapter');
+      } else if (ready) {
+        offerHeading.classList.add('enter-chapter');
+        ready = false;
+      }
+    }
   });
   chapterEntrance.observe(offerHeading.querySelector('strong'));
 }
