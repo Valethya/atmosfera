@@ -265,12 +265,12 @@
   }
   .sample { width: min(69vw, 21rem); }
   .dam .sample, .inter .sample { width: min(78vw, 25rem); }
-  .inter .sample { margin-bottom: 1.5rem; }
+  .inter .sample { aspect-ratio: 1 / 1.5; }
   .sample a { bottom: 3rem; right: -7%; width: max(34%, 5.5rem); }
   .service-copy {
     position: relative;
     width: min(100%, 32rem);
-    margin-top: -2.25rem;
+    margin-top: clamp(1.5rem, 6.5vw, 2rem);
     padding: 1.5rem;
     background: var(--surface);
     color: var(--text);
