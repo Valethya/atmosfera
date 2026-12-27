@@ -136,7 +136,7 @@
   text-transform: lowercase;
 }
 .step-controls b { display: block; font-size: 2.4em; margin-top: .4em; color: #484848; }
-.step-controls button[aria-pressed=false]:not(:hover) { color: var(--orange); }
+.step-controls button[aria-pressed=false]:not(:hover) { color: #000; }
 .step-controls button:is(:hover,[aria-pressed=true]), .step-controls button[aria-pressed=true] b {
   color: var(--blue);
   font-weight: 700;
