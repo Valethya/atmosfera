@@ -134,9 +134,14 @@
   transform: translate(-50%,50%);
   pointer-events: none;
 }
-.step-controls::after {
-  width: 1.35rem;
+.step-controls button[aria-pressed=true]::after { visibility: hidden; }
+.step-controls::after, .step-controls button[aria-pressed=true]::after {
+  width: 2rem;
+  border-radius: 0;
   background: #ff6700;
+  mask: url('/favicon.svg') center / contain no-repeat;
+}
+.step-controls::after {
   left: calc((var(--step) + .5) * 100% / 6);
   transition: left .35s ease;
 }
@@ -162,7 +167,7 @@
   .step-controls button { font-size: clamp(.72rem, 3vw, 1rem); border-bottom: 2px solid; padding-bottom: .6rem; }
   .step-controls b { font-size: 1.7em; }
   .step-controls::after { display: none; }
-  .step-controls button[aria-pressed=true]::after { background: #ff6700; }
+  .step-controls button[aria-pressed=true]::after { visibility: visible; width: 1.5rem; bottom: -1px; }
   .step-copy h3, .step-copy p, .step-copy > div > div { margin-inline: 0; }
   .step-copy > div > div { text-align: left; }
 }
