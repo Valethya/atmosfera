@@ -65,21 +65,30 @@ if ('IntersectionObserver' in window) {
 }
 
 // Observe the lettering itself, not the generous space around the chapter.
-const offerHeading = document.getElementById('offer-title');
-if (offerHeading && 'IntersectionObserver' in window &&
+if ('IntersectionObserver' in window &&
     !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  let ready = true;
-  const chapterEntrance = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) {
-        // Rearm only once the lettering is entirely below the viewport.
-        ready = entry.boundingClientRect.top >= (entry.rootBounds?.bottom ?? window.innerHeight);
-        offerHeading.classList.remove('enter-chapter');
-      } else if (ready) {
-        offerHeading.classList.add('enter-chapter');
-        ready = false;
+  for (const heading of document.querySelectorAll('.studio .chapter')) {
+    let ready = true;
+    const lettering = heading.querySelector('strong');
+    // A jump to the top can skip the observer’s entire visible range.
+    window.addEventListener('scroll', () => {
+      if (!ready && lettering.getBoundingClientRect().top >= window.innerHeight) {
+        ready = true;
+        heading.classList.remove('enter-chapter');
       }
-    }
-  });
-  chapterEntrance.observe(offerHeading.querySelector('strong'));
+    }, { passive: true });
+    const chapterEntrance = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) {
+          // Rearm only once the lettering is entirely below the viewport.
+          ready = entry.boundingClientRect.top >= (entry.rootBounds?.bottom ?? window.innerHeight);
+          heading.classList.remove('enter-chapter');
+        } else if (ready) {
+          heading.classList.add('enter-chapter');
+          ready = false;
+        }
+      }
+    });
+    chapterEntrance.observe(lettering);
+  }
 }
