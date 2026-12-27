@@ -43,7 +43,7 @@
 .showcase::before {
   content: '';
   grid-column: 1 / -1;
-  min-height: 56svh;
+  min-height: min(40svh, 24rem);
   background: var(--surface);
   border-radius: 1rem;
   z-index: -1;
@@ -75,7 +75,13 @@
     justify-content: center;
     font-size: clamp(1rem, 1.32vw, 1.22rem);
   }
-  .showcase.dam { grid-template-columns: 48% 52%; }
+  .showcase.dam, .showcase.inter { grid-template-columns: 48% 52%; }
+  .showcase.inter .sample {
+    width: min(100%, 60svh);
+    max-width: 100%;
+    aspect-ratio: 1 / 1.46;
+  }
+  .showcase .pitch p { margin-top: 1em; }
   .dam .sample { width: min(100%, 68svh); max-width: 100%; }
   .menu .sample { width: min(85%, 44svh); }
 
