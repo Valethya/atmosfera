@@ -29,24 +29,29 @@
 .showcase {
   min-height: 100svh;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  width: min(100%, clamp(48rem, 74vw, 68rem));
+  margin-inline: auto;
+  grid-template-columns: 43% 57%;
+  grid-template-rows: 1fr auto 1fr;
   align-content: center;
   padding-block: 6svh;
   isolation: isolate;
 }
-.showcase::before, .pitch, .sample { grid-row: 1; align-self: center; }
+.showcase.menu { grid-template-columns: 57% 43%; }
+.showcase::before, .pitch { grid-row: 2; }
+.sample { grid-row: 1 / -1; align-self: center; }
 .showcase::before {
   content: '';
   grid-column: 1 / -1;
-  height: 100%;
-  max-height: max(58svh, 26rem);
+  min-height: 56svh;
   background: var(--surface);
   border-radius: 1rem;
   z-index: -1;
 }
 .pitch {
   grid-column: 2;
-  padding: clamp(1.6rem, 3vw, 3.5rem);
+  align-self: center;
+  padding: clamp(1.25rem, 3svh, 2rem) clamp(1.5rem, 2.5vw, 3rem);
   color: var(--text);
   background: var(--surface);
   border-radius: 1rem;
@@ -59,6 +64,13 @@
   line-height: 1;
   letter-spacing: -.04em;
   margin: 0 0 .32em;
+}
+@media (min-width: 801px) {
+  .pitch h3 { font-size: clamp(2.35rem, 4.15vw, 4rem); letter-spacing: -.015em; }
+  .pitch { font-size: clamp(1rem, 1.32vw, 1.22rem); }
+  .dam .sample { justify-self: start; margin-left: 10%; }
+  .dam .pitch { padding-left: 0; }
+  .dam { grid-template-columns: min(43%, calc(30svh + 9%)) 1fr; }
 }
 .pitch strong { font-size: 1.16em; }
 .pitch p { margin: 1.4em 0 .3em; }
@@ -76,7 +88,7 @@
 .sample > img {
   display: block;
   width: auto;
-  height: 86svh;
+  height: 82svh;
   max-width: 100%;
   object-fit: contain;
   filter: drop-shadow(0 10px 14px #1112);
@@ -160,7 +172,8 @@
 .detail a { color: inherit; }
 @media (max-width: 800px) {
   .chapter { min-height: 54svh; font-size: 6.3vw; }
-  .showcase { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .showcase::before { display: none; }
+  .showcase { width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
   .sample { max-width: 72%; z-index: 1; }
   .sample > img, .inter .sample > img { height: min(52svh, 28rem); }
   .pitch { width: 100%; margin-top: -4rem; padding: 6rem 6% 2rem; }
