@@ -110,7 +110,7 @@
 }
 .step-copy, .step-copy > div:not([hidden]) { display: contents; }
 .step-copy h3, .step-copy p, .step-copy > div > div { margin: 0 4%; }
-.step-copy h3 { font-size: clamp(2rem, 4vw, 3.75rem); }
+.step-copy h3 { color: var(--orange); font-size: clamp(2rem, 4vw, 3.75rem); }
 .step-copy p { margin-top: calc(-1 * clamp(2rem, 7svh, 5rem) + .5rem); font-size: clamp(1.1rem, 2vw, 1.8rem); }
 .step-copy > div > div {
   padding: clamp(1.5rem, 4vw, 4rem);
@@ -136,6 +136,7 @@
   text-transform: lowercase;
 }
 .step-controls b { display: block; font-size: 2.4em; margin-top: .4em; color: #484848; }
+.step-controls button[aria-pressed=false]:not(:hover) { color: var(--orange); }
 .step-controls button:is(:hover,[aria-pressed=true]), .step-controls button[aria-pressed=true] b {
   color: var(--blue);
   font-weight: 700;
@@ -290,6 +291,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .chapter.waiting-chapter > * { opacity: 0; }
   .chapter.enter-chapter > * {
     --offset: clamp(36px, 9vw, 132px);
     animation: chapter-in 1200ms cubic-bezier(.2,.75,.25,1) backwards;

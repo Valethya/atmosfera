@@ -64,31 +64,28 @@ if ('IntersectionObserver' in window) {
   document.querySelectorAll('.showcase .sample, .service-copy').forEach(item => entrance.observe(item));
 }
 
-// Observe the lettering itself, not the generous space around the chapter.
-if ('IntersectionObserver' in window &&
-    !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  for (const heading of document.querySelectorAll('.studio .chapter')) {
-    let ready = true;
-    const lettering = heading.querySelector('strong');
-    // A jump to the top can skip the observer’s entire visible range.
-    window.addEventListener('scroll', () => {
-      if (!ready && lettering.getBoundingClientRect().top >= window.innerHeight) {
-        ready = true;
-        heading.classList.remove('enter-chapter');
-      }
-    }, { passive: true });
-    const chapterEntrance = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) {
-          // Rearm only once the lettering is entirely below the viewport.
-          ready = entry.boundingClientRect.top >= (entry.rootBounds?.bottom ?? window.innerHeight);
-          heading.classList.remove('enter-chapter');
-        } else if (ready) {
-          heading.classList.add('enter-chapter');
-          ready = false;
-        }
-      }
-    });
-    chapterEntrance.observe(lettering);
-  }
+// Prepare offscreen headings before their first visible frame, including anchor jumps.
+const chapters = [...document.querySelectorAll('.studio .chapter')].map(heading => ({
+  heading,
+  lettering: heading.querySelector('strong'),
+}));
+
+function syncChapters() {
+  const positions = chapters.map(({ lettering }) => lettering.getBoundingClientRect());
+  chapters.forEach(({ heading }, index) => {
+    const { top, bottom } = positions[index];
+    if (top >= window.innerHeight) {
+      heading.classList.remove('enter-chapter');
+      heading.classList.add('waiting-chapter');
+    } else if (bottom <= 0) {
+      heading.classList.remove('waiting-chapter', 'enter-chapter');
+    } else {
+      heading.classList.replace('waiting-chapter', 'enter-chapter');
+    }
+  });
 }
+
+syncChapters();
+window.addEventListener('scroll', syncChapters, { passive: true });
+window.addEventListener('resize', syncChapters);
+window.addEventListener('pageshow', syncChapters);
