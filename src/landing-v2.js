@@ -32,176 +32,52 @@ const opticalLayers = Object.fromEntries(
   ]),
 );
 
-const layerResponses = {
-  halo: 0.07,
-  orange: 0.115,
-  red: 0.09,
-  blue: 0.07,
-};
-
 const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
 const lerp = (a, b, t) => a + (b - a) * t;
 const easeInOutCubic = t => t < 0.5
   ? 4 * t * t * t
   : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
-const mobileFrames = [
-  {
-    id: 'home',
-    halo:   { x: 82, y: 56, sx: 1.05, sy: .92, r: 0, o: .48 },
-    orange: { x: 84, y: 57, sx: .90,  sy: .84, r: 0, o: .84 },
-    red:    { x: 87, y: 58, sx: .76,  sy: .78, r: 0, o: .78 },
-    blue:   { x: 92, y: 60, sx: .54,  sy: .56, r: 0, o: 1 },
-  },
-  {
-    id: 'construir',
-    halo:   { x: 49, y: 46, sx: 1.75, sy: 1.55, r: -6,  o: .58 },
-    orange: { x: 52, y: 40, sx: 1.42, sy: 1.18, r: -8,  o: .78 },
-    red:    { x: 61, y: 47, sx: 1.30, sy: 1.42, r: -12, o: .76 },
-    blue:   { x: 67, y: 58, sx: 1.06, sy: 1.18, r: 6,   o: .94 },
-  },
-  {
-    id: 'refraccion',
-    halo:   { x: 43, y: 49, sx: 1.96, sy: 1.28, r: -10, o: .55 },
-    orange: { x: 35, y: 43, sx: 1.70, sy: .92,  r: -17, o: .77 },
-    red:    { x: 50, y: 51, sx: 1.44, sy: 1.02, r: -9,  o: .74 },
-    blue:   { x: 63, y: 57, sx: 1.03, sy: .84,  r: 10,  o: .92 },
-  },
-  {
-    id: 'proceso',
-    halo:   { x: 30, y: 49, sx: 1.95, sy: 1.35, r: -10, o: .54 },
-    orange: { x: 23, y: 45, sx: 1.72, sy: 1.02, r: -15, o: .75 },
-    red:    { x: 38, y: 53, sx: 1.50, sy: 1.08, r: -11, o: .72 },
-    blue:   { x: 51, y: 58, sx: 1.14, sy: .94,  r: 5,   o: .90 },
-  },
-  {
-    id: 'principio',
-    halo:   { x: 74, y: 52, sx: 1.55, sy: 1.75, r: 8,  o: .53 },
-    orange: { x: 78, y: 47, sx: 1.23, sy: 1.50, r: 12, o: .73 },
-    red:    { x: 70, y: 56, sx: 1.18, sy: 1.60, r: 8,  o: .70 },
-    blue:   { x: 68, y: 64, sx: .92,  sy: 1.26, r: 3,  o: .92 },
-  },
-  {
-    id: 'agenda',
-    halo:   { x: 28, y: 47, sx: 1.88, sy: 1.38, r: -8,  o: .53 },
-    orange: { x: 20, y: 43, sx: 1.65, sy: 1.10, r: -12, o: .74 },
-    red:    { x: 34, y: 51, sx: 1.48, sy: 1.16, r: -6,  o: .71 },
-    blue:   { x: 46, y: 59, sx: 1.12, sy: .98,  r: 6,   o: .90 },
-  },
-  {
-    id: 'proyectos',
-    halo:   { x: 24, y: 60, sx: 1.30, sy: 1.10, r: 0, o: .40 },
-    orange: { x: 20, y: 58, sx: 1.10, sy: .90, r: 0, o: .58 },
-    red:    { x: 31, y: 65, sx: .90, sy: .85, r: 0, o: .54 },
-    blue:   { x: 41, y: 72, sx: .72, sy: .70, r: 0, o: .70 },
-  },
-  {
-    id: 'preguntas',
-    halo:   { x: 76, y: 50, sx: 1.62, sy: 1.32, r: 6,  o: .52 },
-    orange: { x: 72, y: 43, sx: 1.36, sy: 1.12, r: 9,  o: .72 },
-    red:    { x: 68, y: 51, sx: 1.28, sy: 1.22, r: 5,  o: .69 },
-    blue:   { x: 78, y: 60, sx: 1.00, sy: 1.05, r: 2,  o: .91 },
-  },
-  {
-    id: 'cierre',
-    halo:   { x: 45, y: 56, sx: 1.82, sy: 1.58, r: -4, o: .54 },
-    orange: { x: 39, y: 51, sx: 1.50, sy: 1.36, r: -6, o: .75 },
-    red:    { x: 51, y: 58, sx: 1.32, sy: 1.46, r: -2, o: .72 },
-    blue:   { x: 62, y: 65, sx: 1.02, sy: 1.20, r: 4,  o: .92 },
-  },
-];
+// The hero defines the shape. All layers travel together, in viewport units.
+const mobileShape = {
+  halo:   { x: 82, y: 56, sx: 1.05, sy: .92, o: .48 },
+  orange: { x: 84, y: 57, sx: .90, sy: .84, o: .84 },
+  red:    { x: 87, y: 58, sx: .76, sy: .78, o: .78 },
+  blue:   { x: 92, y: 60, sx: .54, sy: .56, o: 1 },
+};
+const desktopShape = {
+  halo:   { x: 73, y: 62, sx: 1.26, sy: 1.12, o: .60 },
+  orange: { x: 74, y: 61, sx: 1.10, sy: 1.02, o: .88 },
+  red:    { x: 76, y: 61, sx: .92, sy: .94, o: .82 },
+  blue:   { x: 78, y: 62, sx: .65, sy: .68, o: 1 },
+};
 
-const desktopFrames = [
-  {
-    id: 'home',
-    halo:   { x: 73, y: 62, sx: 1.26, sy: 1.12, r: 0, o: .60 },
-    orange: { x: 74, y: 61, sx: 1.10, sy: 1.02, r: 0, o: .88 },
-    red:    { x: 76, y: 61, sx: .92,  sy: .94,  r: 0, o: .82 },
-    blue:   { x: 78, y: 62, sx: .65,  sy: .68,  r: 0, o: 1 },
-  },
-  {
-    id: 'construir',
-    halo:   { x: 53, y: 46, sx: 1.68, sy: 1.46, r: -6,  o: .56 },
-    orange: { x: 54, y: 40, sx: 1.38, sy: 1.14, r: -8,  o: .76 },
-    red:    { x: 61, y: 47, sx: 1.25, sy: 1.34, r: -11, o: .74 },
-    blue:   { x: 66, y: 57, sx: 1.02, sy: 1.12, r: 5,   o: .92 },
-  },
-  {
-    id: 'refraccion',
-    halo:   { x: 45, y: 48, sx: 1.82, sy: 1.22, r: -9,  o: .53 },
-    orange: { x: 38, y: 43, sx: 1.58, sy: .90,  r: -15, o: .74 },
-    red:    { x: 50, y: 50, sx: 1.36, sy: .98,  r: -8,  o: .71 },
-    blue:   { x: 61, y: 56, sx: .98,  sy: .82,  r: 9,   o: .89 },
-  },
-  {
-    id: 'proceso',
-    halo:   { x: 32, y: 50, sx: 1.86, sy: 1.28, r: -10, o: .52 },
-    orange: { x: 26, y: 45, sx: 1.64, sy: .98,  r: -14, o: .73 },
-    red:    { x: 39, y: 52, sx: 1.42, sy: 1.04, r: -10, o: .70 },
-    blue:   { x: 50, y: 58, sx: 1.08, sy: .92,  r: 4,   o: .88 },
-  },
-  {
-    id: 'principio',
-    halo:   { x: 70, y: 53, sx: 1.42, sy: 1.64, r: 7, o: .50 },
-    orange: { x: 73, y: 47, sx: 1.16, sy: 1.42, r: 9, o: .70 },
-    red:    { x: 68, y: 56, sx: 1.08, sy: 1.50, r: 7, o: .68 },
-    blue:   { x: 68, y: 64, sx: .84,  sy: 1.18, r: 3, o: .90 },
-  },
-  {
-    id: 'agenda',
-    halo:   { x: 34, y: 48, sx: 1.78, sy: 1.30, r: -7, o: .50 },
-    orange: { x: 28, y: 43, sx: 1.55, sy: 1.02, r: -11, o: .71 },
-    red:    { x: 40, y: 51, sx: 1.38, sy: 1.10, r: -6, o: .68 },
-    blue:   { x: 51, y: 59, sx: 1.04, sy: .94, r: 5, o: .88 },
-  },
-  {
-    id: 'proyectos',
-    halo:   { x: 20, y: 65, sx: 1.40, sy: 1.15, r: 0, o: .40 },
-    orange: { x: 16, y: 61, sx: 1.20, sy: .95, r: 0, o: .58 },
-    red:    { x: 29, y: 70, sx: 1.00, sy: .90, r: 0, o: .54 },
-    blue:   { x: 39, y: 76, sx: .78, sy: .72, r: 0, o: .70 },
-  },
-  {
-    id: 'preguntas',
-    halo:   { x: 68, y: 50, sx: 1.52, sy: 1.24, r: 5, o: .49 },
-    orange: { x: 67, y: 44, sx: 1.27, sy: 1.06, r: 8, o: .69 },
-    red:    { x: 63, y: 51, sx: 1.18, sy: 1.14, r: 4, o: .66 },
-    blue:   { x: 72, y: 60, sx: .94, sy: 1.00, r: 2, o: .89 },
-  },
-  {
-    id: 'cierre',
-    halo:   { x: 46, y: 56, sx: 1.70, sy: 1.46, r: -4, o: .51 },
-    orange: { x: 41, y: 51, sx: 1.42, sy: 1.27, r: -6, o: .71 },
-    red:    { x: 52, y: 57, sx: 1.24, sy: 1.36, r: -2, o: .68 },
-    blue:   { x: 61, y: 64, sx: .98, sy: 1.12, r: 4, o: .90 },
-  },
-];
-
-function getFrames() {
-  const source = window.innerWidth < 760 ? mobileFrames : desktopFrames;
-
-  return source
-    .map(frame => {
-      const section = document.getElementById(frame.id);
-      return section ? { ...frame, top: section.offsetTop } : null;
-    })
-    .filter(Boolean);
-}
-
-function interpolateLayer(from, to, progress) {
-  const t = easeInOutCubic(clamp(progress));
-  return {
-    x: lerp(from.x, to.x, t),
-    y: lerp(from.y, to.y, t),
-    sx: lerp(from.sx, to.sx, t),
-    sy: lerp(from.sy, to.sy, t),
-    r: lerp(from.r, to.r, t),
-    o: lerp(from.o, to.o, t),
-  };
+function getFrames(shape) {
+  const stops = [
+    ['home', shape.red.x, shape.red.y],
+    ['construir', 96, 93],
+    ['ejemplo-dam', 26, 48],
+    ['ejemplo-menu', 74, 52],
+    ['ejemplo-inter', 29, 54],
+    ['refraccion', 12, 80],
+    ['proceso', 8, 86],
+    ['principio', 78, 52],
+    ['agenda', 33, 45],
+    ['proyectos', 25, 56],
+    ['preguntas', 72, 50],
+    ['cierre', 52, 57],
+  ];
+  return stops.flatMap(([id, x, y]) => {
+    const section = document.getElementById(id);
+    if (!section) return [];
+    const top = section.getBoundingClientRect().top + window.scrollY;
+    return [{ top, x: x - shape.red.x, y: y - shape.red.y }];
+  });
 }
 
 function getTargetStates() {
-  const frames = getFrames();
+  const shape = window.innerWidth < 760 ? mobileShape : desktopShape;
+  const frames = getFrames(shape);
   if (!frames.length) return {};
 
   const scroll = window.scrollY;
@@ -223,8 +99,12 @@ function getTargetStates() {
     }
   }
 
+  const t = easeInOutCubic(clamp(progress));
+  const dx = lerp(from.x, to.x, t);
+  const dy = lerp(from.y, to.y, t);
   return Object.keys(layers).reduce((result, name) => {
-    result[name] = interpolateLayer(from[name], to[name], progress);
+    const layer = shape[name];
+    result[name] = { ...layer, x: layer.x + dx, y: layer.y + dy };
     return result;
   }, {});
 }
@@ -238,7 +118,6 @@ function applyStateToElement(element, state) {
 
   element.style.transform = [
     `translate3d(calc(${state.x.toFixed(3)}vw - 50%), calc(${state.y.toFixed(3)}vh - 50%), 0)`,
-    `rotate(${state.r.toFixed(3)}deg)`,
     `scale(${state.sx.toFixed(4)}, ${state.sy.toFixed(4)})`,
   ].join(' ');
   element.style.opacity = state.o.toFixed(3);
@@ -255,11 +134,7 @@ function cloneState(state) {
 
 function stateDistance(a, b) {
   return Math.abs(a.x - b.x)
-    + Math.abs(a.y - b.y)
-    + Math.abs(a.sx - b.sx) * 10
-    + Math.abs(a.sy - b.sy) * 10
-    + Math.abs(a.r - b.r) * .2
-    + Math.abs(a.o - b.o) * 5;
+    + Math.abs(a.y - b.y);
 }
 
 function animateField() {
@@ -273,17 +148,16 @@ function animateField() {
     if (!currentStates[name]) currentStates[name] = cloneState(target);
 
     const current = currentStates[name];
-    const response = layerResponses[name] ?? .09;
+    const response = .09;
 
     if (reducedMotionQuery.matches) {
       Object.assign(current, target);
     } else {
       current.x = lerp(current.x, target.x, response);
       current.y = lerp(current.y, target.y, response);
-      current.sx = lerp(current.sx, target.sx, response);
-      current.sy = lerp(current.sy, target.sy, response);
-      current.r = lerp(current.r, target.r, response);
-      current.o = lerp(current.o, target.o, Math.min(.18, response * 1.6));
+      current.sx = target.sx;
+      current.sy = target.sy;
+      current.o = target.o;
     }
 
     applyLayerState(name, current);
