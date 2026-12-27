@@ -50,28 +50,33 @@ positionPanels();
 selectStep(0, false);
 controls.hidden = false;
 
-// In desktop layouts the photo triggers both parts. On mobile the copy
-// can be a full screen below the photo, so it has its own trigger.
-if ('IntersectionObserver' in window) {
-  const entrance = new IntersectionObserver(entries => {
-    for (const { target, isIntersecting, boundingClientRect } of entries) {
-      if (!isIntersecting && boundingClientRect.top >= window.innerHeight) continue;
-      entrance.unobserve(target);
-      const item = target.matches('.sample') ? target.closest('.showcase') : target;
-      item.classList.remove('service-waiting');
-      if (isIntersecting && boundingClientRect.top >= 0) {
-        item.classList.add('service-arriving');
-        setTimeout(() => item.classList.remove('service-arriving'), 1200);
-      }
-    }
-  });
-  document.querySelectorAll('.showcase .sample, .service-copy').forEach(target => {
-    const item = target.matches('.sample') ? target.closest('.showcase') : target;
-    if (target.getBoundingClientRect().top >= window.innerHeight) {
-      item.classList.add('service-waiting');
-    }
-    entrance.observe(target);
-  });
+// Measure layout positions so the entrance transform cannot retrigger itself.
+const services = [...document.querySelectorAll('.showcase')].map(card => ({
+  card, photo: card.querySelector('.sample'), copy: card.querySelector('.service-copy'),
+}));
+
+document.addEventListener('animationend', event => {
+  if (event.animationName !== 'service-enter') return;
+  if (event.target.matches('.service-copy, .showcase')) {
+    event.target.classList.remove('service-arriving');
+  } else if (mobile.matches && event.target.matches('.sample')) {
+    event.target.closest('.showcase').classList.remove('service-arriving');
+  }
+});
+
+function syncService(item, anchor) {
+  let top = -window.scrollY;
+  for (let node = anchor; node; node = node.offsetParent) top += node.offsetTop;
+  const height = window.innerHeight;
+  if (top >= height) {
+    item.classList.remove('service-arriving');
+    item.classList.add('service-waiting');
+  } else if (top < 0 && item.classList.contains('service-waiting')) {
+    // A direct jump past a service should leave it readable on the way back.
+    item.classList.remove('service-waiting');
+  } else if (top <= height * .76) {
+    item.classList.replace('service-waiting', 'service-arriving');
+  }
 }
 
 // Prepare offscreen headings before their first visible frame, including anchor jumps.
@@ -81,6 +86,11 @@ const chapters = [...document.querySelectorAll('.studio .chapter')].map(heading 
 }));
 
 function syncChapters() {
+  for (const { card, photo, copy } of services) {
+    syncService(card, photo);
+    if (mobile.matches) syncService(copy, copy);
+    else copy.classList.remove('service-waiting', 'service-arriving');
+  }
   const positions = chapters.map(({ lettering }) => lettering.getBoundingClientRect());
   chapters.forEach(({ heading }, index) => {
     const { top, bottom } = positions[index];

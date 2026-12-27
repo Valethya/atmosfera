@@ -222,10 +222,10 @@
 @media (prefers-reduced-motion: no-preference) {
   .showcase.service-waiting:not(:focus-within) .sample { opacity: 0; }
   .showcase.service-arriving:not(:focus-within) .sample {
-    animation: service-enter 820ms cubic-bezier(.2,.7,.3,1) backwards;
+    animation: service-enter 1300ms cubic-bezier(.32,.08,.18,1) backwards;
   }
   @keyframes service-enter {
-    from { opacity: 0; transform: translateY(36px); }
+    from { opacity: 0; transform: translateY(clamp(56px, 9svh, 90px)); }
     to { opacity: 1; transform: translateY(0); }
   }
 }
@@ -234,13 +234,13 @@
   .showcase.service-waiting:not(:focus-within) .pitch { opacity: 0; }
   .showcase.service-arriving:not(:focus-within)::before,
   .showcase.service-arriving:not(:focus-within) .pitch {
-    animation: service-enter 820ms cubic-bezier(.2,.7,.3,1) 180ms backwards;
+    animation: service-enter 1300ms cubic-bezier(.32,.08,.18,1) 300ms backwards;
   }
 }
 @media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
   .service-copy.service-waiting:not(:focus-within) { opacity: 0; }
   .service-copy.service-arriving:not(:focus-within) {
-    animation: service-enter 820ms cubic-bezier(.2,.7,.3,1) 120ms backwards;
+    animation: service-enter 1300ms cubic-bezier(.32,.08,.18,1) 160ms backwards;
   }
 }
 @media (max-width: 800px) {
