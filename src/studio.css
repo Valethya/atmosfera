@@ -263,13 +263,11 @@
     font-size: clamp(2rem, 8.6vw, 2.65rem);
     letter-spacing: -.025em;
   }
-  .sample { width: min(62vw, 19rem); }
-  .dam .sample, .inter .sample { width: min(68vw, 22rem); }
+  .showcase .sample, .service-copy { width: min(82vw, 30rem); max-width: 100%; }
   .inter .sample { aspect-ratio: 1 / 1.5; }
-  .sample a { bottom: 3rem; right: -7%; width: max(34%, 5.5rem); }
+  .sample a { bottom: 1rem; right: 0; width: max(29%, 5.5rem); }
   .service-copy {
     position: relative;
-    width: min(82vw, 30rem);
     margin-top: clamp(1.5rem, 6.5vw, 2rem);
     padding: clamp(1.125rem, 4.5vw, 1.5rem);
     background: var(--surface);
