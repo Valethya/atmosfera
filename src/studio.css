@@ -290,10 +290,13 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  #offer-title > * {
+  #offer-title.enter-chapter > * {
     --offset: clamp(36px, 9vw, 132px);
-    opacity: var(--arrival, 1);
-    transform: translateX(calc(var(--offset) * (1 - var(--arrival, 1))));
+    animation: chapter-in 1200ms cubic-bezier(.2,.75,.25,1) backwards;
   }
-  #offer-title > span { --offset: clamp(-132px, -9vw, -36px); }
+  #offer-title.enter-chapter > span { --offset: clamp(-132px, -9vw, -36px); }
+  @keyframes chapter-in {
+    from { opacity: 0; transform: translateX(var(--offset)); }
+    to { opacity: 1; transform: translateX(0); }
+  }
 }

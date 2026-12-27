@@ -64,31 +64,14 @@ if ('IntersectionObserver' in window) {
   document.querySelectorAll('.showcase .sample, .service-copy').forEach(item => entrance.observe(item));
 }
 
-// Couple the two halves to the same scroll position in both directions.
+// Observe the lettering itself, not the generous space around the chapter.
 const offerHeading = document.getElementById('offer-title');
-if (offerHeading) {
-  const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
-  let pending = false;
-  function updateArrival() {
-    pending = false;
-    if (!motion.matches) return;
-    const rect = offerHeading.getBoundingClientRect();
-    const center = (rect.top + rect.height / 2) / window.innerHeight;
-    // Start near the bottom and settle at 65% of viewport height.
-    const progress = Math.max(0, Math.min(1, (1.05 - center) / .4));
-    const arrival = String(progress * progress * (3 - 2 * progress));
-    if (offerHeading.style.getPropertyValue('--arrival') !== arrival) {
-      offerHeading.style.setProperty('--arrival', arrival);
-    }
-  }
-  function scheduleArrival() {
-    if (pending || !motion.matches) return;
-    pending = true;
-    requestAnimationFrame(updateArrival);
-  }
-  window.addEventListener('scroll', scheduleArrival, { passive: true });
-  window.addEventListener('resize', scheduleArrival);
-  window.addEventListener('pageshow', scheduleArrival);
-  motion.addEventListener('change', updateArrival);
-  updateArrival();
+if (offerHeading && 'IntersectionObserver' in window &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const chapterEntrance = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    chapterEntrance.disconnect();
+    offerHeading.classList.add('enter-chapter');
+  });
+  chapterEntrance.observe(offerHeading.querySelector('strong'));
 }
