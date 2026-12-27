@@ -1,3 +1,4 @@
+:root { --orange: #FF6200; --blue: #0055FF; }
 .studio {
   position: relative;
   width: min(89%, 1200px);
@@ -11,20 +12,20 @@
   min-height: 80svh;
   gap: .65em;
   margin: 0;
-  color: #c94700;
+  color: var(--orange);
   font-size: min(6vw, 5.4rem);
   text-transform: uppercase;
   line-height: 1.08;
 }
 .chapter span {
-  color: #075aff;
+  color: var(--blue);
   font-size: 2.65em;
   font-weight: 800;
   letter-spacing: -.06em;
 }
 .dam { --surface: #464646; --text: white; }
-.menu { --surface: #ff6900; --text: #111; }
-.inter { --surface: #0755ed; --text: white; }
+.menu { --surface: var(--orange); --text: #111; }
+.inter { --surface: var(--blue); --text: white; }
 .showcase {
   min-height: 100svh;
   display: grid;
@@ -119,7 +120,7 @@
 }
 .step-controls b { display: block; font-size: 2.4em; margin-top: .4em; color: #484848; }
 .step-controls button:is(:hover,[aria-pressed=true]), .step-controls button[aria-pressed=true] b {
-  color: #0053df;
+  color: var(--blue);
   font-weight: 700;
 }
 .step-controls button::after, .step-controls::after {
@@ -138,7 +139,7 @@
 .step-controls::after, .step-controls button[aria-pressed=true]::after {
   width: 2rem;
   border-radius: 0;
-  background: #ff6700;
+  background: var(--orange);
   mask: url('/favicon.svg') center / contain no-repeat;
 }
 .step-controls::after {
@@ -177,15 +178,12 @@
 
 /* Keep the moving field visible without obscuring text or controls. */
 .studio { isolation: isolate; }
-.studio::before {
+#proceso::before {
   content: "";
   position: absolute;
   inset: -8svh calc(50% - 50vw);
-  background: linear-gradient(transparent, #ffffffe8 8svh, #ffffffa8 80svh, #ffffffa8 calc(100% - 10svh), transparent);
   z-index: -1;
   pointer-events: none;
-}
-#proceso::before {
   background: linear-gradient(transparent, #ffffffea 10svh, #ffffffde calc(100% - 10svh), transparent);
 }
 @media (prefers-reduced-motion: no-preference) {

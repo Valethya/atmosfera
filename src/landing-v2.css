@@ -5,10 +5,8 @@
   --ink: #111111;
   --muted: #6f6f6f;
   --line: rgba(17, 17, 17, 0.58);
-  --orange: #ff5a00;
   --red: #e8291f;
   --violet: #321049;
-  --blue: #075dff;
   --header-h: 72px;
   --page-pad: clamp(22px, 6vw, 72px);
   font-family: 'Bricolage Grotesque', Arial, sans-serif;
