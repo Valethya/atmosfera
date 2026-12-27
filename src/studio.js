@@ -50,18 +50,28 @@ positionPanels();
 selectStep(0, false);
 controls.hidden = false;
 
-// Animate each item once as it enters view. Content stays visible without JS.
+// In desktop layouts the photo triggers both parts. On mobile the copy
+// can be a full screen below the photo, so it has its own trigger.
 if ('IntersectionObserver' in window) {
   const entrance = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      entrance.unobserve(entry.target);
-      if (!mobile.matches || entry.boundingClientRect.top < 0) continue;
-      entry.target.classList.add('arrive');
-      setTimeout(() => entry.target.classList.remove('arrive'), 650);
+    for (const { target, isIntersecting, boundingClientRect } of entries) {
+      if (!isIntersecting && boundingClientRect.top >= window.innerHeight) continue;
+      entrance.unobserve(target);
+      const item = target.matches('.sample') ? target.closest('.showcase') : target;
+      item.classList.remove('service-waiting');
+      if (isIntersecting && boundingClientRect.top >= 0) {
+        item.classList.add('service-arriving');
+        setTimeout(() => item.classList.remove('service-arriving'), 1200);
+      }
     }
   });
-  document.querySelectorAll('.showcase .sample, .service-copy').forEach(item => entrance.observe(item));
+  document.querySelectorAll('.showcase .sample, .service-copy').forEach(target => {
+    const item = target.matches('.sample') ? target.closest('.showcase') : target;
+    if (target.getBoundingClientRect().top >= window.innerHeight) {
+      item.classList.add('service-waiting');
+    }
+    entrance.observe(target);
+  });
 }
 
 // Prepare offscreen headings before their first visible frame, including anchor jumps.

@@ -219,13 +219,28 @@
 @media (min-width: 801px) {
   .service-copy { display: contents; }
 }
-@media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
-  .showcase .arrive:not(:focus-within) {
-    animation: service-enter 480ms cubic-bezier(.2,.7,.3,1) backwards;
+@media (prefers-reduced-motion: no-preference) {
+  .showcase.service-waiting:not(:focus-within) .sample { opacity: 0; }
+  .showcase.service-arriving:not(:focus-within) .sample {
+    animation: service-enter 820ms cubic-bezier(.2,.7,.3,1) backwards;
   }
-  .showcase .service-copy.arrive:not(:focus-within) { animation-delay: 100ms; }
   @keyframes service-enter {
-    from { opacity: 0; transform: translateY(14px); }
+    from { opacity: 0; transform: translateY(36px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+@media (min-width: 801px) and (prefers-reduced-motion: no-preference) {
+  .showcase.service-waiting:not(:focus-within)::before,
+  .showcase.service-waiting:not(:focus-within) .pitch { opacity: 0; }
+  .showcase.service-arriving:not(:focus-within)::before,
+  .showcase.service-arriving:not(:focus-within) .pitch {
+    animation: service-enter 820ms cubic-bezier(.2,.7,.3,1) 180ms backwards;
+  }
+}
+@media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+  .service-copy.service-waiting:not(:focus-within) { opacity: 0; }
+  .service-copy.service-arriving:not(:focus-within) {
+    animation: service-enter 820ms cubic-bezier(.2,.7,.3,1) 120ms backwards;
   }
 }
 @media (max-width: 800px) {
