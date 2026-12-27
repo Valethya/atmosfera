@@ -87,7 +87,9 @@
 .pitch a {
   position: absolute;
   top: calc(100% + .75rem);
-  left: clamp(1.5rem, 2.5vw, 3rem);
+  right: 0;
+  width: max-content;
+  max-width: 100%;
   display: inline-flex;
   align-items: center;
   gap: .85rem;
@@ -95,7 +97,7 @@
   padding: .7rem 1.25rem;
   border: 1px solid #171717;
   border-radius: 999px;
-  background: white;
+  background: var(--paper);
   color: #171717;
   font-size: 1rem;
   font-weight: 650;
@@ -109,7 +111,12 @@
   background: currentColor;
   clip-path: polygon(16% 0,100% 0,100% 84%,86% 84%,86% 24%,10% 100%,0 90%,76% 14%,16% 14%);
 }
-.pitch a:is(:hover, :focus-visible) { background: #171717; color: white; }
+.menu .pitch a { left: 0; right: auto; }
+.pitch a:is(:hover, :focus-visible, :active) {
+  background: var(--surface);
+  border-color: var(--surface);
+  color: var(--text);
+}
 .pitch a:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 .sample {
   position: relative;
@@ -257,7 +264,6 @@
   }
   .service-copy strong { font-size: 1.25rem; }
   .pitch p { margin-top: 1em; }
-  .pitch a { left: 50%; transform: translateX(-50%); width: max-content; max-width: 100%; }
   .showcase, .showcase.menu { padding-bottom: 6.25rem; }
   .timeline { display: block; min-height: auto; padding-block: 3rem 5rem; }
   .step-controls:not([hidden]) {
