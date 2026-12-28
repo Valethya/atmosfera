@@ -1,0 +1,197 @@
+/* Process timeline adapted from codex/servicios-y-proceso. Scope the styles
+   to this section so the cards, FAQ and other decorative backdrops stay intact. */
+.section.content-section.type-section.process {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: clamp(42px, 6vw, 82px);
+}
+.type-section.process > .process-top {
+  position: relative;
+  top: auto;
+}
+.process .timeline {
+  --timeline-ink: #272727;
+  --timeline-accent: var(--blue);
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  gap: clamp(20px, 3.8vw, 54px);
+  align-content: center;
+  scroll-margin-top: var(--header-h);
+}
+/* Without JS all six stages remain readable, and unbound buttons stay hidden. */
+.process .step-copy { display: grid; gap: 24px; }
+.process .step-copy > div { display: grid; gap: 12px; }
+.process .timeline [hidden] { display: none !important; }
+.process .step-copy h3 {
+  color: var(--orange);
+  font-family: var(--type-display-face);
+  font-size: clamp(2rem, 4vw, 3.75rem);
+  font-weight: 750;
+  letter-spacing: -.04em;
+  line-height: 1;
+  margin: 0;
+}
+.process .step-copy p {
+  margin: 0;
+  font-family: var(--type-support-face);
+  font-size: clamp(1.1rem, 2vw, 1.8rem);
+  font-weight: 400;
+  line-height: 1.4;
+}
+.process .step-copy > div > div {
+  padding: clamp(1.5rem, 4vw, 3.25rem);
+  background: var(--timeline-ink);
+  color: #fff;
+  border-radius: 1rem;
+  font-family: var(--type-support-face);
+  font-size: clamp(1.1rem, 1.65vw, 1.4rem);
+  line-height: 1.6;
+  text-align: center;
+}
+.process .step-controls:not([hidden]) {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  border-bottom: 2px solid var(--timeline-ink);
+  min-width: 0;
+  margin-bottom: .5rem;
+}
+.process .step-controls button {
+  position: relative;
+  min-width: 0;
+  cursor: pointer;
+  padding: .6rem .2rem 2rem;
+  font: 400 clamp(.8rem, 1.25vw, 1.1rem)/1.25 var(--type-support-face);
+  text-transform: lowercase;
+  text-align: center;
+  overflow-wrap: anywhere;
+  transition: color .2s ease;
+}
+.process .step-controls button b {
+  display: block;
+  margin-top: .4em;
+  color: #484848;
+  font-family: var(--type-decorative-face);
+  font-size: clamp(1.9rem, 3vw, 2.75rem);
+  line-height: 1.15;
+  font-weight: 400;
+}
+.process .step-controls button:is(:hover,[aria-pressed=true]),
+.process .step-controls button:is(:hover,[aria-pressed=true]) b {
+  color: var(--timeline-accent);
+}
+.process .step-controls button[aria-pressed=true] { font-weight: 700; }
+.process .step-controls button:focus-visible {
+  outline: 2px solid var(--timeline-accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.process .step-controls button::after,
+.process .step-controls::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 50%;
+  width: .8rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--timeline-ink);
+  transform: translate(-50%, 50%);
+  pointer-events: none;
+}
+.process .step-controls button[aria-pressed=true]::after { visibility: hidden; }
+.process .step-controls::after,
+.process .step-controls button[aria-pressed=true]::after {
+  width: 1.9rem;
+  border-radius: 0;
+  background: var(--orange);
+  mask: url('/favicon.svg') center / contain no-repeat;
+}
+.process .step-controls::after {
+  left: var(--step-position, 8.333%);
+  transition: left .35s ease;
+}
+@media (min-width: 900px) {
+  .process .timeline[data-timeline-ready=true] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .process .timeline[data-timeline-ready=true] .step-copy,
+  .process .timeline[data-timeline-ready=true] .step-copy > div:not([hidden]) { display: contents; }
+  .process .timeline[data-timeline-ready=true] .step-copy h3 { grid-row: 1; }
+  .process .timeline[data-timeline-ready=true] .step-copy p { grid-row: 2; margin-top: calc(-.6 * clamp(20px, 3.8vw, 54px)); }
+  .process .timeline[data-timeline-ready=true] .step-controls { grid-row: 3; }
+  .process .timeline[data-timeline-ready=true] .step-copy > div > div { grid-row: 4; }
+}
+@media (max-width: 899px) {
+  .process .timeline { gap: 0; }
+  .process .timeline[data-timeline-ready=true] .step-copy:empty { display: none; }
+  .process .step-controls:not([hidden]) {
+    display: block;
+    border: 0;
+    padding-left: 2rem;
+    margin-bottom: 0;
+  }
+  .process .step-controls::before {
+    content: '';
+    position: absolute;
+    inset: 2rem auto 2rem calc(.875rem - 1px);
+    width: 2px;
+    background: var(--timeline-ink);
+    pointer-events: none;
+  }
+  .process .step-controls::after { display: none; }
+  .process .step-controls button {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    width: 100%;
+    min-height: 4rem;
+    padding: 0;
+    text-align: left;
+    text-transform: none;
+    font-size: clamp(1rem, 5vw, 1.35rem);
+    scroll-margin-top: calc(var(--header-h) + 16px);
+  }
+  .process .step-controls button b {
+    order: -1;
+    margin: 0;
+    font-size: 1.4em;
+  }
+  .process .step-controls button::after {
+    left: -1.125rem;
+    bottom: 50%;
+  }
+  .process .step-controls button[aria-pressed=true]::after { visibility: visible; width: 1.65rem; }
+  .process .step-controls > div:not([hidden]) {
+    background: var(--timeline-ink);
+    color: #fff;
+    border-radius: 1rem;
+    padding: clamp(1rem, 5vw, 1.65rem);
+    font-family: var(--type-support-face);
+    font-size: 1rem;
+    line-height: 1.6;
+    margin: 0 0 .75rem;
+    scroll-margin-bottom: 1rem;
+  }
+  .process .step-controls > div h3 { display: none; }
+  .process .step-controls > div p {
+    margin: 0 0 .7rem;
+    font: 700 1.15em/1.25 var(--type-display-face);
+  }
+  .process .step-copy > div > div { text-align: left; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .process .step-controls > div:not([hidden]),
+  .process .timeline[data-timeline-ready=true] .step-copy > div:not([hidden]) > * {
+    animation: process-stage-enter .25s ease-out;
+  }
+  @keyframes process-stage-enter {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .process .step-controls::after { transition: none; }
+}

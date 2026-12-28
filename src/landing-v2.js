@@ -8,6 +8,10 @@ import './projects.css';
 import './typography.css';
 import './typographic-parallax.css';
 import './typographic-parallax.js';
+import './process-timeline.css';
+import { initProcessTimeline } from './process-timeline.js';
+
+initProcessTimeline(document.querySelector('[data-process-timeline]'));
 
 const body = document.body;
 const menuToggle = document.querySelector('.menu-toggle');
