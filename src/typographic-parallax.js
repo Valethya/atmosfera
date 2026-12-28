@@ -1,0 +1,137 @@
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const words = [...document.querySelectorAll('.type-section')].map(section => ({
+  section,
+  word: section.querySelector(':scope > .type-backdrop > .type-word'),
+})).filter(item => item.word);
+const clamp = (value, lo, hi) => Math.min(hi, Math.max(lo, value));
+
+// In section-local coordinates the word follows 70% of viewport travel;
+// its net motion onscreen is therefore 30% of the content's scroll speed.
+let wordFrame = 0;
+function renderWords() {
+  wordFrame = 0;
+  const viewport = innerHeight;
+  for (const {section, word} of words) {
+    const rect = section.getBoundingClientRect();
+    if (rect.bottom < 0 || rect.top > viewport) continue;
+    const height = word.offsetHeight;
+    const end = Math.max(0, rect.height - height);
+    const local = motion.matches
+      ? clamp((rect.height - height) / 2, 0, end)
+      : clamp((viewport * .57 - rect.top) * .70 - height / 2, 0, end);
+    word.style.setProperty('--word-y', `${local.toFixed(2)}px`);
+  }
+}
+function requestWords() {
+  if (!wordFrame) wordFrame = requestAnimationFrame(renderWords);
+}
+addEventListener('scroll', requestWords, {passive:true});
+addEventListener('resize', requestWords, {passive:true});
+addEventListener('load', requestWords);
+motion.addEventListener('change', requestWords);
+document.fonts?.ready.then(requestWords);
+if ('ResizeObserver' in window) {
+  const observer = new ResizeObserver(requestWords);
+  words.forEach(({section}) => observer.observe(section));
+}
+requestWords();
+
+// Reveal each card separately, with the image entering shortly after its card.
+const enters = [...document.querySelectorAll('.type-enter')];
+if ('IntersectionObserver' in window && !motion.matches) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) if (entry.isIntersecting) {
+      entry.target.classList.remove('is-waiting');
+      observer.unobserve(entry.target);
+    }
+  }, {threshold: .08, rootMargin: '0px 0px -4% 0px'});
+  for (const element of enters) {
+    element.classList.add('is-waiting');
+    observer.observe(element);
+  }
+  motion.addEventListener('change', () => {
+    if (motion.matches) {
+      observer.disconnect();
+      enters.forEach(element => element.classList.remove('is-waiting'));
+    }
+  });
+}
+
+// A single accessible static phrase is retained for assistive technology and
+// for reduced motion; the duplicated animated visual track is aria-hidden.
+const marquees = [];
+for (const ribbon of document.querySelectorAll('[data-type-marquee]')) {
+  const original = ribbon.querySelector('.type-marquee-static');
+  const toggle = ribbon.querySelector('.type-marquee-toggle');
+  const phrases = [...original.querySelectorAll('span')].map(span => span.textContent);
+  const viewport = document.createElement('div');
+  viewport.className = 'type-marquee-viewport';
+  viewport.setAttribute('aria-hidden', 'true');
+  const track = document.createElement('div');
+  track.className = 'type-marquee-track';
+  const repeat = document.createElement('div');
+  repeat.className = 'type-marquee-repeat';
+  for (let i=0;i<3;i++) for (const phrase of phrases) {
+    const span = document.createElement('span');
+    span.textContent = phrase;
+    repeat.append(span, document.createElement('i'));
+  }
+  track.append(repeat, repeat.cloneNode(true));
+  viewport.append(track);
+  ribbon.insertBefore(viewport, toggle);
+  const item = {ribbon, track, viewport, original, toggle, visible: true, paused: false};
+  marquees.push(item);
+  const setPaused = paused => {
+    item.paused = paused;
+    ribbon.classList.toggle('is-paused', paused || !item.visible);
+    toggle.setAttribute('aria-pressed', String(paused));
+    toggle.setAttribute('aria-label', paused ? 'Reanudar el movimiento de la franja' : 'Pausar el movimiento de la franja');
+  };
+  const syncMotion = () => {
+    viewport.hidden = motion.matches;
+    toggle.hidden = motion.matches;
+    original.classList.toggle('type-visually-hidden', !motion.matches);
+  };
+  toggle.addEventListener('click', () => setPaused(!item.paused));
+  motion.addEventListener('change', syncMotion);
+  syncMotion();
+}
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const item = marquees.find(item => item.ribbon === entry.target);
+      if (!item) continue;
+      item.visible = entry.isIntersecting;
+      item.ribbon.classList.toggle('is-paused', !item.visible || item.paused);
+    }
+  });
+  marquees.forEach(item => observer.observe(item.ribbon));
+}
+
+// Brief, restrained scroll impulse, easing back to the base marquee speed.
+let previousY = scrollY, previousTime = performance.now(), speed = 1, targetSpeed = 1, speedFrame = 0;
+function changeSpeed() {
+  speedFrame = 0;
+  speed += (targetSpeed - speed) * .17;
+  targetSpeed += (1 - targetSpeed) * .09;
+  for (const item of marquees) {
+    if (!item.visible || item.paused) continue;
+    const animation = item.track.getAnimations?.()[0];
+    if (animation) animation.updatePlaybackRate(speed);
+  }
+  if (Math.abs(speed - 1) + Math.abs(targetSpeed - 1) > .025 && !motion.matches) {
+    speedFrame = requestAnimationFrame(changeSpeed);
+  } else {
+    speed = targetSpeed = 1;
+    for (const item of marquees) item.track.getAnimations?.()[0]?.updatePlaybackRate(1);
+  }
+}
+addEventListener('scroll', () => {
+  const now = performance.now();
+  const velocity = Math.abs(scrollY - previousY) / Math.max(16, now - previousTime);
+  previousY = scrollY;
+  previousTime = now;
+  if (motion.matches) return;
+  targetSpeed = 1 + Math.min(.8, velocity * .18);
+  if (!speedFrame) speedFrame = requestAnimationFrame(changeSpeed);
+}, {passive:true});

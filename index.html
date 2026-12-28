@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f5f5f5" />
+    <meta name="theme-color" content="#ffffff" />
     <title>Diseño web: landing pages, catálogos y páginas informativas | Atmósfera</title>
     <meta
       name="description"
@@ -67,56 +67,6 @@
   </head>
   <body>
     <div class="site-shell">
-      <div class="color-field" aria-hidden="true">
-        <div class="field-layer field-halo" data-field-layer="halo"></div>
-        <div class="field-layer field-orange" data-field-layer="orange"></div>
-        <div class="field-layer field-red" data-field-layer="red"></div>
-        <div class="field-layer field-blue" data-field-layer="blue"></div>
-      </div>
-
-      <div class="optical-window" aria-hidden="true">
-        <div class="optical-field">
-          <div class="field-layer field-halo" data-optical-layer="halo"></div>
-          <div class="field-layer field-orange" data-optical-layer="orange"></div>
-          <div class="field-layer field-red" data-optical-layer="red"></div>
-          <div class="field-layer field-blue" data-optical-layer="blue"></div>
-        </div>
-      </div>
-
-      <svg class="optical-defs" width="0" height="0" aria-hidden="true" focusable="false">
-        <defs>
-          <filter id="optical-displacement" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
-            <feTurbulence
-              id="optical-map-noise"
-              type="fractalNoise"
-              baseFrequency="0.048 0.0018"
-              numOctaves="1"
-              seed="17"
-              stitchTiles="stitch"
-              result="noise"
-            />
-            <feGaussianBlur in="noise" stdDeviation="0.95 0.08" result="softNoise" />
-            <feColorMatrix
-              in="softNoise"
-              type="matrix"
-              values="1 0 0 0 0
-                      0 0 0 0 .5
-                      0 0 0 0 .5
-                      0 0 0 1 0"
-              result="horizontalMap"
-            />
-            <feDisplacementMap
-              id="optical-displacement-map"
-              in="SourceGraphic"
-              in2="horizontalMap"
-              scale="0"
-              xChannelSelector="R"
-              yChannelSelector="G"
-            />
-          </filter>
-        </defs>
-      </svg>
-
       <header class="site-header">
         <a class="brand-star" href="#home" aria-label="Atmósfera — inicio"></a>
         <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">
@@ -146,58 +96,60 @@
           </div>
         </section>
 
-        <section class="section content-section offer" id="construir" aria-labelledby="offer-title">
-          <div class="reading-veil reading-veil--offer">
-            <h2 class="section-index" id="offer-title">
-              <span>01</span>
-              <strong class="reveal">QUÉ PODEMOS CONSTRUIR</strong>
-            </h2>
-
-            <div class="section-intro reveal">
-              <p class="section-lead">Una web clara, diseñada alrededor de lo que ofreces.</p>
-              <p class="section-copy">Desarrollamos principalmente landing pages y catálogos digitales. También creamos páginas informativas según el contenido de tu negocio.</p>
-            </div>
+        <section class="section content-section offer type-offer type-section" id="construir" aria-labelledby="offer-title">
+          <div class="type-backdrop" aria-hidden="true"><span class="type-word" style="--word-size: 34vw">CREAR</span></div>
+          <div class="type-offer-intro">
+            <h2 id="offer-title">Qué podemos<br />construir.</h2>
+            <p>Una web clara, diseñada alrededor de lo que ofreces.</p>
           </div>
 
-          <div class="editorial-accordion offer-accordion" data-accordion="offer">
-            <details class="editorial-item">
-              <summary>
-                <span class="accordion-heading"><strong>Landing page</strong><small>Una oferta, un objetivo claro</small></span>
-                <span class="accordion-toggle" aria-hidden="true"></span>
-              </summary>
-              <div class="accordion-body reading-veil reading-veil--message">
-                <p>Presenta un servicio, producto o campaña y guía a tus clientes a consultar, cotizar o comprar por el canal que ya utilizas.</p>
-                <p class="accordion-note">Para servicios y campañas concretas</p>
-              </div>
-            </details>
+          <div class="type-stage">
+            <div class="type-service-list">
+              <article class="type-service-row">
+                <div class="type-service-card type-card-orange type-enter">
+                  <h3>Landing<br />page.</h3>
+                  <p>Una oferta, un objetivo claro. Presenta un servicio, producto o campaña y guía a tus clientes a dar el siguiente paso.</p>
+                  <a class="type-card-link" href="#cierre" aria-label="Consultar por una landing page">Consultar <span aria-hidden="true">↗</span></a>
+                </div>
+                <figure class="type-service-visual type-visual-single type-enter type-enter-visual">
+                  <img src="/img/dam-films.png" alt="Vista del diseño web de DAM Films" width="909" height="1080" loading="lazy" decoding="async" />
+                </figure>
+              </article>
 
-            <details class="editorial-item">
-              <summary>
-                <span class="accordion-heading"><strong>Catálogo digital</strong><small>Productos o servicios organizados</small></span>
-                <span class="accordion-toggle" aria-hidden="true"></span>
-              </summary>
-              <div class="accordion-body reading-veil reading-veil--message">
-                <p>Organiza productos o servicios con imágenes, descripciones y enlaces para que tus clientes consulten o compren por tus canales actuales.</p>
-                <p class="accordion-note">Para mostrar tu oferta y facilitar consultas</p>
-              </div>
-            </details>
+              <article class="type-service-row type-service-row-reverse">
+                <div class="type-service-card type-card-sand type-enter">
+                  <h3>Catálogo<br />digital.</h3>
+                  <p>Organiza tus productos o servicios con imágenes, descripciones y enlaces a tus canales de consulta o compra.</p>
+                  <a class="type-card-link" href="#cierre" aria-label="Consultar por un catálogo digital">Consultar <span aria-hidden="true">↗</span></a>
+                </div>
+                <figure class="type-service-visual type-visual-pair type-enter type-enter-visual">
+                  <img src="/img/fuego-y-brasa-1.png" alt="Portada del menú digital Fuego y Mesa" width="743" height="1364" loading="lazy" decoding="async" />
+                  <img src="/img/fuego-y-brasa-2.png" alt="Detalle del catálogo de productos del menú Fuego y Mesa" width="1139" height="1368" loading="lazy" decoding="async" />
+                </figure>
+              </article>
 
-            <details class="editorial-item">
-              <summary>
-                <span class="accordion-heading"><strong>Página informativa</strong><small>Tu negocio explicado con claridad</small></span>
-                <span class="accordion-toggle" aria-hidden="true"></span>
-              </summary>
-              <div class="accordion-body reading-veil reading-veil--message">
-                <p>Explica tu negocio, servicios y forma de trabajar en secciones fáciles de recorrer, con el contacto a mano.</p>
-                <p class="accordion-note">Para negocios con más información que presentar</p>
-              </div>
-            </details>
+              <article class="type-service-row">
+                <div class="type-service-card type-card-ink type-enter">
+                  <h3>Página<br />informativa.</h3>
+                  <p>Explica tu negocio, tus proyectos y tu forma de trabajar en secciones fáciles de recorrer, con el contacto a mano.</p>
+                  <a class="type-card-link" href="#cierre" aria-label="Consultar por una página informativa">Consultar <span aria-hidden="true">↗</span></a>
+                </div>
+                <figure class="type-service-visual type-visual-pair type-visual-architecture type-enter type-enter-visual">
+                  <img src="/img/proyectos.png" alt="Portafolio de proyectos de arquitectura" width="744" height="1140" loading="lazy" decoding="async" />
+                  <img src="/img/casa-umbral.png" alt="Página de detalle del proyecto Casa Umbral" width="744" height="1368" loading="lazy" decoding="async" />
+                </figure>
+              </article>
+            </div>
           </div>
         </section>
 
-        <section class="refraction-bridge" id="refraccion" aria-hidden="true"></section>
+        <div class="type-marquee" data-type-marquee>
+          <p class="type-marquee-static"><span>Diseñamos con intención.</span> <span>Construimos con propósito.</span></p>
+          <button class="type-marquee-toggle" type="button" aria-label="Pausar el movimiento de la franja" aria-pressed="false" hidden><span class="type-pause-icon" aria-hidden="true"></span></button>
+        </div>
 
-        <section class="section content-section process" id="proceso" aria-labelledby="process-title">
+        <section class="section content-section process type-section" id="proceso" aria-labelledby="process-title">
+          <div class="type-backdrop" aria-hidden="true"><span class="type-word" style="--word-size: 15.5vw">COMPRENDER</span></div>
           <div class="process-top reading-veil">
             <h2 class="section-index" id="process-title">
               <span>02</span>
@@ -246,7 +198,13 @@
           </div>
         </section>
 
-        <section class="section content-section principle" id="principio" aria-labelledby="principle-title">
+        <div class="type-marquee" data-type-marquee>
+          <p class="type-marquee-static"><span>Comprender antes de construir.</span> <span>Cada decisión tiene un propósito.</span></p>
+          <button class="type-marquee-toggle" type="button" aria-label="Pausar el movimiento de la franja" aria-pressed="false" hidden><span class="type-pause-icon" aria-hidden="true"></span></button>
+        </div>
+
+        <section class="section content-section principle type-section" id="principio" aria-labelledby="principle-title">
+          <div class="type-backdrop" aria-hidden="true"><span class="type-word" style="--word-size: 23vw">CLARIDAD</span></div>
           <div class="principle-top">
             <h2 class="section-index" id="principle-title">
               <span>03</span>
@@ -264,7 +222,13 @@
           </div>
         </section>
 
-        <section class="section content-section projects" id="proyectos" aria-labelledby="projects-title">
+        <div class="type-marquee" data-type-marquee>
+          <p class="type-marquee-static"><span>Una buena página explica lo que ofreces.</span> <span>La claridad hace la diferencia.</span></p>
+          <button class="type-marquee-toggle" type="button" aria-label="Pausar el movimiento de la franja" aria-pressed="false" hidden><span class="type-pause-icon" aria-hidden="true"></span></button>
+        </div>
+
+        <section class="section content-section projects type-section" id="proyectos" aria-labelledby="projects-title">
+          <div class="type-backdrop" aria-hidden="true"><span class="type-word" style="--word-size: 14.5vw">MATERIALIZAR</span></div>
           <h2 class="section-index" id="projects-title">
             <span>04</span>
             <strong class="reveal">PROYECTOS</strong>
@@ -303,7 +267,13 @@
           </article>
         </section>
 
-        <section class="section content-section faq" id="preguntas" aria-labelledby="faq-title">
+        <div class="type-marquee" data-type-marquee>
+          <p class="type-marquee-static"><span>Ideas que toman forma.</span> <span>Diseño y desarrollo web.</span></p>
+          <button class="type-marquee-toggle" type="button" aria-label="Pausar el movimiento de la franja" aria-pressed="false" hidden><span class="type-pause-icon" aria-hidden="true"></span></button>
+        </div>
+
+        <section class="section content-section faq type-section" id="preguntas" aria-labelledby="faq-title">
+          <div class="type-backdrop" aria-hidden="true"><span class="type-word" style="--word-size: 26vw">ACLARAR</span></div>
           <div class="faq-top reading-veil">
             <h2 class="section-index" id="faq-title">
               <span>05</span>
@@ -347,7 +317,13 @@
           </div>
         </section>
 
-        <section class="section content-section closing" id="cierre" aria-labelledby="closing-title">
+        <div class="type-marquee" data-type-marquee>
+          <p class="type-marquee-static"><span>No necesitas llegar con todo resuelto.</span> <span>Aclaremos lo importante.</span></p>
+          <button class="type-marquee-toggle" type="button" aria-label="Pausar el movimiento de la franja" aria-pressed="false" hidden><span class="type-pause-icon" aria-hidden="true"></span></button>
+        </div>
+
+        <section class="section content-section closing type-section" id="cierre" aria-labelledby="closing-title">
+          <div class="type-backdrop" aria-hidden="true"><span class="type-word" style="--word-size: 21vw">CONECTAR</span></div>
           <div>
             <h2 class="section-index" id="closing-title">
               <span>06</span>
@@ -388,3 +364,4 @@
     <script type="module" src="/src/landing-v2.js"></script>
   </body>
 </html>
+
