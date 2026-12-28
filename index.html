@@ -162,6 +162,7 @@
             </div>
           </div>
 
+          <div class="process-scroll" data-process-scroll>
           <div class="timeline" data-process-timeline>
             <div class="step-controls" role="group" aria-label="Etapas del proyecto" hidden>
               <button type="button" aria-controls="step-0" aria-pressed="true">Conversamos<b>01</b></button>
@@ -171,7 +172,7 @@
               <button type="button" aria-controls="step-4" aria-pressed="false">Revisamos<b>05</b></button>
               <button type="button" aria-controls="step-5" aria-pressed="false">Publicamos<b>06</b></button>
             </div>
-            <div class="step-copy" aria-live="polite">
+            <div class="step-copy">
               <div id="step-0">
                 <h3>Conversamos</h3>
                 <p>Primero, queremos conocerte.</p>
@@ -203,6 +204,7 @@
                 <div>Con tu aprobación, conectamos el dominio y publicamos el sitio. Comprobamos que sea accesible y te entregamos los datos que necesitas para gestionarlo.</div>
               </div>
             </div>
+          </div>
           </div>
         </section>
 
@@ -330,23 +332,30 @@
           <button class="type-marquee-toggle" type="button" aria-label="Pausar el movimiento de la franja" aria-pressed="false" hidden><span class="type-pause-icon" aria-hidden="true"></span></button>
         </div>
 
-        <section class="section content-section closing type-section" id="cierre" aria-labelledby="closing-title">
-          <div class="type-backdrop" aria-hidden="true"><span class="type-word" style="--word-size: 21vw"><span class="type-word-line">CO</span><span class="type-word-line">NEC</span><span class="type-word-line">TAR</span></span></div>
-          <div>
-            <h2 class="section-index" id="closing-title">
-              <span>06</span>
-              <strong class="reveal">HABLEMOS</strong>
-            </h2>
+        <section class="section content-section contact-closing" id="cierre" aria-labelledby="closing-title">
+          <div class="contact-closing-meta"><span>06 / CONTACTO</span><span>Santiago, Chile</span></div>
+          <h2 id="closing-title" class="contact-headline">Hablemos de<br class="contact-break" /> tu proyecto<span>.</span></h2>
+          <div class="contact-closing-bottom">
+            <p>Cuéntanos qué tienes en mente. Encontraremos la manera de llevarlo a la web.</p>
+            <a class="contact-start" href="mailto:hola@atmosferastudio.cl" data-open-contact>Iniciar formulario <span aria-hidden="true">↗</span></a>
           </div>
-
-          <div class="closing-content reading-veil reveal">
-            <p class="closing-lead">Hablemos de la web<br />que necesita tu negocio.</p>
-            <p class="closing-copy">Cuéntanos qué necesitas presentar: servicios, productos o información. Te orientamos sobre el tipo de página y el alcance adecuados.</p>
-            <a class="cta" href="mailto:hola@atmosferastudio.cl">Conversemos sobre tu web ↗</a>
-          </div>
-
-          <div class="closing-coordinates reading-veil reading-veil--message">33° 26' S<br />70° 39' O<br /><br />Santiago, Chile</div>
         </section>
+
+        <dialog class="contact-dialog" id="contacto" aria-labelledby="contact-title">
+          <div class="contact-dialog-top">
+            <h2 id="contact-title">Cuéntanos de tu proyecto.</h2>
+            <button type="button" class="contact-close" data-close-contact aria-label="Cerrar formulario">×</button>
+          </div>
+          <form class="contact-form">
+            <label>Nombre<input name="nombre" autocomplete="name" maxlength="90" required pattern=".*\S.*" /></label>
+            <label>Correo electrónico<input name="correo" type="email" autocomplete="email" maxlength="254" required /></label>
+            <label>Cuéntanos sobre tu proyecto<textarea name="mensaje" rows="5" maxlength="1800" required></textarea></label>
+            <p class="contact-note">Por ahora, el formulario prepara un correo en tu aplicación de correo. Podrás revisarlo antes de enviarlo.</p>
+            <button type="submit" class="contact-start">Preparar correo <span aria-hidden="true">↗</span></button>
+            <p class="contact-status" role="status" aria-live="polite"></p>
+            <a class="contact-email" href="mailto:hola@atmosferastudio.cl">hola@atmosferastudio.cl</a>
+          </form>
+        </dialog>
       </main>
 
       <footer class="site-footer">

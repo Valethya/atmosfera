@@ -117,8 +117,8 @@
   .process .timeline[data-timeline-ready=true] {
     grid-template-columns: minmax(0, 1fr);
   }
-  .process .timeline[data-timeline-ready=true] .step-copy,
-  .process .timeline[data-timeline-ready=true] .step-copy > div:not([hidden]) { display: contents; }
+  .process .timeline[data-timeline-ready=true]:not([data-timeline-mode=flow]) .step-copy,
+  .process .timeline[data-timeline-ready=true]:not([data-timeline-mode=flow]) .step-copy > div:not([hidden]) { display: contents; }
   .process .timeline[data-timeline-ready=true] .step-copy h3 { grid-row: 1; }
   .process .timeline[data-timeline-ready=true] .step-copy p { grid-row: 2; margin-top: calc(-.6 * clamp(20px, 3.8vw, 54px)); }
   .process .timeline[data-timeline-ready=true] .step-controls { grid-row: 3; }
@@ -195,3 +195,74 @@
 @media (prefers-reduced-motion: reduce) {
   .process .step-controls::after { transition: none; }
 }
+
+/* Sticky track uses native page scroll, with a readable flow fallback. */
+body { overflow-x: clip; }
+.process-scroll { width: 100%; min-width: 0; }
+.process-scroll[data-scroll-mode=sticky] { height: calc(var(--timeline-height) + var(--timeline-travel)); overflow-anchor: none; }
+.process-scroll[data-scroll-mode=sticky] > .timeline { position: sticky; top: var(--timeline-top); min-height: var(--timeline-height); }
+
+  .process .timeline[data-timeline-mode=flow] { gap: 0; }
+  .process .timeline[data-timeline-mode=flow][data-timeline-ready=true] .step-copy:empty { display: none; }
+  .process .timeline[data-timeline-mode=flow] .step-controls:not([hidden]) {
+    display: block;
+    border: 0;
+    padding-left: 2rem;
+    margin-bottom: 0;
+  }
+  .process .timeline[data-timeline-mode=flow] .step-controls::before {
+    content: '';
+    position: absolute;
+    inset: 2rem auto 2rem calc(.875rem - 1px);
+    width: 2px;
+    background: var(--timeline-ink);
+    pointer-events: none;
+  }
+  .process .timeline[data-timeline-mode=flow] .step-controls::after { display: none; }
+  .process .timeline[data-timeline-mode=flow] .step-controls button {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    width: 100%;
+    min-height: 4rem;
+    padding: 0;
+    text-align: left;
+    text-transform: none;
+    font-size: clamp(1rem, 5vw, 1.35rem);
+    scroll-margin-top: calc(var(--header-h) + 16px);
+  }
+  .process .timeline[data-timeline-mode=flow] .step-controls button b {
+    order: -1;
+    margin: 0;
+    font-size: 1.4em;
+  }
+  .process .timeline[data-timeline-mode=flow] .step-controls button::after {
+    left: -1.125rem;
+    bottom: 50%;
+  }
+  .process .timeline[data-timeline-mode=flow] .step-controls button[aria-pressed=true]::after { visibility: visible; width: 1.65rem; }
+  .process .timeline[data-timeline-mode=flow] .step-controls > div:not([hidden]) {
+    background: var(--timeline-ink);
+    color: #fff;
+    border-radius: 1rem;
+    padding: clamp(1rem, 5vw, 1.65rem);
+    font-family: var(--type-support-face);
+    font-size: 1rem;
+    line-height: 1.6;
+    margin: 0 0 .75rem;
+    scroll-margin-bottom: 1rem;
+  }
+  .process .timeline[data-timeline-mode=flow] .step-controls > div h3 { display: none; }
+  .process .timeline[data-timeline-mode=flow] .step-controls > div p {
+    margin: 0 0 .7rem;
+    font: 700 1.15em/1.25 var(--type-display-face);
+  }
+  .process .timeline[data-timeline-mode=flow] .step-copy > div > div { text-align: left; }
+
+@media (max-width:899px) {
+ .process .step-controls button { min-height: 3.15rem; }
+ .process .step-controls::before { inset-block: 1.575rem; }
+ .process .step-controls > div:not([hidden]) { padding: 1rem; font-size: .95rem; }
+}
+.process .timeline[data-timeline-mode=measure] * { animation: none !important; }
+.process .timeline[data-timeline-mode=flow] .step-controls > div:not([hidden]) { animation: none; }

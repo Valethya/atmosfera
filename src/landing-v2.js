@@ -9,9 +9,12 @@ import './typography.css';
 import './typographic-parallax.css';
 import './typographic-parallax.js';
 import './process-timeline.css';
+import './contact-closing.css';
+import { initContactClosing } from './contact-closing.js';
 import { initProcessTimeline } from './process-timeline.js';
 
 initProcessTimeline(document.querySelector('[data-process-timeline]'));
+initContactClosing();
 
 const body = document.body;
 const menuToggle = document.querySelector('.menu-toggle');
