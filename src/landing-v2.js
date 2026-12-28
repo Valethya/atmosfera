@@ -11,6 +11,7 @@ import './typographic-parallax.js';
 import './process-timeline.css';
 import './contact-closing.css';
 import './section-headlines.css';
+import { initMenuTypography } from './menu-typography.js';
 import { initSectionHeadlines } from './section-headlines.js';
 import { initContactClosing } from './contact-closing.js';
 import { initProcessTimeline } from './process-timeline.js';
@@ -18,6 +19,7 @@ import { initProcessTimeline } from './process-timeline.js';
 initProcessTimeline(document.querySelector('[data-process-timeline]'));
 initContactClosing();
 initSectionHeadlines();
+const fitMenu = initMenuTypography();
 
 const body = document.body;
 const menuToggle = document.querySelector('.menu-toggle');
@@ -28,6 +30,7 @@ function setMenu(open) {
   body.classList.toggle('menu-open', open);
   menuToggle?.setAttribute('aria-expanded', String(open));
   menuOverlay?.setAttribute('aria-hidden', String(!open));
+  if (open) fitMenu();
 }
 menuToggle?.addEventListener('click', () => setMenu(!body.classList.contains('menu-open')));
 menuLinks.forEach(link => link.addEventListener('click', () => setMenu(false)));

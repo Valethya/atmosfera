@@ -378,38 +378,45 @@ body.loaded .color-field { opacity: 1; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: calc(var(--header-h) + 12px) var(--page-pad);
+  padding: calc(var(--header-h) + 6px) clamp(12px, 2.4vw, 36px);
   overflow-y: auto;
   overscroll-behavior: contain;
 }
 body.menu-open { overflow: hidden; }
 body.menu-open .menu-overlay { opacity: 1; visibility: visible; }
 .menu-nav {
-  width: min(960px, 100%);
+  width: min(1440px, 100%);
   min-width: 0;
   flex: 0 0 auto;
   margin: auto 0;
   display: grid;
   justify-items: center;
-  gap: clamp(.35rem, 1.4svh, .9rem);
+  gap: clamp(3px, .65svh, 8px);
   text-align: center;
 }
 .menu-link {
   width: 100%;
   min-height: 44px;
-  padding: .26em 0;
+  padding: 3px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
   border: 0;
   font-weight: 800;
   font-optical-sizing: none;
   letter-spacing: -.045em;
-  line-height: 1.02;
-  text-wrap: balance;
+  line-height: .98;
   transition: color .2s ease;
+}
+.menu-link-text { display: block; flex: none; width: max-content; white-space: nowrap; }
+@media (max-width: 759px) {
+  .menu-link-line { display: block; width: max-content; margin-inline: auto; }
 }
 .menu-link:is(:hover,:focus-visible) { color: var(--orange); }
 .menu-link:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
 @media (max-height: 600px) {
-  .menu-overlay { padding-block: calc(var(--header-h) + 8px) 24px; }
+  .menu-overlay { padding-block: calc(var(--header-h) + 6px) 12px; }
   .menu-nav { gap: .2rem; }
 }
 
