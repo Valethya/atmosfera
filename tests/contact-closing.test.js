@@ -9,10 +9,15 @@ test('draft encodes form values and keeps a fixed recipient', () => {
   assert.equal(url.searchParams.get('body'),'Nombre: Valen\nCorreo: test@example.com\n\nHola & gracias. ¿Qué sigue?');
 });
 
-test('three-line headline maximizes its width without overflowing or exceeding the cap', async () => {
+test('each headline line independently fits almost the entire width', async () => {
   const {fittedHeadlineSize} = await import('../src/contact-closing.js');
-  assert.equal(fittedHeadlineSize(80, 320, 360, 288), 88.2);
-  assert.equal(fittedHeadlineSize(260, 1200, 1000, 288), 212.33333333333334);
-  assert.equal(fittedHeadlineSize(260, 500, 1200, 288), 288);
-  assert.equal(fittedHeadlineSize(80, 0, 360, 288), 80);
+  for (const width of [296, 366, 748, 1384, 2504]) {
+    const lines = [2.017, 1.857, 3.845];
+    const fitted = lines.map(ratio => fittedHeadlineSize(100, 100 * ratio, width));
+    for (let i=0; i<lines.length; i++) {
+      assert.ok(Math.abs(fitted[i]*lines[i] - width*.985) < .001);
+    }
+    assert.ok(fitted[1] > fitted[0] && fitted[0] > fitted[2]);
+  }
+  assert.equal(fittedHeadlineSize(80, 0, 360), 80);
 });

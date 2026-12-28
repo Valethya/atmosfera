@@ -4,10 +4,10 @@ export function createContactDraft({nombre, correo, mensaje}) {
   return `mailto:hola@atmosferastudio.cl?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
-// Fit the actual loaded typeface, not an estimated character count.
-export function fittedHeadlineSize(fontSize, longestLine, availableWidth, cap) {
-  if (![fontSize, longestLine, availableWidth, cap].every(n => Number.isFinite(n) && n > 0)) return fontSize;
-  return Math.min(cap, fontSize * availableWidth * .98 / longestLine);
+// Fit each line to the actual loaded typeface, preserving glyph proportions.
+export function fittedHeadlineSize(fontSize, lineWidth, availableWidth) {
+  if (![fontSize, lineWidth, availableWidth].every(n => Number.isFinite(n) && n > 0)) return fontSize;
+  return fontSize * availableWidth * .985 / lineWidth;
 }
 
 export function initContactClosing(doc = document) {
@@ -46,17 +46,24 @@ export function initContactClosing(doc = document) {
   function fitHeadline() {
     fitPending = false;
     const available = headline.clientWidth;
-    const longest = Math.max(...lines.map(line => line.getBoundingClientRect().width));
-    const size = parseFloat(view.getComputedStyle(headline).fontSize);
-    const cap = 18 * parseFloat(view.getComputedStyle(doc.documentElement).fontSize);
-    const next = fittedHeadlineSize(size, longest, available, cap);
-    if (Number.isFinite(next) && next > 0 && Math.abs(size - next) > .2) headline.style.fontSize = `${next.toFixed(2)}px`;
+    // Read all widths before writing new sizes. No height cap and no text scaling.
+    const fits = lines.map(line => {
+      const size = parseFloat(view.getComputedStyle(line).fontSize);
+      const width = line.getBoundingClientRect().width;
+      return {line, size, next: fittedHeadlineSize(size, width, available)};
+    });
+    for (const {line, size, next} of fits) {
+      if (Number.isFinite(next) && next > 0 && Math.abs(size - next) > .1) {
+        line.style.setProperty('--line-fit', `${next.toFixed(2)}px`);
+      }
+    }
   }
   function scheduleFit() {
     if (!fitPending) { fitPending = true; view.requestAnimationFrame(fitHeadline); }
   }
   view.addEventListener('resize', scheduleFit, {passive:true});
   doc.fonts?.ready.then(scheduleFit);
+  doc.fonts?.addEventListener?.('loadingdone', scheduleFit);
   scheduleFit();
   let pending = false;
   function updateHeader() {

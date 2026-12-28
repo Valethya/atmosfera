@@ -5,12 +5,14 @@ main .section.contact-closing {
   max-width: none;
   width: 100%;
   margin: 0;
-  padding: clamp(78px, 11svh, 126px) max(var(--page-pad), calc((100% - 1160px) / 2));
-  min-height: min(85svh, 840px);
+  --contact-edge: clamp(12px, 1.7vw, 28px);
+  --contact-inner: max(0px, calc(var(--page-pad) - var(--contact-edge)));
+  padding: clamp(76px, 9svh, 110px) var(--contact-edge) clamp(60px, 8svh, 100px);
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: clamp(50px, 9svh, 100px);
+  gap: clamp(28px, 5svh, 56px);
 }
 main .section.contact-closing::before,
 main .section.contact-closing::after { content: none; }
@@ -23,23 +25,40 @@ main .section.contact-closing::after { content: none; }
   color: #e3e0db;
   border-bottom: 1px solid #ffffff44;
   padding-bottom: 1rem;
+  margin-inline: var(--contact-inner);
 }
 .contact-headline {
   margin: 0;
   font-family: var(--type-display-face);
-  font-size: min(22cqi, 18rem);
-  line-height: .9;
-  font-weight: 750;
+  width: 100%;
+  font-size: 24cqi;
+  font-weight: 800;
   font-optical-sizing: none;
-  letter-spacing: -.055em;
+  font-variation-settings: "opsz" 96;
+  letter-spacing: -.065em;
+  display: grid;
+  gap: 0;
+  align-content: start;
 }
-.contact-headline-line { display: block; width: max-content; white-space: nowrap; }
+/* Each line has its own size rather than sharing the longest line's scale.
+   The initial container-relative sizes also keep the headline oversized without JS. */
+.contact-headline-line {
+  display: block;
+  width: max-content;
+  white-space: nowrap;
+  line-height: .84;
+  letter-spacing: -.065em;
+  font-size: var(--line-fit, 24cqi);
+}
+.contact-headline-line:nth-child(1) { font-size: var(--line-fit, 46cqi); }
+.contact-headline-line:nth-child(2) { font-size: var(--line-fit, 50cqi); }
 .contact-headline-accent { color: var(--orange); }
 .contact-closing-bottom {
   display: flex;
   justify-content: space-between;
   align-items: end;
   gap: 2rem;
+  margin-inline: var(--contact-inner);
 }
 .contact-closing-bottom p {
   margin: 0;
@@ -101,6 +120,6 @@ body.contact-header:not(.menu-open) .site-header {
 @media(max-width:759px) {
   .contact-closing-bottom { flex-direction: column; align-items: stretch; }
   .contact-closing-meta { font-size: .75rem; }
-  main .section.contact-closing { gap: 56px; min-height: 0; }
+  main .section.contact-closing { gap: 32px; min-height: 100svh; }
 }
 @media(prefers-reduced-motion:reduce) { .contact-start { transition: none; } }
