@@ -351,26 +351,37 @@ body { font-family: var(--type-support-face); }
 .menu-qr-link span { text-decoration: underline; text-underline-offset: .2em; }
 .menu-qr-link:focus-visible { outline: 2px solid var(--blue); outline-offset: 5px; }
 
-/* The principle is a compact editorial pause, not another full section. */
+/* Oversized monospaced manifesto: a full-width editorial pause. */
 .principle-transition {
   width: 100%;
   background: #242424;
   color: #f8f7f4;
-  padding: clamp(48px, 8svh, 100px) var(--page-pad);
+  padding: clamp(42px, 7svh, 80px) clamp(12px, 2vw, 32px);
   text-align: center;
   scroll-margin-top: var(--header-h);
 }
-.principle-transition p {
-  max-width: 30ch;
-  margin: 0 auto;
+.principle-manifesto {
+  width: 100%;
+  margin: 0;
+  container-type: inline-size;
   font-family: var(--type-decorative-face);
-  font-size: clamp(1.75rem, 4.8vw, 4.5rem);
   font-weight: 400;
-  letter-spacing: -.055em;
-  line-height: 1.16;
-  text-wrap: balance;
+  line-height: 1;
 }
-.principle-transition p span { color: var(--orange); }
+.manifesto-lines { display: grid; justify-items: center; gap: 0; }
+.manifesto-compact { display: none; }
+.manifesto-line {
+  display: block;
+  width: max-content;
+  white-space: nowrap;
+  font-family: inherit;
+  font-size: var(--manifesto-fit, calc(147cqi / var(--manifesto-length)));
+  font-weight: inherit;
+  letter-spacing: -.055em;
+  line-height: 1.02;
+}
+.manifesto-line em { color: var(--orange); font-style: normal; }
 @media (max-width: 759px) {
-  .principle-transition p { font-size: clamp(1.75rem, 7.4vw, 3.2rem); }
+  .manifesto-wide { display: none; }
+  .manifesto-compact { display: grid; }
 }

@@ -15,9 +15,23 @@ export function sectionHeadlineFits(title, compact, getStyle) {
   });
 }
 
+// The manifesto has intentional line breaks at every viewport and shares
+// the same width-fitting rule as the large section and contact headings.
+export function manifestoLineFits(manifesto, getStyle) {
+  const available = manifesto?.clientWidth;
+  if (!available) return [];
+  return [...manifesto.querySelectorAll('.manifesto-line')].flatMap(line => {
+    const width = line.getBoundingClientRect().width;
+    if (!width) return []; // Ignore the alternate responsive layout.
+    const size = parseFloat(getStyle(line).fontSize);
+    return [{line, size, next: fittedHeadlineSize(size, width, available)}];
+  });
+}
+
 export function initSectionHeadlines(doc = document) {
   const titles = [...doc.querySelectorAll('[data-fit-section-title]')];
-  if (!titles.length) return;
+  const manifesto = doc.querySelector('[data-fit-manifesto]');
+  if (!titles.length && !manifesto) return;
   const view = doc.defaultView;
   const compact = view.matchMedia('(max-width: 899px)');
   let frame = 0;
@@ -26,9 +40,15 @@ export function initSectionHeadlines(doc = document) {
     const small = compact.matches;
     // Batch every width read before updating the typography.
     const fits = titles.flatMap(title => sectionHeadlineFits(title, small, el => view.getComputedStyle(el)));
+    const manifestoFits = manifestoLineFits(manifesto, el => view.getComputedStyle(el));
     for (const {line,size,next} of fits) {
       if (Number.isFinite(next) && next > 0 && Math.abs(size-next) > .1) {
         line.style.setProperty(small ? '--section-line-fit' : '--section-wide-fit', `${next.toFixed(2)}px`);
+      }
+    }
+    for (const {line,size,next} of manifestoFits) {
+      if (Number.isFinite(next) && next > 0 && Math.abs(size-next) > .1) {
+        line.style.setProperty('--manifesto-fit', `${next.toFixed(2)}px`);
       }
     }
   }

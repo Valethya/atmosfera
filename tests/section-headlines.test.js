@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {sectionHeadlineFits} from '../src/section-headlines.js';
+import {sectionHeadlineFits, manifestoLineFits} from '../src/section-headlines.js';
 
 function setup(width) {
   const make = (ratio, size) => ({size,ratio,getBoundingClientRect(){return{width:this.size*this.ratio}}});
@@ -28,4 +28,15 @@ test('wide headings fit all words together and respond to the actual container',
   assert.ok(Math.abs(smaller[0].next*merged.ratio-820*.985)<.001);
   title.clientWidth=0;
   assert.deepEqual(sectionHeadlineFits(title,false,getStyle),[]);
+});
+
+test('manifesto fills the available width line by line in either responsive layout', () => {
+  for (const width of [296, 366, 740, 1388]) {
+    const {title,lines,getStyle}=setup(width);
+    const hidden={size:20, getBoundingClientRect:()=>({width:0})};
+    title.querySelectorAll=()=>[...lines,hidden];
+    const fits=manifestoLineFits(title,getStyle);
+    assert.equal(fits.length,2);
+    for (const {line,next} of fits) assert.ok(Math.abs(next*line.ratio - width*.985)<.001);
+  }
 });
