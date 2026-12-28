@@ -295,14 +295,20 @@ body { font-family: var(--type-support-face); }
   letter-spacing: 0;
 }
 .type-card-link, .cta { font-family: var(--type-support-face); font-weight: 700; }
+/* The spans stay inline on wide screens; on phones each fragment becomes
+   a horizontal line. The word itself remains a single clipped parallax layer. */
+.type-word-line { display: inline; }
 @media (max-width: 759px) {
   .type-word {
-    writing-mode: vertical-rl;
-    text-orientation: sideways;
+    display: flex;
+    flex-flow: column nowrap;
+    align-items: flex-start;
+    writing-mode: horizontal-tb;
+    text-orientation: mixed;
     font-size: var(--word-fit, 35vw);
-    left: 64%;
+    left: 50%;
     color: #d7d5d2;
-    line-height: .96;
+    line-height: .9;
   }
-  .type-section:nth-of-type(odd) .type-word { left: 36%; }
+  .type-word-line { display: block; white-space: nowrap; }
 }

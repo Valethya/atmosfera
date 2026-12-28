@@ -12,9 +12,9 @@ export function sectionWordOffset(top, sectionHeight, wordHeight, viewportHeight
   return clamp(anchor - top - wordHeight / 2, 0, limit);
 }
 
-export function fittedWordSize({fontSize, wordWidth, wordHeight, sectionWidth, sectionHeight, viewportHeight, vertical}) {
+export function fittedWordSize({fontSize, wordWidth, wordHeight, sectionWidth, sectionHeight, viewportHeight, stacked}) {
   if (!wordWidth || !wordHeight || !fontSize || !sectionWidth || !sectionHeight) return fontSize;
-  const width = vertical ? sectionWidth * .72 : sectionWidth * 1.04;
-  const height = Math.min(sectionHeight, viewportHeight * (vertical ? .91 : .72));
+  const width = stacked ? sectionWidth * .96 : sectionWidth * 1.04;
+  const height = Math.min(sectionHeight, viewportHeight * (stacked ? .91 : .72));
   return Math.max(1, fontSize * Math.min(width / wordWidth, height / wordHeight));
 }

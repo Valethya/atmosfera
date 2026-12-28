@@ -36,7 +36,7 @@ function fitWords() {
       sectionWidth: section.clientWidth,
       sectionHeight: section.clientHeight,
       viewportHeight: innerHeight,
-      vertical: mobile.matches,
+      stacked: mobile.matches,
     })];
   });
   for (const [word, size] of sizes) {
