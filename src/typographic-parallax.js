@@ -1,40 +1,100 @@
+import { sectionWordOffset, fittedWordSize } from './typographic-motion.js';
+
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const mobile = matchMedia('(max-width: 759px)');
 const words = [...document.querySelectorAll('.type-section')].map(section => ({
   section,
   word: section.querySelector(':scope > .type-backdrop > .type-word'),
 })).filter(item => item.word);
-const clamp = (value, lo, hi) => Math.min(hi, Math.max(lo, value));
 
-// In section-local coordinates the word follows 70% of viewport travel;
-// its net motion onscreen is therefore 30% of the content's scroll speed.
 let wordFrame = 0;
+let fitFrame = 0;
+
 function renderWords() {
   wordFrame = 0;
   const viewport = innerHeight;
-  for (const {section, word} of words) {
+  // Batch geometry reads before style writes, even when accordions change height.
+  const positions = words.map(({ section, word }) => {
     const rect = section.getBoundingClientRect();
-    if (rect.bottom < 0 || rect.top > viewport) continue;
-    const height = word.offsetHeight;
-    const end = Math.max(0, rect.height - height);
-    const local = motion.matches
-      ? clamp((rect.height - height) / 2, 0, end)
-      : clamp((viewport * .57 - rect.top) * .70 - height / 2, 0, end);
-    word.style.setProperty('--word-y', `${local.toFixed(2)}px`);
-  }
+    return [word, sectionWordOffset(rect.top, rect.height, word.offsetHeight, viewport, motion.matches)];
+  });
+  for (const [word, position] of positions) word.style.setProperty('--word-y', `${position.toFixed(2)}px`);
 }
+
 function requestWords() {
   if (!wordFrame) wordFrame = requestAnimationFrame(renderWords);
 }
+
+function fitWords() {
+  fitFrame = 0;
+  const sizes = words.map(({section, word}) => {
+    const fontSize = parseFloat(getComputedStyle(word).fontSize);
+    return [word, fittedWordSize({
+      fontSize,
+      wordWidth: word.offsetWidth,
+      wordHeight: word.offsetHeight,
+      sectionWidth: section.clientWidth,
+      sectionHeight: section.clientHeight,
+      viewportHeight: innerHeight,
+      vertical: mobile.matches,
+    })];
+  });
+  for (const [word, size] of sizes) {
+    if (Number.isFinite(size)) word.style.setProperty('--word-fit', `${size.toFixed(2)}px`);
+  }
+  requestWords();
+}
+function requestFit() {
+  if (!fitFrame) fitFrame = requestAnimationFrame(fitWords);
+}
+
+// An optional preview-only selector compares the display typefaces without
+// reloading the page or changing the selected scroll position.
+const variants = {
+  bricolage: {label: 'Bricolage Grotesque', font: '800 32px "Bricolage Grotesque Variable"'},
+  oswald: {label: 'Oswald', font: '700 32px "Oswald Preview"'},
+  space: {label: 'Space Grotesk', font: '700 32px "Space Grotesk Preview"'},
+};
+const params = new URLSearchParams(location.search);
+function applyTypeface(value, updateUrl = false) {
+  const variant = Object.hasOwn(variants, value) ? value : 'bricolage';
+  document.documentElement.dataset.typeface = variant;
+  if (updateUrl) {
+    const url = new URL(location.href);
+    url.searchParams.set('tipografia', variant);
+    history.replaceState(null, '', url);
+  }
+  requestFit();
+  document.fonts?.load(variants[variant].font, 'CREAR COMPRENDER CONECTAR').then(requestFit).catch(requestFit);
+  return variant;
+}
+const current = applyTypeface(params.get('tipografia'));
+if (params.get('comparar') === '1') {
+  const control = document.querySelector('.type-preview-control');
+  const select = control?.querySelector('select');
+  if (control && select) {
+    for (const [value, {label}] of Object.entries(variants)) {
+      select.add(new Option(label, value));
+    }
+    select.value = current;
+    control.hidden = false;
+    control.closest('.site-header')?.classList.add('is-type-preview');
+    select.addEventListener('change', () => applyTypeface(select.value, true));
+  }
+}
+
 addEventListener('scroll', requestWords, {passive:true});
-addEventListener('resize', requestWords, {passive:true});
-addEventListener('load', requestWords);
+addEventListener('resize', requestFit, {passive:true});
+addEventListener('load', requestFit);
+mobile.addEventListener('change', requestFit);
 motion.addEventListener('change', requestWords);
-document.fonts?.ready.then(requestWords);
+document.fonts?.ready.then(requestFit);
+document.fonts?.addEventListener?.('loadingdone', requestFit);
 if ('ResizeObserver' in window) {
   const observer = new ResizeObserver(requestWords);
   words.forEach(({section}) => observer.observe(section));
 }
-requestWords();
+requestFit();
 
 // Reveal each card separately, with the image entering shortly after its card.
 const enters = [...document.querySelectorAll('.type-enter')];

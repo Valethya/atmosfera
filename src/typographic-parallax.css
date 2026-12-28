@@ -233,3 +233,79 @@ main .hero { margin-bottom: 0; }
   white-space: nowrap;
 }
 .type-marquee-viewport[hidden] { display: none; }
+
+/* Real locally hosted typeface alternatives, activated only in the design preview. */
+@font-face {
+  font-family: "Oswald Preview";
+  src: url('/fonts/oswald-bold.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Grotesk Preview";
+  src: url('/fonts/space-grotesk-bold.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --display-face: 'Bricolage Grotesque Variable', Arial, sans-serif;
+  --display-weight: 800;
+  --word-tracking: -.085em;
+}
+:root[data-typeface="oswald"] {
+  --display-face: 'Oswald Preview', Arial, sans-serif;
+  --display-weight: 700;
+  --word-tracking: -.045em;
+}
+:root[data-typeface="space"] {
+  --display-face: 'Space Grotesk Preview', Arial, sans-serif;
+  --display-weight: 700;
+  --word-tracking: -.075em;
+}
+.type-word {
+  font-family: var(--display-face);
+  font-weight: var(--display-weight);
+  font-size: var(--word-fit, min(var(--word-size), 36rem));
+  letter-spacing: var(--word-tracking);
+  inline-size: max-content;
+  block-size: max-content;
+  width: max-content;
+  height: max-content;
+  line-height: .92;
+}
+:root:is([data-typeface="oswald"],[data-typeface="space"]) :is(.type-offer-intro h2,.type-service-card h3,.type-section .section-index strong,.type-section .section-lead,.type-section .principle-lead,.type-section .closing-lead,.type-section .project-name,.type-section .project-headline) {
+  font-family: var(--display-face);
+  font-weight: 700;
+  line-height: 1.06;
+}
+:root[data-typeface="oswald"] :is(.type-offer-intro h2,.type-service-card h3,.type-section .section-index strong,.type-section .section-lead,.type-section .principle-lead,.type-section .closing-lead,.type-section .project-name,.type-section .project-headline) {
+  letter-spacing: -.026em;
+}
+.site-header.is-type-preview { grid-template-columns: auto minmax(0,1fr) auto; }
+.type-preview-control { justify-self: center; }
+.type-preview-control[hidden] { display: none; }
+.type-preview-control select {
+  border: 1px solid #17171740;
+  border-radius: 999px;
+  background: #ffffffed;
+  color: var(--ink);
+  padding: .55rem .8rem;
+  max-width: 100%;
+  font: 600 .83rem 'Bricolage Grotesque Variable', Arial, sans-serif;
+  cursor: pointer;
+}
+@media (max-width: 759px) {
+  .type-word {
+    /* The entire word is sideways, not individually stacked letters. Its
+       vertical size is measured against the viewport and bounded to its section. */
+    writing-mode: vertical-rl;
+    text-orientation: sideways;
+    font-size: var(--word-fit, 35vw);
+    left: 64%;
+    color: #dedcd8;
+    line-height: .92;
+  }
+  .type-section:nth-of-type(odd) .type-word { left: 36%; }
+}
