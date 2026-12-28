@@ -1,8 +1,11 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {timelineKeyIndex, initProcessTimeline} from '../src/process-timeline.js';
+import {
+  timelineKeyIndex, initProcessTimeline, timelinePosition, timelineIndexForScroll,
+  timelineScrollTarget, markerPercent, flowPosition
+} from '../src/process-timeline.js';
 
-test('keyboard navigation follows the horizontal and vertical timelines', () => {
+test('keyboard navigation follows the timeline', () => {
   assert.equal(timelineKeyIndex('ArrowRight', 0, 6, false), 1);
   assert.equal(timelineKeyIndex('ArrowLeft', 0, 6, false), 0);
   assert.equal(timelineKeyIndex('ArrowDown', 3, 6, true), 4);
@@ -13,97 +16,120 @@ test('keyboard navigation follows the horizontal and vertical timelines', () => 
   assert.equal(timelineKeyIndex('ArrowRight', 5, 6, true), 5);
 });
 
-function fixture() {
-  const events = new Map();
+function fixture({height=800, rootHeight=400, reducedMotion=false} = {}) {
+  const mediaEvents = new Map(), events = new Map(), css = new Map();
   const viewport = {
     matches: false,
-    addEventListener(type, fn) { events.set(type, fn); },
-    resize(mobile) { this.matches=mobile; events.get('change')?.(); }
+    addEventListener(type, fn) { mediaEvents.set(type, fn); },
+    resize(mobile) { this.matches=mobile; mediaEvents.get('change')?.(); }
   };
-  const panels = Array.from({length:6}, (_,i)=>({id:'step-'+i,hidden:false,getBoundingClientRect(){return{bottom:400}}}));
-  const copy = {append(panel){panel.parent=this}};
+  let nextFrame = 0;
+  const pending = new Map();
+  const view = {
+    innerHeight:height, innerWidth:1000, scrollY:0, lastScroll:null,
+    matchMedia(){return {matches:reducedMotion,addEventListener(){}}},
+    addEventListener(type,fn){events.set(type,fn)},
+    requestAnimationFrame(fn){pending.set(++nextFrame,fn);return nextFrame},
+    cancelAnimationFrame(id){pending.delete(id)},
+    scrollTo(options){this.lastScroll=options; if(options.behavior==='instant') this.scrollY=options.top;},
+    setTimeout(){return 1},clearTimeout(){},
+    flush(){ const tasks=[...pending.values()]; pending.clear(); tasks.forEach(fn=>fn()); },
+    moveTo(y){this.scrollY=y;events.get('scroll')?.();this.flush();},
+    dispatch(type,event){events.get(type)?.(event);this.flush();}
+  };
+  const copy = {};
+  const panels = Array.from({length:6}, (_,i)=>({
+    id:'step-'+i,dataset:{},inert:false,parent:copy,attrs:new Map(),
+    setAttribute(name,value){this.attrs.set(name,value)},
+    getBoundingClientRect(){return{top:1150+i*300-view.scrollY}}
+  }));
   const buttons = panels.map(panel => ({
     attrs:new Map([['aria-controls',panel.id]]),events:{},
     getAttribute(name){return this.attrs.get(name)},setAttribute(name,value){this.attrs.set(name,value)},
-    addEventListener(name,fn){this.events[name]=fn},after(panel){panel.parent=this},
-    getBoundingClientRect(){return{top:120}},scrollIntoView(){},focus(){this.focused=true;}
+    addEventListener(name,fn){this.events[name]=fn},focus(){this.focused=true;}
   }));
-  const controls={hidden:true,style:{setProperty(name,value){this[name]=value}},querySelectorAll(){return buttons}};
-  const root={dataset:{},ownerDocument:{getElementById(id){return panels.find(p=>p.id===id)},querySelector(){return null},defaultView:{innerHeight:800}},contains(){return true},querySelector(sel){return sel==='.step-controls'?controls:copy}};
-  return {root,viewport,panels,buttons,controls,copy};
-}
-
-test('timeline keeps exactly one open panel and preserves selection across breakpoints', () => {
-  const {root,viewport,panels,buttons,controls,copy}=fixture();
-  initProcessTimeline(root,viewport);
-  assert.equal(controls.hidden,false);
-  assert.deepEqual(panels.map(p=>p.hidden),[false,true,true,true,true,true]);
-  assert.ok(panels.every(p=>p.parent===copy));
-  buttons[3].events.click();
-  assert.equal(buttons[3].getAttribute('aria-pressed'),'true');
-  assert.equal(buttons[3].getAttribute('aria-expanded'),'true');
-  assert.equal(panels[3].hidden,false);
-  assert.equal(panels.filter(p=>!p.hidden).length,1);
-  viewport.resize(true);
-  panels.forEach((panel,i)=>assert.equal(panel.parent,buttons[i]));
-  assert.equal(panels[3].hidden,false);
-  buttons[3].events.keydown({key:'ArrowDown',preventDefault(){}});
-  assert.equal(panels[4].hidden,false);
-  assert.equal(buttons[4].focused,true);
-  viewport.resize(false);
-  assert.ok(panels.every(p=>p.parent===copy));
-  assert.equal(panels[4].hidden,false);
-  assert.equal(panels.filter(p=>!p.hidden).length,1);
-});
-
-test('scroll boundaries and manual selections share the same mapping', async () => {
-  const {timelineIndexForScroll, timelineScrollTarget} = await import('../src/process-timeline.js');
-  const travel = 1200;
-  assert.equal(timelineIndexForScroll(-100, travel, 6), 0);
-  assert.equal(timelineIndexForScroll(200, travel, 6), 1);
-  assert.equal(timelineIndexForScroll(600, travel, 6), 3);
-  assert.equal(timelineIndexForScroll(1200, travel, 6), 5);
-  assert.equal(timelineIndexForScroll(1400, travel, 6), 5);
-  for (let i = 0; i < 6; i++) {
-    assert.equal(timelineIndexForScroll(timelineScrollTarget(i, travel, 6), travel, 6), i);
-  }
-});
-
-test('sticky mode keeps the selected step synchronized with scrolling and clicking', () => {
-  const {root,viewport,panels,buttons}=fixture();
-  const events = {};
-  const css = new Map();
+  const controls={hidden:true,style:{setProperty(name,value){css.set(name,value)}},querySelectorAll(){return buttons},getBoundingClientRect(){return {height:60}}};
   const wrapper = {
     dataset:{}, style:{setProperty(k,v){css.set(k,v)},removeProperty(k){css.delete(k)}},
     getBoundingClientRect(){return {top:1000-view.scrollY}}
   };
-  const view = root.ownerDocument.defaultView;
-  Object.assign(view, {
-    scrollY:0,
-    matchMedia(){return{matches:false,addEventListener(){}}},
-    addEventListener(type,fn){events[type]=fn},
-    requestAnimationFrame(fn){this.pending=fn;return 1},
-    scrollTo({top}){this.scrollY=top;events.scroll?.()}
-  });
-  root.closest=()=>wrapper;
-  root.offsetHeight=400;
+  const root={dataset:{},ownerDocument:{getElementById(id){return panels.find(p=>p.id===id)},querySelector(){return null},defaultView:view},contains(){return true},querySelector(sel){return sel==='.step-controls'?controls:copy},closest(){return wrapper},offsetHeight:rootHeight};
+  return {root,viewport,panels,buttons,controls,copy,view,css,wrapper};
+}
+function active(panels){return panels.findIndex(p=>p.dataset.active==='true')}
+
+test('selection uses one shared canvas at every breakpoint, without reparenting or hiding layout', () => {
+  const {root,viewport,panels,buttons,controls,copy,view}=fixture();
   initProcessTimeline(root,viewport);
-  assert.equal(wrapper.dataset.scrollMode,'sticky');
-  assert.equal(panels[0].hidden,false);
-  const travel=parseFloat(css.get('--timeline-travel'));
-  view.scrollY=1000-92+travel*.55;
-  events.scroll(); view.pending();
-  assert.equal(panels[3].hidden,false);
-  buttons[5].events.click();
-  view.pending();
-  assert.equal(panels[5].hidden,false);
-  view.scrollY=1000-92+travel*.1;
-  events.scroll(); view.pending();
-  assert.equal(panels[0].hidden,false);
-  // When the pinned layout cannot fit, keep all stages readable in document flow.
-  root.offsetHeight=900;
+  assert.equal(controls.hidden,false);
+  assert.equal(active(panels),0);
+  assert.deepEqual(panels.map(p=>p.inert),[false,true,true,true,true,true]);
+  assert.ok(panels.every(p=>p.parent===copy));
+  buttons[3].events.click();
+  assert.equal(buttons[3].getAttribute('aria-pressed'),'true');
+  assert.equal(buttons[3].getAttribute('aria-expanded'),'true');
+  assert.equal(active(panels),3);
+  assert.equal(view.lastScroll.behavior,'smooth');
+  view.moveTo(view.lastScroll.top);
   viewport.resize(true);
+  assert.equal(active(panels),3);
+  assert.ok(panels.every(p=>p.parent===copy));
+  buttons[3].events.keydown({key:'ArrowDown',preventDefault(){}});
+  assert.equal(active(panels),4);
+  assert.equal(buttons[4].focused,true);
+  view.moveTo(view.lastScroll.top);
+  viewport.resize(false);
+  assert.equal(active(panels),4);
+});
+
+test('marker progresses continuously, and hysteresis prevents flicker near stage boundaries', () => {
+  const travel=1200, count=6;
+  assert.equal(timelineIndexForScroll(-100, travel, count),0);
+  assert.equal(timelineIndexForScroll(200, travel, count),1);
+  assert.equal(timelineIndexForScroll(600, travel, count),3);
+  assert.equal(timelineIndexForScroll(1400, travel, count),5);
+  assert.equal(timelineIndexForScroll(201, travel, count,0),0);
+  assert.equal(timelineIndexForScroll(214, travel, count,0),1);
+  assert.equal(timelineIndexForScroll(199, travel, count,1),1);
+  assert.equal(timelineIndexForScroll(184, travel, count,1),0);
+  for(let i=0;i<count;i++) assert.equal(timelineIndexForScroll(timelineScrollTarget(i,travel,count),travel,count),i);
+  const p1=markerPercent(timelinePosition(300,travel,count),count);
+  const p2=markerPercent(timelinePosition(350,travel,count),count);
+  assert.ok(p2>p1 && p2<markerPercent(2,count));
+});
+
+test('manual navigation crossfades once and native wheel input can cancel it', () => {
+  const {root,panels,buttons,wrapper,view,css}=fixture();
+  initProcessTimeline(root,fixture().viewport);
+  assert.equal(wrapper.dataset.scrollMode,'sticky');
+  const travel=parseFloat(css.get('--timeline-travel'));
+  view.moveTo(1000-92+travel*.55);
+  assert.equal(active(panels),3);
+  buttons[5].events.click();
+  assert.equal(active(panels),5);
+  const target=view.lastScroll.top;
+  const before=parseFloat(css.get('--step-position'));
+  view.moveTo(target-100);
+  assert.equal(active(panels),5);
+  assert.ok(parseFloat(css.get('--step-position'))>=before);
+  view.moveTo(target);
+  view.moveTo(1000-92+travel*.1);
+  assert.equal(active(panels),0);
+  buttons[4].events.click();
+  view.dispatch('wheel');
+  assert.equal(active(panels),0);
+});
+
+test('short and reduced-motion screens retain every stage in document flow', () => {
+  const {root,viewport,panels,buttons,wrapper,view}=fixture({rootHeight:900,reducedMotion:true});
+  initProcessTimeline(root,viewport);
   assert.equal(wrapper.dataset.scrollMode,'flow');
-  assert.ok(panels.every(p=>!p.hidden));
-  panels.forEach((panel,i)=>assert.equal(panel.parent,buttons[i]));
+  assert.ok(panels.every(p=>!p.inert && p.attrs.get('aria-hidden')==='false'));
+  buttons[4].events.click();
+  assert.equal(active(panels),4);
+  assert.equal(view.lastScroll.behavior,'instant');
+  view.flush();
+  assert.equal(active(panels),4);
+  assert.equal(flowPosition([100,300,500],200),.5);
+  assert.equal(flowPosition([100,300,500],600),2);
 });
