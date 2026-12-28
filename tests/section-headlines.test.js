@@ -1,0 +1,31 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {sectionHeadlineFits} from '../src/section-headlines.js';
+
+function setup(width) {
+  const make = (ratio, size) => ({size,ratio,getBoundingClientRect(){return{width:this.size*this.ratio}}});
+  const lines=[make(5.5,50),make(3.65,80)];
+  const merged=make(9.35,80);
+  const title={clientWidth:width,querySelectorAll(){return lines},querySelector(){return merged}};
+  return {title,lines,merged,getStyle:line=>({fontSize:String(line.size)})};
+}
+test('each intentional mobile line consumes 98.5 percent of the content width independently', () => {
+  for(const width of [296,344,650,792]) {
+    const {title,lines,getStyle}=setup(width);
+    const results=sectionHeadlineFits(title,true,getStyle);
+    assert.equal(results.length,2);
+    assert.notEqual(results[0].next,results[1].next);
+    for(let i=0;i<lines.length;i++) assert.ok(Math.abs(results[i].next*lines[i].ratio-width*.985)<.001);
+  }
+});
+test('wide headings fit all words together and respond to the actual container', () => {
+  const {title,merged,getStyle}=setup(1160);
+  const result=sectionHeadlineFits(title,false,getStyle);
+  assert.equal(result.length,1);
+  assert.ok(Math.abs(result[0].next*merged.ratio-1160*.985)<.001);
+  title.clientWidth=820;
+  const smaller=sectionHeadlineFits(title,false,getStyle);
+  assert.ok(Math.abs(smaller[0].next*merged.ratio-820*.985)<.001);
+  title.clientWidth=0;
+  assert.deepEqual(sectionHeadlineFits(title,false,getStyle),[]);
+});
