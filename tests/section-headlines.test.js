@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {sectionHeadlineFits, manifestoLineFits} from '../src/section-headlines.js';
+import {sectionHeadlineFits, manifestoLineFits, fitManifestoHeight} from '../src/section-headlines.js';
 
 function setup(width) {
   const make = (ratio, size) => ({size,ratio,getBoundingClientRect(){return{width:this.size*this.ratio}}});
@@ -39,4 +39,21 @@ test('manifesto fills the available width line by line in either responsive layo
     assert.equal(fits.length,2);
     for (const {line,next} of fits) assert.ok(Math.abs(next*line.ratio - width*.985)<.001);
   }
+});
+
+
+test('the feature remains full-width while the supporting text fits the available height', () => {
+  const lines = [
+    {next: 180, lineHeight: 1.02, feature: false},
+    {next: 480, lineHeight: .98, feature: true},
+    {next: 120, lineHeight: 1.02, feature: false},
+    {next: 95, lineHeight: 1.02, feature: false},
+  ];
+  const result = fitManifestoHeight(lines, 700);
+  assert.equal(result[1].next, 480);
+  assert.ok(result[0].next < 180);
+  assert.ok(result.reduce((sum, line) => sum + line.next * line.lineHeight, 0) <= 700);
+  const short = fitManifestoHeight(lines, 400);
+  assert.equal(short[1].next, 480);
+  assert.ok(short.filter(line => !line.feature).every(line => line.next === 24));
 });

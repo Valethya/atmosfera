@@ -384,6 +384,13 @@ body { font-family: var(--type-support-face); }
   font-weight: 400;
   color: inherit;
 }
+.manifesto-intro {
+  font-size: var(--manifesto-fit, calc(105cqi / var(--manifesto-length)));
+}
+.manifesto-feature {
+  font-family: var(--type-decorative-face);
+  line-height: .98;
+}
 .manifesto-line .manifesto-accent { color: var(--orange); }
 @media (max-width: 759px) {
   .manifesto-wide { display: none; }
