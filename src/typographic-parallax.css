@@ -235,7 +235,7 @@ main .hero { margin-bottom: 0; }
 .type-marquee-viewport[hidden] { display: none; }
 
 /* Atmósfera editorial type system: expressive hierarchy, neutral reading,
-   and distinctive monospaced accents. All fonts are served from this site. */
+   and high-contrast serif accents. All fonts are served from this site. */
 @font-face {
   font-family: "Manrope";
   src: url('/fonts/manrope-regular.woff') format('woff');
@@ -250,17 +250,10 @@ main .hero { margin-bottom: 0; }
   font-style: normal;
   font-display: swap;
 }
-@font-face {
-  font-family: "Syne Mono";
-  src: url('/fonts/syne-mono-regular.woff') format('woff');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
 :root {
   --type-display-face: 'Bricolage Grotesque Variable', Arial, sans-serif;
   --type-support-face: 'Manrope', Arial, sans-serif;
-  --type-decorative-face: 'Syne Mono', monospace;
+  --type-decorative-face: 'Kalnia Variable', Georgia, serif;
 }
 body { font-family: var(--type-support-face); }
 :is(h1,h2,h3,h4,h5,h6,.hero-claim,.section-lead,.principle-lead,.closing-lead,.project-headline,.accordion-heading strong,.principle blockquote,.menu-link) {
@@ -289,7 +282,7 @@ body { font-family: var(--type-support-face); }
 }
 .type-marquee {
   font-size: clamp(1rem, 1.9vw, 1.6rem);
-  letter-spacing: -.045em;
+  letter-spacing: -.025em;
   line-height: 1.35;
 }
 .type-service-card p, .section-copy, .accordion-body p, .principle-copy p, .closing-copy, .project-description {
@@ -351,7 +344,7 @@ body { font-family: var(--type-support-face); }
 .menu-qr-link span { text-decoration: underline; text-underline-offset: .2em; }
 .menu-qr-link:focus-visible { outline: 2px solid var(--blue); outline-offset: 5px; }
 
-/* Oversized monospaced manifesto: a full-width editorial pause. */
+/* Oversized serif manifesto: a full-width editorial pause. */
 .principle-transition {
   width: 100%;
   background: #242424;
@@ -377,7 +370,7 @@ body { font-family: var(--type-support-face); }
   font-family: inherit;
   font-size: var(--manifesto-fit, calc(147cqi / var(--manifesto-length)));
   font-weight: inherit;
-  letter-spacing: -.055em;
+  letter-spacing: -.035em;
   line-height: 1.02;
 }
 .manifesto-line em { color: var(--orange); font-style: normal; }

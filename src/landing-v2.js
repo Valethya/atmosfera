@@ -1,4 +1,5 @@
 import '@fontsource-variable/bricolage-grotesque/standard.css';
+import '@fontsource-variable/kalnia/standard.css';
 import './landing-v2.css';
 import './self-hosted-font.css';
 import './nav-gradient.css';
