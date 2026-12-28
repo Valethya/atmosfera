@@ -344,7 +344,7 @@ body { font-family: var(--type-support-face); }
 .menu-qr-link span { text-decoration: underline; text-underline-offset: .2em; }
 .menu-qr-link:focus-visible { outline: 2px solid var(--blue); outline-offset: 5px; }
 
-/* Oversized serif manifesto: a full-width editorial pause. */
+/* Oversized mixed-type manifesto: a full-width editorial pause. */
 .principle-transition {
   width: 100%;
   /* Fill the visible viewport without clipping taller responsive text. */
@@ -362,7 +362,7 @@ body { font-family: var(--type-support-face); }
   width: 100%;
   margin: 0;
   container-type: inline-size;
-  font-family: var(--type-decorative-face);
+  font-family: var(--type-support-face);
   font-weight: 400;
   line-height: 1;
 }
@@ -378,7 +378,13 @@ body { font-family: var(--type-support-face); }
   letter-spacing: -.035em;
   line-height: 1.02;
 }
-.manifesto-line em { color: var(--orange); font-style: normal; }
+.manifesto-line em {
+  font-family: var(--type-decorative-face);
+  font-style: normal;
+  font-weight: 400;
+  color: inherit;
+}
+.manifesto-line .manifesto-accent { color: var(--orange); }
 @media (max-width: 759px) {
   .manifesto-wide { display: none; }
   .manifesto-compact { display: grid; }
