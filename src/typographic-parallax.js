@@ -48,40 +48,8 @@ function requestFit() {
   if (!fitFrame) fitFrame = requestAnimationFrame(fitWords);
 }
 
-// An optional preview-only selector compares the display typefaces without
-// reloading the page or changing the selected scroll position.
-const variants = {
-  bricolage: {label: 'Bricolage Grotesque', font: '800 32px "Bricolage Grotesque Variable"'},
-  oswald: {label: 'Oswald', font: '700 32px "Oswald Preview"'},
-  space: {label: 'Space Grotesk', font: '700 32px "Space Grotesk Preview"'},
-};
-const params = new URLSearchParams(location.search);
-function applyTypeface(value, updateUrl = false) {
-  const variant = Object.hasOwn(variants, value) ? value : 'bricolage';
-  document.documentElement.dataset.typeface = variant;
-  if (updateUrl) {
-    const url = new URL(location.href);
-    url.searchParams.set('tipografia', variant);
-    history.replaceState(null, '', url);
-  }
-  requestFit();
-  document.fonts?.load(variants[variant].font, 'CREAR COMPRENDER CONECTAR').then(requestFit).catch(requestFit);
-  return variant;
-}
-const current = applyTypeface(params.get('tipografia'));
-if (params.get('comparar') === '1') {
-  const control = document.querySelector('.type-preview-control');
-  const select = control?.querySelector('select');
-  if (control && select) {
-    for (const [value, {label}] of Object.entries(variants)) {
-      select.add(new Option(label, value));
-    }
-    select.value = current;
-    control.hidden = false;
-    control.closest('.site-header')?.classList.add('is-type-preview');
-    select.addEventListener('change', () => applyTypeface(select.value, true));
-  }
-}
+// Measure the real decorative typeface once it has loaded, not the fallback.
+document.fonts?.load('400 32px "Syne Mono"', 'CREAR COMPRENDER CLARIDAD MATERIALIZAR ACLARAR CONECTAR').then(requestFit).catch(requestFit);
 
 addEventListener('scroll', requestWords, {passive:true});
 addEventListener('resize', requestFit, {passive:true});

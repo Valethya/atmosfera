@@ -234,78 +234,75 @@ main .hero { margin-bottom: 0; }
 }
 .type-marquee-viewport[hidden] { display: none; }
 
-/* Real locally hosted typeface alternatives, activated only in the design preview. */
+/* Atmósfera editorial type system: expressive hierarchy, neutral reading,
+   and distinctive monospaced accents. All fonts are served from this site. */
 @font-face {
-  font-family: "Oswald Preview";
-  src: url('/fonts/oswald-bold.woff') format('woff');
+  font-family: "Manrope";
+  src: url('/fonts/manrope-regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url('/fonts/manrope-bold.woff') format('woff');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "Space Grotesk Preview";
-  src: url('/fonts/space-grotesk-bold.woff') format('woff');
-  font-weight: 700;
+  font-family: "Syne Mono";
+  src: url('/fonts/syne-mono-regular.woff') format('woff');
+  font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 :root {
-  --display-face: 'Bricolage Grotesque Variable', Arial, sans-serif;
-  --display-weight: 800;
-  --word-tracking: -.085em;
+  --type-display-face: 'Bricolage Grotesque Variable', Arial, sans-serif;
+  --type-support-face: 'Manrope', Arial, sans-serif;
+  --type-decorative-face: 'Syne Mono', monospace;
 }
-:root[data-typeface="oswald"] {
-  --display-face: 'Oswald Preview', Arial, sans-serif;
-  --display-weight: 700;
-  --word-tracking: -.045em;
+body { font-family: var(--type-support-face); }
+:is(h1,h2,h3,h4,h5,h6,.hero-claim,.section-lead,.principle-lead,.closing-lead,.project-headline,.accordion-heading strong,.principle blockquote,.menu-link) {
+  font-family: var(--type-display-face);
 }
-:root[data-typeface="space"] {
-  --display-face: 'Space Grotesk Preview', Arial, sans-serif;
-  --display-weight: 700;
-  --word-tracking: -.075em;
+.hero-bottom small {
+  font-family: var(--type-support-face);
+  font-weight: 400;
+}
+:is(.type-word,.type-marquee,.type-section .section-index > span,.accordion-num,.closing-coordinates,.site-footer > span:last-child) {
+  font-family: var(--type-decorative-face);
+  font-weight: 400;
 }
 .type-word {
-  font-family: var(--display-face);
-  font-weight: var(--display-weight);
   font-size: var(--word-fit, min(var(--word-size), 36rem));
-  letter-spacing: var(--word-tracking);
+  letter-spacing: -.07em;
   inline-size: max-content;
   block-size: max-content;
   width: max-content;
   height: max-content;
-  line-height: .92;
+  line-height: .96;
+  color: #d4d2cf;
 }
-:root:is([data-typeface="oswald"],[data-typeface="space"]) :is(.type-offer-intro h2,.type-service-card h3,.type-section .section-index strong,.type-section .section-lead,.type-section .principle-lead,.type-section .closing-lead,.type-section .project-name,.type-section .project-headline) {
-  font-family: var(--display-face);
-  font-weight: 700;
-  line-height: 1.06;
+.type-marquee {
+  font-size: clamp(1rem, 1.9vw, 1.6rem);
+  letter-spacing: -.045em;
+  line-height: 1.35;
 }
-:root[data-typeface="oswald"] :is(.type-offer-intro h2,.type-service-card h3,.type-section .section-index strong,.type-section .section-lead,.type-section .principle-lead,.type-section .closing-lead,.type-section .project-name,.type-section .project-headline) {
-  letter-spacing: -.026em;
+.type-service-card p, .section-copy, .accordion-body p, .principle-copy p, .closing-copy, .project-description {
+  font-family: var(--type-support-face);
+  font-weight: 400;
+  letter-spacing: 0;
 }
-.site-header.is-type-preview { grid-template-columns: auto minmax(0,1fr) auto; }
-.type-preview-control { justify-self: center; }
-.type-preview-control[hidden] { display: none; }
-.type-preview-control select {
-  border: 1px solid #17171740;
-  border-radius: 999px;
-  background: #ffffffed;
-  color: var(--ink);
-  padding: .55rem .8rem;
-  max-width: 100%;
-  font: 600 .83rem 'Bricolage Grotesque Variable', Arial, sans-serif;
-  cursor: pointer;
-}
+.type-card-link, .cta { font-family: var(--type-support-face); font-weight: 700; }
 @media (max-width: 759px) {
   .type-word {
-    /* The entire word is sideways, not individually stacked letters. Its
-       vertical size is measured against the viewport and bounded to its section. */
     writing-mode: vertical-rl;
     text-orientation: sideways;
     font-size: var(--word-fit, 35vw);
     left: 64%;
-    color: #dedcd8;
-    line-height: .92;
+    color: #d7d5d2;
+    line-height: .96;
   }
   .type-section:nth-of-type(odd) .type-word { left: 36%; }
 }
