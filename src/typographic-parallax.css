@@ -270,11 +270,14 @@ body { font-family: var(--type-support-face); }
   font-family: var(--type-support-face);
   font-weight: 400;
 }
-:is(.type-word,.type-marquee,.type-section .section-index > span,.accordion-num,.closing-coordinates,.site-footer > span:last-child) {
+:is(.type-marquee,.type-section .section-index > span,.accordion-num,.closing-coordinates,.site-footer > span:last-child) {
   font-family: var(--type-decorative-face);
   font-weight: 400;
 }
 .type-word {
+  font-family: var(--type-display-face);
+  font-weight: 800;
+  font-synthesis: none;
   font-size: var(--word-fit, min(var(--word-size), 36rem));
   letter-spacing: -.07em;
   inline-size: max-content;

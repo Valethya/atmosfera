@@ -49,7 +49,7 @@ function requestFit() {
 }
 
 // Measure the real decorative typeface once it has loaded, not the fallback.
-document.fonts?.load('400 32px "Syne Mono"', 'CREAR COMPRENDER CLARIDAD MATERIALIZAR ACLARAR CONECTAR').then(requestFit).catch(requestFit);
+document.fonts?.load('800 32px "Bricolage Grotesque Variable"', 'CREAR COMPRENDER CLARIDAD MATERIALIZAR ACLARAR').then(requestFit).catch(requestFit);
 
 addEventListener('scroll', requestWords, {passive:true});
 addEventListener('resize', requestFit, {passive:true});
