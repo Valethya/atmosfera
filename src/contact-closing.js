@@ -70,11 +70,12 @@ export function initContactClosing(doc = document) {
   function updateHeader() {
     pending = false;
     const headerHeight = doc.querySelector('.site-header')?.getBoundingClientRect().height || 72;
-    const dark = darkSurfaces.some(surface => {
+    const activeSurface = darkSurfaces.find(surface => {
       const bounds = surface.getBoundingClientRect();
       return bounds.top < headerHeight * .5 && bounds.bottom > headerHeight * .5;
     });
-    doc.body.classList.toggle('contact-header', dark);
+    doc.body.classList.toggle('contact-header', Boolean(activeSurface));
+    doc.body.classList.toggle('faq-header', activeSurface?.dataset.darkHeader === 'blue');
   }
   function schedule() {
     if (!pending) { pending = true; view.requestAnimationFrame(updateHeader); }

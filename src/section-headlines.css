@@ -89,5 +89,25 @@
   .section.content-section.type-section.faq { grid-template-rows: auto auto auto; }
 }
 
-/* Use the Atmósfera blue for the FAQ section's title only. */
-#preguntas .section-display-title { color: var(--blue); }
+/* Full-bleed brand blue with a readable, uninterrupted FAQ accordion. */
+#preguntas {
+  --line: #ffffff9e;
+  background: var(--blue);
+  color: #fff;
+}
+#preguntas .section-index > span,
+#preguntas .section-display-title,
+#preguntas .section-copy,
+#preguntas .accordion-body p {
+  color: #fff;
+}
+#preguntas .editorial-accordion { background: transparent; }
+#preguntas .editorial-item summary:focus-visible { outline-color: #fff; }
+
+body.contact-header.faq-header:not(.menu-open) .site-header {
+  background: linear-gradient(to bottom, var(--blue) 0%, #075dffee 45%, #075dff00 100%);
+  color: #fff;
+}
+body.contact-header.faq-header:not(.menu-open) .site-header .brand-star {
+  filter: brightness(0) invert(1);
+}
