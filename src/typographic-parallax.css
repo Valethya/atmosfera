@@ -390,7 +390,7 @@ body { font-family: var(--type-support-face); }
   font-family: var(--type-display-face);
   font-weight: 800;
   font-variation-settings: "opsz" 96, "wdth" 85;
-  letter-spacing: -.065em;
+  letter-spacing: -.015em;
   line-height: .96;
 }
 .manifesto-line .manifesto-accent {
