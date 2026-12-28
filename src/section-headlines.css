@@ -88,3 +88,6 @@
   }
   .section.content-section.type-section.faq { grid-template-rows: auto auto auto; }
 }
+
+/* Use the Atmósfera blue for the FAQ section's title only. */
+#preguntas .section-display-title { color: var(--blue); }
