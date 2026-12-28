@@ -351,12 +351,20 @@ body { font-family: var(--type-support-face); }
   min-height: 112vh;
   min-height: 112dvh;
   display: grid;
+  grid-template-rows: auto 1fr auto;
+  justify-items: center;
   align-items: center;
+  row-gap: clamp(20px, 3.5svh, 48px);
   background: #242424;
   color: #f8f7f4;
   padding: max(calc(var(--header-h) + 8px), clamp(42px, 7svh, 80px)) clamp(12px, 2vw, 32px);
   text-align: center;
   scroll-margin-top: 0;
+}
+.principle-transition > .manifesto-spark {
+  width: clamp(26px, 4vw, 48px);
+  height: auto;
+  aspect-ratio: 1;
 }
 .principle-manifesto {
   width: 100%;
@@ -396,9 +404,6 @@ body { font-family: var(--type-support-face); }
 }
 /* Use the typeface's own width axis for the longer lines, not a transform. */
 .manifesto-long-line { font-variation-settings: "opsz" 96, "wdth" 85; }
-.manifesto-outro {
-  font-size: var(--manifesto-fit, calc(103cqi / var(--manifesto-length)));
-}
 .manifesto-line .manifesto-accent { color: var(--orange); }
 @media (max-width: 759px) {
   .manifesto-wide { display: none; }
