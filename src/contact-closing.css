@@ -1,4 +1,5 @@
 main .section.contact-closing {
+  container-type: inline-size;
   background: #242424;
   color: #f8f7f4;
   max-width: none;
@@ -26,13 +27,14 @@ main .section.contact-closing::after { content: none; }
 .contact-headline {
   margin: 0;
   font-family: var(--type-display-face);
-  font-size: clamp(3.5rem, 10.5vw, 10.5rem);
-  line-height: .88;
+  font-size: min(22cqi, 18rem);
+  line-height: .9;
   font-weight: 750;
-  letter-spacing: -.075em;
-  text-wrap: balance;
+  font-optical-sizing: none;
+  letter-spacing: -.055em;
 }
-.contact-headline span { color: var(--orange); }
+.contact-headline-line { display: block; width: max-content; white-space: nowrap; }
+.contact-headline-accent { color: var(--orange); }
 .contact-closing-bottom {
   display: flex;
   justify-content: space-between;
@@ -97,8 +99,6 @@ body.contact-header:not(.menu-open) .site-header {
   color: #f8f7f4;
 }
 @media(max-width:759px) {
-  .contact-headline { font-size: clamp(3.3rem, 12.6vw, 6rem); }
-  .contact-break { display: none; }
   .contact-closing-bottom { flex-direction: column; align-items: stretch; }
   .contact-closing-meta { font-size: .75rem; }
   main .section.contact-closing { gap: 56px; min-height: 0; }

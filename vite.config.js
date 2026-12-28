@@ -24,5 +24,11 @@ function stripLegacyGoogleFontImport() {
 }
 
 export default defineConfig({
+  build: {
+    rolldownOptions: {
+      input: ['index.html', 'landing-page/index.html', 'menu-digital/index.html', 'sitio-multipagina/index.html'],
+    },
+  },
   plugins: [stripLegacyGoogleFontImport()],
 });
+

@@ -4,6 +4,12 @@ export function createContactDraft({nombre, correo, mensaje}) {
   return `mailto:hola@atmosferastudio.cl?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
+// Fit the actual loaded typeface, not an estimated character count.
+export function fittedHeadlineSize(fontSize, longestLine, availableWidth, cap) {
+  if (![fontSize, longestLine, availableWidth, cap].every(n => Number.isFinite(n) && n > 0)) return fontSize;
+  return Math.min(cap, fontSize * availableWidth * .98 / longestLine);
+}
+
 export function initContactClosing(doc = document) {
   const dialog = doc.querySelector('#contacto');
   const section = doc.querySelector('#cierre');
@@ -34,6 +40,24 @@ export function initContactClosing(doc = document) {
     form.elements.mensaje.addEventListener('input', event => event.target.setCustomValidity(''));
   }
   const view = doc.defaultView;
+  const headline = section.querySelector('.contact-headline');
+  const lines = [...headline.querySelectorAll('.contact-headline-line')];
+  let fitPending = false;
+  function fitHeadline() {
+    fitPending = false;
+    const available = headline.clientWidth;
+    const longest = Math.max(...lines.map(line => line.getBoundingClientRect().width));
+    const size = parseFloat(view.getComputedStyle(headline).fontSize);
+    const cap = 18 * parseFloat(view.getComputedStyle(doc.documentElement).fontSize);
+    const next = fittedHeadlineSize(size, longest, available, cap);
+    if (Number.isFinite(next) && next > 0 && Math.abs(size - next) > .2) headline.style.fontSize = `${next.toFixed(2)}px`;
+  }
+  function scheduleFit() {
+    if (!fitPending) { fitPending = true; view.requestAnimationFrame(fitHeadline); }
+  }
+  view.addEventListener('resize', scheduleFit, {passive:true});
+  doc.fonts?.ready.then(scheduleFit);
+  scheduleFit();
   let pending = false;
   function updateHeader() {
     pending = false;
