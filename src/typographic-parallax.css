@@ -347,11 +347,16 @@ body { font-family: var(--type-support-face); }
 /* Oversized serif manifesto: a full-width editorial pause. */
 .principle-transition {
   width: 100%;
+  /* Fill the visible viewport without clipping taller responsive text. */
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  align-items: center;
   background: #242424;
   color: #f8f7f4;
-  padding: clamp(42px, 7svh, 80px) clamp(12px, 2vw, 32px);
+  padding: max(calc(var(--header-h) + 8px), clamp(42px, 7svh, 80px)) clamp(12px, 2vw, 32px);
   text-align: center;
-  scroll-margin-top: var(--header-h);
+  scroll-margin-top: 0;
 }
 .principle-manifesto {
   width: 100%;
