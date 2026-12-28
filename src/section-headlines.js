@@ -24,9 +24,10 @@ export function manifestoLineFits(manifesto, getStyle) {
     const width = line.getBoundingClientRect().width;
     if (!width) return []; // Ignore the alternate responsive layout.
     const size = parseFloat(getStyle(line).fontSize);
+    const cellWidth = line.closest?.('[data-manifesto-cell]')?.clientWidth || available;
     const requestedWidth = Number(line.dataset?.manifestoWidth);
     const widthRatio = requestedWidth > 0 && requestedWidth <= 1 ? requestedWidth : 1;
-    return [{line, size, next: fittedHeadlineSize(size, width, available * widthRatio)}];
+    return [{line, size, next: fittedHeadlineSize(size, width, cellWidth * widthRatio)}];
   });
 }
 

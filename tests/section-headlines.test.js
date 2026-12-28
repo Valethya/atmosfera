@@ -68,3 +68,17 @@ test('manifesto can balance a smaller closing line while keeping its accent full
   lines[1].dataset.manifestoWidth='1.5';
   assert.ok(Math.abs(manifestoLineFits(title,getStyle)[1].next*lines[1].ratio - title.clientWidth*.985)<.001);
 });
+
+
+test('poster typography fits its own grid area, leaving room for the colored sparks', () => {
+  const {title,lines,getStyle}=setup(366);
+  const cells=[{clientWidth:238},{clientWidth:366}];
+  lines.forEach((line,i) => line.closest=()=>cells[i]);
+  for (const widths of [[238,366],[500,1100],[197,296]]) {
+    cells.forEach((cell,i) => cell.clientWidth=widths[i]);
+    const fits=manifestoLineFits(title,getStyle);
+    for (let i=0;i<fits.length;i++) {
+      assert.ok(Math.abs(fits[i].next*lines[i].ratio - widths[i]*.985)<.001);
+    }
+  }
+});
