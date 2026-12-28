@@ -344,7 +344,7 @@ body { font-family: var(--type-support-face); }
 .menu-qr-link span { text-decoration: underline; text-underline-offset: .2em; }
 .menu-qr-link:focus-visible { outline: 2px solid var(--blue); outline-offset: 5px; }
 
-/* A quiet, full-width editorial transition, with one bold typographic accent. */
+/* A quiet, full-width editorial transition, with one serif typographic accent. */
 .principle-transition {
   --manifesto-pad: max(calc(var(--header-h) + 8px), clamp(42px, 7svh, 100px));
   width: 100%;
@@ -363,9 +363,10 @@ body { font-family: var(--type-support-face); }
   min-width: 0;
   margin: 0;
   container-type: inline-size;
-  font-family: var(--type-decorative-face);
-  font-weight: 400;
+  font-family: var(--type-display-face);
+  font-weight: 800;
   font-optical-sizing: none;
+  font-variation-settings: "opsz" 96;
   line-height: 1;
 }
 .manifesto-lines {
@@ -383,15 +384,15 @@ body { font-family: var(--type-support-face); }
   font-family: inherit;
   font-size: var(--manifesto-fit, calc(147cqi / var(--manifesto-length)));
   font-weight: inherit;
-  letter-spacing: -.035em;
-  line-height: 1.04;
+  letter-spacing: -.055em;
+  line-height: .96;
 }
 .manifesto-feature {
-  font-family: var(--type-display-face);
-  font-weight: 800;
-  font-variation-settings: "opsz" 96, "wdth" 85;
+  font-family: var(--type-decorative-face);
+  font-weight: 400;
+  font-variation-settings: normal;
   letter-spacing: -.015em;
-  line-height: .96;
+  line-height: 1.04;
 }
 .manifesto-line .manifesto-accent {
   color: var(--orange);
