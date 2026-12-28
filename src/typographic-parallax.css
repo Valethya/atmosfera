@@ -347,9 +347,9 @@ body { font-family: var(--type-support-face); }
 /* Oversized mixed-type manifesto: a full-width editorial pause. */
 .principle-transition {
   width: 100%;
-  /* Fill the visible viewport without clipping taller responsive text. */
-  min-height: 100vh;
-  min-height: 100dvh;
+  /* Let the full-width composition extend beyond one viewport if needed. */
+  min-height: 112vh;
+  min-height: 112dvh;
   display: grid;
   align-items: center;
   background: #242424;
@@ -362,11 +362,13 @@ body { font-family: var(--type-support-face); }
   width: 100%;
   margin: 0;
   container-type: inline-size;
-  font-family: var(--type-support-face);
-  font-weight: 400;
+  font-family: var(--type-display-face);
+  font-weight: 800;
+  font-optical-sizing: none;
+  font-variation-settings: "opsz" 96;
   line-height: 1;
 }
-.manifesto-lines { display: grid; justify-items: center; gap: 0; }
+.manifesto-lines { display: grid; justify-items: center; gap: clamp(3px, .7svh, 8px); }
 .manifesto-compact { display: none; }
 .manifesto-line {
   display: block;
@@ -375,21 +377,22 @@ body { font-family: var(--type-support-face); }
   font-family: inherit;
   font-size: var(--manifesto-fit, calc(147cqi / var(--manifesto-length)));
   font-weight: inherit;
-  letter-spacing: -.035em;
-  line-height: 1.02;
+  letter-spacing: -.055em;
+  line-height: .96;
 }
 .manifesto-line em {
   font-family: var(--type-decorative-face);
   font-style: normal;
   font-weight: 400;
+  font-variation-settings: normal;
+  letter-spacing: -.035em;
   color: inherit;
-}
-.manifesto-intro {
-  font-size: var(--manifesto-fit, calc(105cqi / var(--manifesto-length)));
 }
 .manifesto-feature {
   font-family: var(--type-decorative-face);
-  line-height: .98;
+  font-variation-settings: normal;
+  font-weight: 400;
+  line-height: 1.04;
 }
 .manifesto-line .manifesto-accent { color: var(--orange); }
 @media (max-width: 759px) {

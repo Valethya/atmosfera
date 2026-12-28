@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {sectionHeadlineFits, manifestoLineFits, fitManifestoHeight} from '../src/section-headlines.js';
+import {sectionHeadlineFits, manifestoLineFits} from '../src/section-headlines.js';
 
 function setup(width) {
   const make = (ratio, size) => ({size,ratio,getBoundingClientRect(){return{width:this.size*this.ratio}}});
@@ -42,18 +42,18 @@ test('manifesto fills the available width line by line in either responsive layo
 });
 
 
-test('the feature remains full-width while the supporting text fits the available height', () => {
-  const lines = [
-    {next: 180, lineHeight: 1.02, feature: false},
-    {next: 480, lineHeight: .98, feature: true},
-    {next: 120, lineHeight: 1.02, feature: false},
-    {next: 95, lineHeight: 1.02, feature: false},
-  ];
-  const result = fitManifestoHeight(lines, 700);
-  assert.equal(result[1].next, 480);
-  assert.ok(result[0].next < 180);
-  assert.ok(result.reduce((sum, line) => sum + line.next * line.lineHeight, 0) <= 700);
-  const short = fitManifestoHeight(lines, 400);
-  assert.equal(short[1].next, 480);
-  assert.ok(short.filter(line => !line.feature).every(line => line.next === 24));
+test('short and long manifesto lines always keep their own full-width fit, including after resize', () => {
+  const make = (ratio, size) => ({
+    ratio, size, getBoundingClientRect() { return {width: this.ratio * this.size}; }
+  });
+  const lines = [make(4.1, 100), make(2.5, 160), make(8.5, 45), make(3.2, 130), make(5, 80), make(9, 43)];
+  const manifesto = {clientWidth: 366, querySelectorAll: () => lines};
+  const style = line => ({fontSize: String(line.size)});
+  for (const width of [366, 960, 296, 1388]) {
+    manifesto.clientWidth = width;
+    for (const {line, next} of manifestoLineFits(manifesto, style)) {
+      assert.ok(Math.abs(next * line.ratio - width * .985) < .001);
+      line.size = next;
+    }
+  }
 });
