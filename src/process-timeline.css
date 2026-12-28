@@ -1,4 +1,4 @@
-/* Six stages, one fixed-size editorial canvas, continuous native scroll. */
+/* Six manually selectable stages, one stable editorial canvas. */
 .section.content-section.type-section.process {
   display: flex;
   flex-direction: column;
@@ -51,8 +51,7 @@
   align-content: center;
 }
 
-/* A single control row remains visible. Its star follows fractional scroll
-   positions between the nodes rather than jumping between buttons. */
+/* One circular node per stage. Only manual selection changes the active node. */
 .process .step-controls:not([hidden]) {
   position: relative;
   display: grid;
@@ -91,18 +90,7 @@
   outline-offset: 4px;
   border-radius: 4px;
 }
-.process .step-controls::before {
-  content: '';
-  position: absolute;
-  bottom: -2px;
-  left: 0;
-  height: 2px;
-  width: var(--step-position, 8.333%);
-  background: var(--orange);
-  pointer-events: none;
-}
-.process .step-controls button::after,
-.process .step-controls::after {
+.process .step-controls button::after {
   content: '';
   position: absolute;
   bottom: -1px;
@@ -111,74 +99,42 @@
   aspect-ratio: 1;
   border-radius: 50%;
   background: var(--timeline-ink);
-  transform: translate(-50%, 50%);
+  transform: translate(-50%, 50%) scale(1);
   pointer-events: none;
+  transition: transform .22s cubic-bezier(.2,.7,.2,1), background-color .22s ease;
 }
-.process .step-controls button[aria-pressed=true]::after { background: var(--orange); }
-.process .step-controls::after {
-  width: 1.9rem;
-  border-radius: 0;
+.process .step-controls button[aria-pressed=true]::after {
   background: var(--orange);
-  mask: url('/favicon.svg') center / contain no-repeat;
-  left: var(--step-position, 8.333%);
-  z-index: 2;
+  transform: translate(-50%, 50%) scale(1.55);
 }
 
 /* Grid overlays the panels, retaining the maximum intrinsic height, including
    on mobile. Hidden content is inert and aria-hidden, not removed from layout.
    Subgrid also aligns the title, supporting sentence and dark card across steps. */
-.process .timeline:is([data-timeline-mode=sticky],[data-timeline-mode=measure]) .step-copy {
+.process .timeline[data-timeline-ready=true] .step-copy {
   grid-template-rows: auto auto 1fr;
   gap: .75rem;
   isolation: isolate;
 }
-.process .timeline:is([data-timeline-mode=sticky],[data-timeline-mode=measure]) .step-copy > div {
+.process .timeline[data-timeline-ready=true] .step-copy > div {
   grid-area: 1 / 1 / 4 / 2;
   grid-template-rows: auto auto 1fr;
   grid-template-rows: subgrid;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transform: translate3d(0, 8px, 0);
-  transition: opacity .16s ease-out, transform .32s cubic-bezier(.2,.7,.2,1), visibility 0s linear .16s;
+  transition: opacity .16s ease-out, visibility 0s linear .16s;
 }
-.process .timeline:is([data-timeline-mode=sticky],[data-timeline-mode=measure]) .step-copy > div[data-active=true] {
+.process .timeline[data-timeline-ready=true] .step-copy > div[data-active=true] {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  transform: translate3d(0, 0, 0);
   z-index: 1;
-  transition: opacity .32s ease .07s, transform .38s cubic-bezier(.2,.7,.2,1), visibility 0s;
+  transition: opacity .24s ease .05s, visibility 0s;
 }
-.process .timeline[data-timeline-mode=measure] .step-copy > div { transition: none !important; }
-
-/* Native scrolling, with no wheel or touch interception. */
+/* Preserve the site's horizontal clipping; the timeline itself has no
+   pinned or extended scroll region. */
 body { overflow-x: clip; }
-.process-scroll { width: 100%; min-width: 0; }
-.process-scroll[data-scroll-mode=sticky] {
-  height: calc(var(--timeline-height) + var(--timeline-travel));
-  overflow-anchor: none;
-}
-.process-scroll[data-scroll-mode=sticky] > .timeline {
-  position: sticky;
-  top: var(--timeline-top);
-  min-height: var(--timeline-height);
-}
-
-/* Short viewports (and reduced motion) can read all stages as normal page
-   content. Keep the compact selector available while scrolling the sequence. */
-.process .timeline[data-timeline-mode=flow] .step-controls {
-  position: sticky;
-  top: var(--timeline-top);
-  z-index: 3;
-  background: #fffffff5;
-}
-.process .timeline[data-timeline-mode=flow] .step-copy { gap: clamp(42px, 8vw, 88px); }
-.process .timeline[data-timeline-mode=flow] .step-copy > div {
-  opacity: 1;
-  visibility: visible;
-  transform: none;
-}
 
 @media (max-width: 899px) {
   .process .timeline { gap: 24px; }
@@ -196,7 +152,6 @@ body { overflow-x: clip; }
     white-space: nowrap;
   }
   .process .step-controls button b { margin: 0; font-size: clamp(1.25rem, 5.5vw, 2rem); }
-  .process .step-controls::after { width: 1.55rem; }
   .process .step-copy h3 { font-size: clamp(2rem, 8vw, 3.3rem); }
   .process .step-copy p { font-size: 1.05rem; }
   .process .step-copy > div > div {
@@ -208,5 +163,6 @@ body { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) {
   .process .step-copy > div,
   .process .step-controls button,
-  .process .step-controls button b { transition: none !important; }
+  .process .step-controls button b,
+  .process .step-controls button::after { transition: none !important; }
 }
