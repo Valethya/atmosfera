@@ -391,8 +391,15 @@ body.menu-open .menu-overlay { opacity: 1; visibility: visible; }
   margin: auto 0;
   display: grid;
   justify-items: center;
-  gap: clamp(3px, .65svh, 8px);
+  gap: 1px;
   text-align: center;
+}
+.menu-divider {
+  display: block;
+  width: clamp(10px, 1.6svh, 16px);
+  aspect-ratio: 1;
+  background: url('/favicon.svg') center / contain no-repeat;
+  pointer-events: none;
 }
 .menu-link {
   width: 100%;
@@ -417,7 +424,7 @@ body.menu-open .menu-overlay { opacity: 1; visibility: visible; }
 .menu-link:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
 @media (max-height: 600px) {
   .menu-overlay { padding-block: calc(var(--header-h) + 6px) 12px; }
-  .menu-nav { gap: .2rem; }
+  .menu-nav { gap: 0; }
 }
 
 @media (min-width: 760px) {

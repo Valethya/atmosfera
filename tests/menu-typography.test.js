@@ -29,3 +29,13 @@ test('short screens can scroll instead of shrinking below readable size', () => 
   assert.ok(sizes.every(size => size === 24));
   assert.ok(used(items, sizes, 5) > 180);
 });
+
+test('decorative dividers fit alongside all seven links without shrinking them unnecessarily', () => {
+  const items = rows(366, true), gap = 1, availableHeight = 640;
+  const dividerHeights = Array(6).fill(13);
+  const sizes = fitMenuSizes({items, availableHeight, gap, dividerHeights});
+  const actual = used(items, sizes, gap) + dividerHeights.reduce((sum, h) => sum + h + gap, 0);
+  assert.ok(sizes.every(size => size > 40));
+  assert.ok(actual <= availableHeight);
+  assert.ok(availableHeight - actual < 1);
+});

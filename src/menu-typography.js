@@ -1,12 +1,14 @@
 // Maximize the shared navigation scale, limiting each label independently
 // by its longest line and preserving at least a 44px touch target.
-export function fitMenuSizes({ items, availableHeight, gap, minFont = 24 }) {
+export function fitMenuSizes({ items, availableHeight, gap, dividerHeights = [], minFont = 24 }) {
   if (!items.length) return [];
   const sizes = cap => items.map(item => Math.min(cap, item.widthLimit));
+  const fixedHeight = dividerHeights.reduce((sum, height) => sum + height, 0)
+    + gap * (items.length + dividerHeights.length - 1);
   const height = cap => sizes(cap).reduce((sum, size, i) => {
     const item = items[i];
     return sum + Math.max(item.minHeight, size * item.lines * item.lineHeight + item.padding);
-  }, gap * (items.length - 1));
+  }, fixedHeight);
   const max = Math.max(...items.map(item => item.widthLimit));
   let low = Math.min(minFont, max);
   let high = max;
@@ -50,7 +52,8 @@ export function initMenuTypography(doc = document) {
         minHeight: px(style.minHeight),
       };
     });
-    const sizes = fitMenuSizes({ items, availableHeight, gap: px(view.getComputedStyle(nav).rowGap) });
+    const dividerHeights = [...nav.querySelectorAll('.menu-divider')].map(divider => divider.getBoundingClientRect().height);
+    const sizes = fitMenuSizes({ items, availableHeight, gap: px(view.getComputedStyle(nav).rowGap), dividerHeights });
     sizes.forEach((size, i) => {
       if (Number.isFinite(size) && size > 0) links[i].style.setProperty('--menu-fit', size.toFixed(2) + 'px');
     });
