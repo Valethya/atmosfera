@@ -350,3 +350,27 @@ body { font-family: var(--type-support-face); }
 }
 .menu-qr-link span { text-decoration: underline; text-underline-offset: .2em; }
 .menu-qr-link:focus-visible { outline: 2px solid var(--blue); outline-offset: 5px; }
+
+/* The principle is a compact editorial pause, not another full section. */
+.principle-transition {
+  width: 100%;
+  background: #242424;
+  color: #f8f7f4;
+  padding: clamp(48px, 8svh, 100px) var(--page-pad);
+  text-align: center;
+  scroll-margin-top: var(--header-h);
+}
+.principle-transition p {
+  max-width: 30ch;
+  margin: 0 auto;
+  font-family: var(--type-decorative-face);
+  font-size: clamp(1.75rem, 4.8vw, 4.5rem);
+  font-weight: 400;
+  letter-spacing: -.055em;
+  line-height: 1.16;
+  text-wrap: balance;
+}
+.principle-transition p span { color: var(--orange); }
+@media (max-width: 759px) {
+  .principle-transition p { font-size: clamp(1.75rem, 7.4vw, 3.2rem); }
+}

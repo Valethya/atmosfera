@@ -65,12 +65,16 @@ export function initContactClosing(doc = document) {
   doc.fonts?.ready.then(scheduleFit);
   doc.fonts?.addEventListener?.('loadingdone', scheduleFit);
   scheduleFit();
+  const darkSurfaces = [...doc.querySelectorAll('[data-dark-header]')];
   let pending = false;
   function updateHeader() {
     pending = false;
-    const bounds = section.getBoundingClientRect();
     const headerHeight = doc.querySelector('.site-header')?.getBoundingClientRect().height || 72;
-    doc.body.classList.toggle('contact-header', bounds.top < headerHeight * .5 && bounds.bottom > headerHeight * .5);
+    const dark = darkSurfaces.some(surface => {
+      const bounds = surface.getBoundingClientRect();
+      return bounds.top < headerHeight * .5 && bounds.bottom > headerHeight * .5;
+    });
+    doc.body.classList.toggle('contact-header', dark);
   }
   function schedule() {
     if (!pending) { pending = true; view.requestAnimationFrame(updateHeader); }
