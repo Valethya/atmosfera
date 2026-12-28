@@ -57,3 +57,14 @@ test('short and long manifesto lines always keep their own full-width fit, inclu
     }
   }
 });
+
+
+test('manifesto can balance a smaller closing line while keeping its accent full-width', () => {
+  const {title,lines,getStyle}=setup(366);
+  lines[1].dataset={manifestoWidth:'0.7'};
+  const fits=manifestoLineFits(title,getStyle);
+  assert.ok(Math.abs(fits[0].next*lines[0].ratio - title.clientWidth*.985)<.001);
+  assert.ok(Math.abs(fits[1].next*lines[1].ratio - title.clientWidth*.985*.7)<.001);
+  lines[1].dataset.manifestoWidth='1.5';
+  assert.ok(Math.abs(manifestoLineFits(title,getStyle)[1].next*lines[1].ratio - title.clientWidth*.985)<.001);
+});

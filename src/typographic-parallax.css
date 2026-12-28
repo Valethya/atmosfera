@@ -394,6 +394,11 @@ body { font-family: var(--type-support-face); }
   font-weight: 400;
   line-height: 1.04;
 }
+/* Use the typeface's own width axis for the longer lines, not a transform. */
+.manifesto-long-line { font-variation-settings: "opsz" 96, "wdth" 85; }
+.manifesto-outro {
+  font-size: var(--manifesto-fit, calc(103cqi / var(--manifesto-length)));
+}
 .manifesto-line .manifesto-accent { color: var(--orange); }
 @media (max-width: 759px) {
   .manifesto-wide { display: none; }
