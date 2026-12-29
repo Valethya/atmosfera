@@ -24,13 +24,15 @@ main .section.hero {
   grid-template-columns: var(--hero-emblem) minmax(0, 1fr);
   align-items: start;
   justify-content: start;
-  gap: clamp(8px, 1.2vw, 24px);
+  --hero-title-gap: clamp(8px, 1.2vw, 24px);
+  --hero-star-offset: clamp(0px, 1.3cqi, 18px);
+  gap: var(--hero-title-gap);
   width: 100%;
 }
 .hero .hero-title-row .brand-star {
   width: var(--hero-emblem);
   height: var(--hero-emblem);
-  margin-top: clamp(0px, 1.3cqi, 18px);
+  margin-top: var(--hero-star-offset);
 }
 .hero #hero-title {
   min-width: 0;
@@ -44,12 +46,17 @@ main .section.hero {
   letter-spacing: -.065em;
 }
 .hero-brand-name {
-  display: block;
+  display: flex;
+  align-items: center;
   width: max-content;
+  min-height: calc(var(--hero-emblem) + var(--hero-star-offset));
   white-space: nowrap;
 }
 .hero-brand-studio {
   display: block;
+  /* Studio starts at the hero's own left edge, including the star column. */
+  margin-inline-start: calc(0px - var(--hero-emblem) - var(--hero-title-gap));
+  text-align: left;
   font-size: .56em;
   line-height: .95;
   letter-spacing: -.06em;
@@ -126,8 +133,14 @@ main .section.hero {
   .hero #hero-title {
     font-size: var(--hero-fit, 24cqi);
   }
+  .hero-brand-name {
+    display: block;
+    min-height: 0;
+  }
   .hero-brand-studio {
     display: flex;
+    margin-inline-start: 0;
+    justify-content: flex-start;
     align-items: center;
     min-height: var(--hero-emblem);
     padding-right: calc(var(--hero-emblem) + 12px);
