@@ -10,6 +10,34 @@ export function fittedHeadlineSize(fontSize, lineWidth, availableWidth) {
   return fontSize * availableWidth * .985 / lineWidth;
 }
 
+// Width determines the largest possible size of each line. When that
+// composition is too tall, scale its lines together while keeping a readable
+// minimum. Exceptionally short viewports may scroll instead of clipping.
+export function fitHeadlineBlockHeight(fits, availableHeight, minFontSize = 24) {
+  if (!fits.length || !Number.isFinite(availableHeight)) return fits;
+  const targetHeight = Math.max(0, availableHeight);
+  const ratio = fit => Number.isFinite(fit.heightPerEm) && fit.heightPerEm > 0 ? fit.heightPerEm : 1;
+  const sizeAt = (fit, scale) => Math.min(fit.next, Math.max(minFontSize, fit.next * scale));
+  const heightAt = scale => fits.reduce((sum, fit) => sum + sizeAt(fit, scale) * ratio(fit), 0);
+  if (heightAt(1) <= targetHeight) return fits;
+  let low = 0, high = 1;
+  if (heightAt(0) < targetHeight) {
+    for (let i = 0; i < 22; i++) {
+      const mid = (low + high) / 2;
+      if (heightAt(mid) <= targetHeight) low = mid;
+      else high = mid;
+    }
+  }
+  return fits.map(fit => ({...fit, next: sizeAt(fit, low)}));
+}
+
+export function screenContentHeight(style, viewportHeight) {
+  const px = value => parseFloat(value) || 0;
+  // The computed min-height resolves dvh to pixels in supporting browsers.
+  const target = String(style.minHeight).endsWith('px') ? px(style.minHeight) : viewportHeight;
+  return Math.max(0, target - px(style.paddingTop) - px(style.paddingBottom));
+}
+
 export function initContactClosing(doc = document) {
   const dialog = doc.querySelector('#contacto');
   const section = doc.querySelector('#cierre');
@@ -42,16 +70,25 @@ export function initContactClosing(doc = document) {
   const view = doc.defaultView;
   const headline = section.querySelector('.contact-headline');
   const lines = [...headline.querySelectorAll('.contact-headline-line')];
+  const meta = section.querySelector('.contact-closing-meta');
+  const bottom = section.querySelector('.contact-closing-bottom');
   let fitPending = false;
   function fitHeadline() {
     fitPending = false;
     const available = headline.clientWidth;
-    // Read all widths before writing new sizes. No height cap and no text scaling.
-    const fits = lines.map(line => {
-      const size = parseFloat(view.getComputedStyle(line).fontSize);
-      const width = line.getBoundingClientRect().width;
-      return {line, size, next: fittedHeadlineSize(size, width, available)};
+    // Reserve the heading's real vertical space after the meta and form CTA.
+    const sectionStyle = view.getComputedStyle(section);
+    const gap = parseFloat(sectionStyle.rowGap) || 0;
+    const reserved = meta.offsetHeight + bottom.offsetHeight + gap * 2 + 6;
+    const height = screenContentHeight(sectionStyle, view.innerHeight) - reserved;
+    const widthFits = lines.map(line => {
+      const style = view.getComputedStyle(line);
+      const size = parseFloat(style.fontSize);
+      const bounds = line.getBoundingClientRect();
+      const heightPerEm = bounds.height / size || parseFloat(style.lineHeight) / size || .84;
+      return {line, size, next: fittedHeadlineSize(size, bounds.width, available), heightPerEm};
     });
+    const fits = fitHeadlineBlockHeight(widthFits, height);
     for (const {line, size, next} of fits) {
       if (Number.isFinite(next) && next > 0 && Math.abs(size - next) > .1) {
         line.style.setProperty('--line-fit', `${next.toFixed(2)}px`);
@@ -62,6 +99,12 @@ export function initContactClosing(doc = document) {
     if (!fitPending) { fitPending = true; view.requestAnimationFrame(fitHeadline); }
   }
   view.addEventListener('resize', scheduleFit, {passive:true});
+  view.visualViewport?.addEventListener('resize', scheduleFit, {passive:true});
+  if (view.ResizeObserver) {
+    const observer = new view.ResizeObserver(scheduleFit);
+    observer.observe(meta);
+    observer.observe(bottom);
+  }
   doc.fonts?.ready.then(scheduleFit);
   doc.fonts?.addEventListener?.('loadingdone', scheduleFit);
   scheduleFit();

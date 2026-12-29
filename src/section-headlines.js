@@ -1,4 +1,4 @@
-import { fittedHeadlineSize } from './contact-closing.js';
+import { fittedHeadlineSize, fitHeadlineBlockHeight, screenContentHeight } from './contact-closing.js';
 
 // Fit the visible text to the actual available width. On large layouts all
 // words share one line; on compact layouts every intentional line fits.
@@ -21,13 +21,15 @@ export function manifestoLineFits(manifesto, getStyle) {
   const available = manifesto?.clientWidth;
   if (!available) return [];
   return [...manifesto.querySelectorAll('.manifesto-line')].flatMap(line => {
-    const width = line.getBoundingClientRect().width;
-    if (!width) return []; // Ignore the alternate responsive layout.
-    const size = parseFloat(getStyle(line).fontSize);
+    const bounds = line.getBoundingClientRect();
+    if (!bounds.width) return []; // Ignore the alternate responsive layout.
+    const style = getStyle(line);
+    const size = parseFloat(style.fontSize);
+    const heightPerEm = bounds.height / size || parseFloat(style.lineHeight) / size || 1;
     const cellWidth = line.closest?.('[data-manifesto-cell]')?.clientWidth || available;
     const requestedWidth = Number(line.dataset?.manifestoWidth);
     const widthRatio = requestedWidth > 0 && requestedWidth <= 1 ? requestedWidth : 1;
-    return [{line, size, next: fittedHeadlineSize(size, width, cellWidth * widthRatio)}];
+    return [{line, size, next: fittedHeadlineSize(size, bounds.width, cellWidth * widthRatio), heightPerEm}];
   });
 }
 
@@ -43,7 +45,14 @@ export function initSectionHeadlines(doc = document) {
     const small = compact.matches;
     // Batch every width read before updating the typography.
     const fits = titles.flatMap(title => sectionHeadlineFits(title, small, el => view.getComputedStyle(el)));
-    const manifestoFits = manifestoLineFits(manifesto, el => view.getComputedStyle(el));
+    const manifestoWidthFits = manifestoLineFits(manifesto, el => view.getComputedStyle(el));
+    const section = manifesto?.closest('.principle-transition');
+    const group = manifesto?.querySelector('.manifesto-lines');
+    const manifestoHeight = section && group
+      ? screenContentHeight(view.getComputedStyle(section), view.innerHeight)
+        - (parseFloat(view.getComputedStyle(group).rowGap) || 0) * Math.max(0, manifestoWidthFits.length - 1) - 6
+      : Infinity;
+    const manifestoFits = fitHeadlineBlockHeight(manifestoWidthFits, manifestoHeight);
     for (const {line,size,next} of fits) {
       if (Number.isFinite(next) && next > 0 && Math.abs(size-next) > .1) {
         line.style.setProperty(small ? '--section-line-fit' : '--section-wide-fit', `${next.toFixed(2)}px`);
@@ -59,6 +68,7 @@ export function initSectionHeadlines(doc = document) {
     if (!frame) frame = view.requestAnimationFrame(fit);
   }
   view.addEventListener('resize', schedule, {passive:true});
+  view.visualViewport?.addEventListener('resize', schedule, {passive:true});
   compact.addEventListener('change', schedule);
   doc.fonts?.ready.then(schedule);
   doc.fonts?.addEventListener?.('loadingdone', schedule);

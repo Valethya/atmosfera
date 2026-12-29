@@ -346,7 +346,8 @@ body { font-family: var(--type-support-face); }
 
 /* A quiet, full-width editorial transition, with one serif typographic accent. */
 .principle-transition {
-  --manifesto-pad: max(calc(var(--header-h) + 8px), clamp(42px, 7svh, 100px));
+  --manifesto-pad-top: max(calc(var(--header-h) + 8px), clamp(42px, 7svh, 100px));
+  --manifesto-pad-bottom: clamp(20px, 4svh, 52px);
   width: 100%;
   min-height: 100vh;
   min-height: 100dvh;
@@ -354,7 +355,7 @@ body { font-family: var(--type-support-face); }
   align-items: center;
   background: #242424;
   color: #f8f7f4;
-  padding: var(--manifesto-pad) clamp(12px, 2vw, 32px);
+  padding: var(--manifesto-pad-top) clamp(12px, 2vw, 32px) var(--manifesto-pad-bottom);
   text-align: center;
   scroll-margin-top: 0;
 }
@@ -373,8 +374,8 @@ body { font-family: var(--type-support-face); }
   display: grid;
   justify-items: center;
   align-content: space-between;
-  min-height: max(0px, calc(100vh - var(--manifesto-pad) - var(--manifesto-pad)));
-  min-height: max(0px, calc(100dvh - var(--manifesto-pad) - var(--manifesto-pad)));
+  min-height: max(0px, calc(100vh - var(--manifesto-pad-top) - var(--manifesto-pad-bottom)));
+  min-height: max(0px, calc(100dvh - var(--manifesto-pad-top) - var(--manifesto-pad-bottom)));
   gap: clamp(3px, .7svh, 8px);
 }
 .manifesto-line {
