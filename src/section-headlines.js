@@ -47,7 +47,7 @@ export function initSectionHeadlines(doc = document) {
     const fits = titles.flatMap(title => sectionHeadlineFits(title, small, el => view.getComputedStyle(el)));
     const manifestoWidthFits = manifestoLineFits(manifesto, el => view.getComputedStyle(el));
     const section = manifesto?.closest('.principle-transition');
-    const group = manifesto?.querySelector('.manifesto-lines');
+    const group = manifesto && [...manifesto.querySelectorAll('.manifesto-lines')].find(el => el.getBoundingClientRect().width > 0);
     const manifestoHeight = section && group
       ? screenContentHeight(view.getComputedStyle(section), view.innerHeight)
         - (parseFloat(view.getComputedStyle(group).rowGap) || 0) * Math.max(0, manifestoWidthFits.length - 1) - 6

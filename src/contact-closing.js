@@ -81,12 +81,13 @@ export function initContactClosing(doc = document) {
     const gap = parseFloat(sectionStyle.rowGap) || 0;
     const reserved = meta.offsetHeight + bottom.offsetHeight + gap * 2 + 6;
     const height = screenContentHeight(sectionStyle, view.innerHeight) - reserved;
-    const widthFits = lines.map(line => {
+    const widthFits = lines.flatMap(line => {
+      const bounds = line.getBoundingClientRect();
+      if (!bounds.width) return []; // The alternate orientation is hidden.
       const style = view.getComputedStyle(line);
       const size = parseFloat(style.fontSize);
-      const bounds = line.getBoundingClientRect();
       const heightPerEm = bounds.height / size || parseFloat(style.lineHeight) / size || .84;
-      return {line, size, next: fittedHeadlineSize(size, bounds.width, available), heightPerEm};
+      return [{line, size, next: fittedHeadlineSize(size, bounds.width, available), heightPerEm}];
     });
     const fits = fitHeadlineBlockHeight(widthFits, height);
     for (const {line, size, next} of fits) {

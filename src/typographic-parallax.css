@@ -399,3 +399,23 @@ body { font-family: var(--type-support-face); }
   color: var(--orange);
   font-style: normal;
 }
+
+/* A landscape reading order uses the entire width rather than compressing six
+   short lines into a narrow column when height is the limiting dimension. */
+.manifesto-landscape { display: none; }
+@media (min-aspect-ratio: 4/5) {
+  .manifesto-portrait { display: none; }
+  .manifesto-landscape {
+    display: grid;
+    min-height: 0;
+    align-content: center;
+    gap: clamp(6px, 1.4svh, 18px);
+  }
+  .manifesto-landscape .manifesto-accent {
+    font-family: var(--type-decorative-face);
+    font-weight: 400;
+    font-variation-settings: normal;
+    font-size: 1.13em;
+    letter-spacing: -.015em;
+  }
+}

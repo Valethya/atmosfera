@@ -42,6 +42,14 @@ main .section.contact-closing::after { content: none; }
   align-content: start;
   justify-items: center;
 }
+/* Only the active layout participates in the height-fitting calculation. */
+.contact-headline-layout {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  gap: 0;
+}
+.contact-headline-landscape { display: none; }
 /* Each line has its own size rather than sharing the longest line's scale.
    The initial container-relative sizes also keep the headline oversized without JS. */
 .contact-headline-line {
@@ -124,3 +132,19 @@ body.contact-header:not(.menu-open) .site-header {
   .contact-closing-meta { font-size: .75rem; }
 }
 @media(prefers-reduced-motion:reduce) { .contact-start { transition: none; } }
+
+@media (min-aspect-ratio: 4/5) {
+  .contact-headline-portrait { display: none; }
+  .contact-headline-landscape { display: grid; }
+  .contact-headline-landscape .contact-headline-line:nth-child(1) {
+    font-size: var(--line-fit, min(19cqi, 30dvh));
+  }
+  .contact-headline-landscape .contact-headline-line:nth-child(2) {
+    font-size: var(--line-fit, min(24cqi, 34dvh));
+  }
+  .contact-closing-bottom {
+    flex-direction: row;
+    align-items: end;
+    gap: 1rem;
+  }
+}
