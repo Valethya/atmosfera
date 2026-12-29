@@ -1,0 +1,144 @@
+/* The wordmark is the dominant, responsive element of the opening screen. */
+main .section.hero {
+  container-type: inline-size;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  gap: clamp(24px, 5svh, 64px);
+  min-height: 100svh;
+  min-height: 100dvh;
+  padding: calc(var(--header-h) + 16px) clamp(12px, 3.6vw, 72px) clamp(24px, 4svh, 52px);
+  --hero-emblem: min(16cqi, 22svh);
+}
+.hero .hero-center {
+  position: static;
+  inset: auto;
+  transform: none;
+  align-self: center;
+  min-width: 0;
+  text-align: left;
+}
+.hero .hero-title-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--hero-emblem) minmax(0, 1fr);
+  align-items: start;
+  justify-content: start;
+  gap: clamp(8px, 1.2vw, 24px);
+  width: 100%;
+}
+.hero .hero-title-row .brand-star {
+  width: var(--hero-emblem);
+  height: var(--hero-emblem);
+  margin-top: clamp(0px, 1.3cqi, 18px);
+}
+.hero #hero-title {
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+  font-size: var(--hero-fit, min(19cqi, 32svh));
+  font-weight: 600;
+  font-optical-sizing: none;
+  font-variation-settings: "opsz" 96;
+  line-height: .88;
+  letter-spacing: -.065em;
+}
+.hero-brand-name {
+  display: block;
+  width: max-content;
+  white-space: nowrap;
+}
+.hero-brand-studio {
+  display: block;
+  font-size: .56em;
+  line-height: .95;
+  letter-spacing: -.06em;
+}
+.hero .hero-bottom {
+  position: static;
+  inset: auto;
+  z-index: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  grid-template-areas: "cta copy";
+  align-items: end;
+  gap: clamp(16px, 3vw, 48px);
+  padding: 0;
+  text-align: right;
+}
+.hero .hero-copy {
+  grid-area: copy;
+  justify-self: end;
+  width: min(100%, 36rem);
+}
+.hero .hero-copy .hero-kicker {
+  margin: 0 0 .5em;
+  font: 400 var(--type-kicker)/1.25 var(--type-support-face);
+  letter-spacing: -.025em;
+}
+.hero .hero-copy .hero-claim {
+  margin: 0 0 .5em;
+  font-weight: 600;
+  line-height: 1.08;
+}
+.hero .hero-copy small {
+  line-height: 1.4;
+  margin-top: .35em;
+}
+.hero .hero-copy .hero-description {
+  width: auto;
+  margin: 0;
+  line-height: 1.45;
+}
+.hero .cta {
+  grid-area: cta;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 10rem;
+  min-height: 52px;
+  height: auto;
+  padding: .9rem 1.7rem;
+  border-radius: 999px;
+  font-weight: 700;
+  text-align: center;
+}
+.hero .cta:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 4px;
+}
+@media (max-width: 759px) {
+  main .section.hero {
+    --hero-emblem: clamp(56px, 19cqi, 120px);
+    gap: clamp(20px, 4svh, 40px);
+  }
+  .hero .hero-title-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .hero .hero-title-row .brand-star {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    margin: 0;
+  }
+  .hero #hero-title {
+    font-size: var(--hero-fit, 24cqi);
+  }
+  .hero-brand-studio {
+    display: flex;
+    align-items: center;
+    min-height: var(--hero-emblem);
+    padding-right: calc(var(--hero-emblem) + 12px);
+    font-size: .60em;
+  }
+  .hero .hero-bottom {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "copy" "cta";
+    gap: clamp(24px, 5svh, 42px);
+  }
+  .hero .hero-copy {
+    width: min(100%, 28rem);
+  }
+}
