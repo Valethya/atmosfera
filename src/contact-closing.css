@@ -13,7 +13,8 @@ main .section.contact-closing {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: clamp(12px, 2.4svh, 32px);
+  --contact-gap: clamp(12px, 2.4svh, 32px);
+  gap: var(--contact-gap);
 }
 main .section.contact-closing::before,
 main .section.contact-closing::after { content: none; }
@@ -27,6 +28,14 @@ main .section.contact-closing::after { content: none; }
   border-bottom: 1px solid #ffffff44;
   padding-bottom: .65rem;
   margin-inline: var(--contact-inner);
+}
+.contact-composition {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--contact-gap);
+  min-width: 0;
+  --contact-circle: clamp(112px, 34vw, 156px);
 }
 .contact-headline {
   margin: 0;
@@ -66,13 +75,14 @@ main .section.contact-closing::after { content: none; }
 .contact-closing-bottom {
   display: flex;
   justify-content: space-between;
-  align-items: end;
-  gap: 2rem;
+  align-items: center;
+  gap: clamp(12px, 2vw, 32px);
   margin-inline: var(--contact-inner);
 }
 .contact-closing-bottom p {
   margin: 0;
   max-width: 34ch;
+  min-width: 0;
   color: #e4e1db;
   font: 400 clamp(1.05rem, 1.5vw, 1.35rem)/1.5 var(--type-support-face);
 }
@@ -93,6 +103,32 @@ main .section.contact-closing::after { content: none; }
   text-align: left;
 }
 .contact-start span { font-size: 1.4em; }
+/* The landing CTA is a real circle; the form's submit control stays unchanged. */
+.contact-closing-bottom .contact-start {
+  width: var(--contact-circle);
+  height: var(--contact-circle);
+  min-height: 0;
+  flex: 0 0 auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 10%;
+  padding: clamp(10px, calc(var(--contact-circle) * .12), 36px);
+  gap: clamp(6px, calc(var(--contact-circle) * .055), 18px);
+  text-align: center;
+  font-size: clamp(.75rem, calc(var(--contact-circle) * .085), 1.5rem);
+}
+.contact-start .contact-start-label {
+  max-width: 9ch;
+  font-size: 1em;
+  line-height: 1.15;
+}
+.contact-start .contact-start-arrow {
+  font-size: clamp(1.25rem, calc(var(--contact-circle) * .21), 3.5rem);
+  line-height: 1;
+}
 .contact-start:hover { background: #f8f7f4; color: #171717; border-color: #171717; }
 .contact-start:focus-visible, .contact-close:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
 .contact-dialog {
@@ -128,7 +164,7 @@ body.contact-header:not(.menu-open) .site-header {
   color: #f8f7f4;
 }
 @media(max-width:759px) {
-  .contact-closing-bottom { flex-direction: column; align-items: stretch; gap: clamp(10px, 2svh, 18px); }
+  .contact-closing-bottom { align-items: center; gap: clamp(10px, 2vw, 18px); }
   .contact-closing-meta { font-size: .75rem; }
 }
 @media(prefers-reduced-motion:reduce) { .contact-start { transition: none; } }
@@ -144,7 +180,28 @@ body.contact-header:not(.menu-open) .site-header {
   }
   .contact-closing-bottom {
     flex-direction: row;
-    align-items: end;
+    align-items: center;
     gap: 1rem;
+  }
+}
+
+/* On wider screens the CTA occupies the right-hand part of the final headline
+   row. Its diameter is measured together with that word, not added afterwards. */
+@media (min-width: 900px) and (min-height: 500px) and (min-aspect-ratio: 4/5) {
+  .contact-composition {
+    --contact-circle: clamp(100px, 16vw, 280px);
+    --contact-circle-gap: clamp(12px, 1.8vw, 36px);
+  }
+  .contact-headline-landscape {
+    grid-template-columns: minmax(0, 1fr) var(--contact-circle);
+    column-gap: var(--contact-circle-gap);
+    align-items: end;
+  }
+  .contact-headline-landscape .contact-headline-line:first-child { grid-column: 1 / -1; }
+  .contact-headline-landscape .contact-headline-line:last-child { grid-column: 1; }
+  .contact-closing-bottom .contact-start {
+    position: absolute;
+    right: 0;
+    bottom: calc(var(--contact-bottom-height, 3rem) + var(--contact-gap));
   }
 }
