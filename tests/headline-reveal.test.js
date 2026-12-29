@@ -9,8 +9,8 @@ test('major titles and manifesto share the same entrance animation', () => {
   for (const id of ['process-title', 'projects-title', 'faq-title']) {
     assert.match(html, new RegExp('id="' + id + '">\\s*<strong class="headline-reveal section-display-title"'));
   }
-  assert.match(html, /class="principle-manifesto headline-reveal"/);
-  assert.match(html, /id="closing-title" class="contact-headline headline-reveal"/);
+  assert.match(html, /class="principle-manifesto headline-reveal headline-reveal-alternate"/);
+  assert.match(html, /id="closing-title" class="contact-headline headline-reveal headline-reveal-alternate"/);
 });
 
 test('section labels no longer contain indices, while timeline steps retain them', () => {
@@ -19,4 +19,12 @@ test('section labels no longer contain indices, while timeline steps retain them
   for (let index = 1; index <= 6; index++) {
     assert.ok(html.includes('<b>0' + index + '</b>'));
   }
+});
+
+test('only the contact and manifesto alternate horizontal entrances for each line', () => {
+  const css = readFileSync(new URL('../src/section-headlines.css', import.meta.url), 'utf8');
+  assert.equal((html.match(/headline-reveal-alternate/g) || []).length, 2);
+  assert.match(css, /:is\(\.contact-headline-line, \.manifesto-line\):nth-child\(even\)\s*\{\s*--headline-enter-x: 5vw/);
+  assert.match(css, /translateX\(var\(--headline-enter-x, -5vw\)\)/);
+  assert.match(css, /@media \(prefers-reduced-motion: no-preference\)/);
 });
