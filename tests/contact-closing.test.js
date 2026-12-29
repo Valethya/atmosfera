@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {createContactDraft, fitHeadlineBlockHeight, screenContentHeight} from '../src/contact-closing.js';
+import {createContactDraft, fitHeadlineBlockHeight, headlineLeftInset, screenContentHeight} from '../src/contact-closing.js';
 test('draft encodes form values and keeps a fixed recipient', () => {
   const result = createContactDraft({nombre:' Valen ',correo:'test@example.com',mensaje:' Hola & gracias. ¿Qué sigue? '});
   const url = new URL(result);
@@ -43,4 +43,14 @@ test('manifesto fits six lines to a short viewport while retaining legibility', 
 test('height budget uses the visible viewport with section padding removed', () => {
   assert.equal(screenContentHeight({minHeight:'720px',paddingTop:'80px',paddingBottom:'28px'}, 740), 612);
   assert.equal(screenContentHeight({minHeight:'100dvh',paddingTop:'80px',paddingBottom:'28px'}, 740), 632);
+});
+
+test('support copy follows the left edge of the widest fitted headline line', () => {
+  const fits = [
+    {size: 100, width: 490, next: 200},
+    {size: 100, width: 480, next: 200},
+  ];
+  assert.equal(headlineLeftInset(fits, 1200), 110);
+  assert.equal(headlineLeftInset(fits, 980), 0);
+  assert.equal(headlineLeftInset([], 1200), 0);
 });

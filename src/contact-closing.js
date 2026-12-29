@@ -31,6 +31,14 @@ export function fitHeadlineBlockHeight(fits, availableHeight, minFontSize = 24) 
   return fits.map(fit => ({...fit, next: sizeAt(fit, low)}));
 }
 
+// The headline is centered. Use its widest fitted line as the left edge
+// of the supporting copy, including when the viewport height limits its scale.
+export function headlineLeftInset(fits, availableWidth) {
+  if (!fits.length || !Number.isFinite(availableWidth)) return 0;
+  const widest = Math.max(...fits.map(({size, width, next}) => width * next / size));
+  return Number.isFinite(widest) ? Math.max(0, (availableWidth - widest) / 2) : 0;
+}
+
 export function screenContentHeight(style, viewportHeight) {
   const px = value => parseFloat(value) || 0;
   // The computed min-height resolves dvh to pixels in supporting browsers.
@@ -87,9 +95,10 @@ export function initContactClosing(doc = document) {
       const style = view.getComputedStyle(line);
       const size = parseFloat(style.fontSize);
       const heightPerEm = bounds.height / size || parseFloat(style.lineHeight) / size || .84;
-      return [{line, size, next: fittedHeadlineSize(size, bounds.width, available), heightPerEm}];
+      return [{line, size, width: bounds.width, next: fittedHeadlineSize(size, bounds.width, available), heightPerEm}];
     });
     const fits = fitHeadlineBlockHeight(widthFits, height);
+    section.style.setProperty('--contact-copy-inset', `${headlineLeftInset(fits, available).toFixed(2)}px`);
     for (const {line, size, next} of fits) {
       if (Number.isFinite(next) && next > 0 && Math.abs(size - next) > .1) {
         line.style.setProperty('--line-fit', `${next.toFixed(2)}px`);

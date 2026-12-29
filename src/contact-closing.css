@@ -68,15 +68,19 @@ main .section.contact-closing::after { content: none; }
   justify-content: space-between;
   align-items: end;
   gap: 2rem;
-  margin-inline: var(--contact-inner);
+  margin-inline-start: min(var(--contact-copy-inset, var(--contact-inner)), max(0px, calc(100% - 280px)));
+  margin-inline-end: var(--contact-inner);
 }
 .contact-closing-bottom p {
   margin: 0;
-  max-width: 34ch;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: none;
   color: #e4e1db;
   font: 400 clamp(1.05rem, 1.5vw, 1.35rem)/1.5 var(--type-support-face);
 }
 .contact-start {
+  flex: none;
   cursor: pointer;
   display: inline-flex;
   justify-content: space-between;
@@ -146,5 +150,6 @@ body.contact-header:not(.menu-open) .site-header {
     flex-direction: row;
     align-items: end;
     gap: 1rem;
+    margin-inline-start: min(var(--contact-copy-inset, var(--contact-inner)), max(0px, calc(100% - 560px)));
   }
 }
