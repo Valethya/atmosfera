@@ -417,14 +417,6 @@ main .section.closing { padding-bottom: calc(2 * var(--air)); }
   text-wrap: balance;
   padding-bottom: 18px;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .section-index strong.reveal {
-    transition: opacity .88s cubic-bezier(.2,.7,.2,1), transform .88s cubic-bezier(.2,.7,.2,1);
-  }
-  .section-index strong.reveal:not(.is-visible) {
-    transform: translateX(-5vw);
-  }
-}
 .section-index span {
   font-size: clamp(6rem, 18vw, 15rem);
   font-weight: 750;
@@ -469,3 +461,4 @@ main .section.closing { padding-bottom: calc(2 * var(--air)); }
 /* El velo de sección reemplaza las máscaras circulares del texto. */
 .content-section .reading-veil::before { content: none; }
 main { overflow-x: clip; }
+

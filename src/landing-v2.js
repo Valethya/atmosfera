@@ -45,7 +45,12 @@ document.addEventListener('keydown', event => {
   }
 });
 
-const reveals = document.querySelectorAll('.reveal');
+const reveals = document.querySelectorAll('.reveal, .headline-reveal');
+// Headlines remain visible without JavaScript; only the enhanced observer
+// marks them as waiting for their first appearance.
+for (const element of reveals) {
+  if (element.classList.contains('headline-reveal')) element.classList.add('is-waiting');
+}
 if ('IntersectionObserver' in window) {
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) if (entry.isIntersecting) {
