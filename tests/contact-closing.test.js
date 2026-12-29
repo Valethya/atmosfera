@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {createContactDraft, fitHeadlineBlockHeight, screenContentHeight, fittedHeadlineWithCircle} from '../src/contact-closing.js';
+import {createContactDraft, fitHeadlineBlockHeight, screenContentHeight} from '../src/contact-closing.js';
 test('draft encodes form values and keeps a fixed recipient', () => {
   const result = createContactDraft({nombre:' Valen ',correo:'test@example.com',mensaje:' Hola & gracias. ¿Qué sigue? '});
   const url = new URL(result);
@@ -43,14 +43,4 @@ test('manifesto fits six lines to a short viewport while retaining legibility', 
 test('height budget uses the visible viewport with section padding removed', () => {
   assert.equal(screenContentHeight({minHeight:'720px',paddingTop:'80px',paddingBottom:'28px'}, 740), 612);
   assert.equal(screenContentHeight({minHeight:'100dvh',paddingTop:'80px',paddingBottom:'28px'}, 740), 632);
-});
-
-test('the circular CTA and lower headline line fit the same horizontal row', () => {
-  for (const width of [900, 1366, 1920]) {
-    const font = fittedHeadlineWithCircle(100, 410, 84, width, 24);
-    const textWidth = font * 4.10;
-    const circle = font * .84;
-    assert.ok(Math.abs(textWidth + circle - (width - 24) * .985) < .001);
-    assert.ok(textWidth + circle + 24 <= width);
-  }
 });

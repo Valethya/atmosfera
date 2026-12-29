@@ -13,8 +13,7 @@ main .section.contact-closing {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  --contact-gap: clamp(12px, 2.4svh, 32px);
-  gap: var(--contact-gap);
+  gap: clamp(12px, 2.4svh, 32px);
 }
 main .section.contact-closing::before,
 main .section.contact-closing::after { content: none; }
@@ -28,13 +27,6 @@ main .section.contact-closing::after { content: none; }
   border-bottom: 1px solid #ffffff44;
   padding-bottom: .65rem;
   margin-inline: var(--contact-inner);
-}
-.contact-composition {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: var(--contact-gap);
-  min-width: 0;
 }
 .contact-headline {
   margin: 0;
@@ -74,14 +66,13 @@ main .section.contact-closing::after { content: none; }
 .contact-closing-bottom {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  gap: clamp(12px, 2vw, 32px);
+  align-items: end;
+  gap: 2rem;
   margin-inline: var(--contact-inner);
 }
 .contact-closing-bottom p {
   margin: 0;
   max-width: 34ch;
-  min-width: 0;
   color: #e4e1db;
   font: 400 clamp(1.05rem, 1.5vw, 1.35rem)/1.5 var(--type-support-face);
 }
@@ -102,10 +93,6 @@ main .section.contact-closing::after { content: none; }
   text-align: left;
 }
 .contact-start span { font-size: 1.4em; }
-/* Keep the familiar labeled capsule on narrow displays. */
-.contact-start .contact-start-label { font-size: 1em; line-height: 1.2; }
-.contact-start .contact-start-arrow { font-size: 1.4em; line-height: 1; }
-.contact-start .contact-start-chevron { display: none; }
 .contact-start:hover { background: #f8f7f4; color: #171717; border-color: #171717; }
 .contact-start:focus-visible, .contact-close:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
 .contact-dialog {
@@ -157,69 +144,7 @@ body.contact-header:not(.menu-open) .site-header {
   }
   .contact-closing-bottom {
     flex-direction: row;
-    align-items: center;
+    align-items: end;
     gap: 1rem;
   }
-}
-
-/* On wider screens the CTA occupies the right-hand part of the final headline
-   row. Its diameter is measured together with that word, not added afterwards. */
-@media (min-width: 900px) and (min-height: 500px) and (min-aspect-ratio: 4/5) {
-  .contact-composition {
-    --contact-circle: clamp(100px, 16vw, 280px);
-    --contact-circle-gap: clamp(12px, 1.8vw, 36px);
-  }
-  .contact-headline-landscape {
-    grid-template-columns: minmax(0, 1fr) var(--contact-circle);
-    column-gap: var(--contact-circle-gap);
-    align-items: end;
-  }
-  .contact-headline-landscape .contact-headline-line:first-child { grid-column: 1 / -1; }
-  .contact-headline-landscape .contact-headline-line:last-child { grid-column: 1; }
-  .contact-closing-bottom .contact-start {
-    position: absolute;
-    right: 0;
-    bottom: calc(var(--contact-bottom-height, 3rem) + var(--contact-gap));
-    width: var(--contact-circle);
-    height: var(--contact-circle);
-    min-height: 0;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    justify-content: center;
-    align-items: center;
-    padding: 0;
-    gap: 0;
-  }
-  .contact-closing-bottom .contact-start:hover {
-    background: var(--orange);
-    color: #171717;
-    border-color: transparent;
-  }
-  .contact-start .contact-start-label,
-  .contact-start .contact-start-arrow { display: none; }
-  .contact-start .contact-start-chevron {
-    display: block;
-    position: relative;
-    width: 44%;
-    aspect-ratio: 1;
-    transform: rotate(0deg);
-    transition: transform .35s cubic-bezier(.22,.61,.36,1);
-  }
-  .contact-start-chevron::before,
-  .contact-start-chevron::after {
-    content: '';
-    position: absolute;
-    left: 4%;
-    top: 50%;
-    width: 72%;
-    height: clamp(3px, calc(var(--contact-circle) * .035), 12px);
-    background: currentColor;
-    transform-origin: right center;
-  }
-  .contact-start-chevron::before { transform: translateY(-50%) rotate(45deg); }
-  .contact-start-chevron::after { transform: translateY(-50%) rotate(-45deg); }
-  .contact-start:is(:hover,:focus-visible) .contact-start-chevron { transform: rotate(-45deg); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .contact-start .contact-start-chevron { transition: none; }
 }

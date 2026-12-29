@@ -10,11 +10,6 @@ export function fittedHeadlineSize(fontSize, lineWidth, availableWidth) {
   return fontSize * availableWidth * .985 / lineWidth;
 }
 
-// Reserve a circular companion with the same height as the text line.
-export function fittedHeadlineWithCircle(fontSize, lineWidth, lineHeight, availableWidth, gap = 0) {
-  return fittedHeadlineSize(fontSize, lineWidth + lineHeight, Math.max(0, availableWidth - gap));
-}
-
 // Width determines the largest possible size of each line. When that
 // composition is too tall, scale its lines together while keeping a readable
 // minimum. Exceptionally short viewports may scroll instead of clipping.
@@ -76,8 +71,6 @@ export function initContactClosing(doc = document) {
   const headline = section.querySelector('.contact-headline');
   const lines = [...headline.querySelectorAll('.contact-headline-line')];
   const meta = section.querySelector('.contact-closing-meta');
-  const composition = section.querySelector('.contact-composition');
-  const circleLayout = view.matchMedia('(min-width: 900px) and (min-height: 500px) and (min-aspect-ratio: 4/5)');
   const bottom = section.querySelector('.contact-closing-bottom');
   let fitPending = false;
   function fitHeadline() {
@@ -86,11 +79,7 @@ export function initContactClosing(doc = document) {
     // Reserve the heading's real vertical space after the meta and form CTA.
     const sectionStyle = view.getComputedStyle(section);
     const gap = parseFloat(sectionStyle.rowGap) || 0;
-    const compositionGap = parseFloat(view.getComputedStyle(composition).rowGap) || 0;
-    const circleGap = circleLayout.matches
-      ? parseFloat(view.getComputedStyle(headline.querySelector('.contact-headline-landscape')).columnGap) || 0
-      : 0;
-    const reserved = meta.offsetHeight + bottom.offsetHeight + gap + compositionGap + 6;
+    const reserved = meta.offsetHeight + bottom.offsetHeight + gap * 2 + 6;
     const height = screenContentHeight(sectionStyle, view.innerHeight) - reserved;
     const widthFits = lines.flatMap(line => {
       const bounds = line.getBoundingClientRect();
@@ -98,21 +87,9 @@ export function initContactClosing(doc = document) {
       const style = view.getComputedStyle(line);
       const size = parseFloat(style.fontSize);
       const heightPerEm = bounds.height / size || parseFloat(style.lineHeight) / size || .84;
-      const withCircle = circleLayout.matches && line.matches('.contact-headline-landscape .contact-headline-line:last-child');
-      const next = withCircle
-        ? fittedHeadlineWithCircle(size, bounds.width, size * heightPerEm, available, circleGap)
-        : fittedHeadlineSize(size, bounds.width, available);
-      return [{line, size, next, heightPerEm, withCircle}];
+      return [{line, size, next: fittedHeadlineSize(size, bounds.width, available), heightPerEm}];
     });
     const fits = fitHeadlineBlockHeight(widthFits, height);
-    const companion = fits.find(fit => fit.withCircle);
-    if (companion) {
-      composition.style.setProperty('--contact-circle', `${(companion.next * companion.heightPerEm).toFixed(2)}px`);
-      composition.style.setProperty('--contact-bottom-height', `${bottom.offsetHeight}px`);
-    } else {
-      composition.style.removeProperty('--contact-circle');
-      composition.style.removeProperty('--contact-bottom-height');
-    }
     for (const {line, size, next} of fits) {
       if (Number.isFinite(next) && next > 0 && Math.abs(size - next) > .1) {
         line.style.setProperty('--line-fit', `${next.toFixed(2)}px`);
@@ -123,7 +100,6 @@ export function initContactClosing(doc = document) {
     if (!fitPending) { fitPending = true; view.requestAnimationFrame(fitHeadline); }
   }
   view.addEventListener('resize', scheduleFit, {passive:true});
-  circleLayout.addEventListener('change', scheduleFit);
   view.visualViewport?.addEventListener('resize', scheduleFit, {passive:true});
   if (view.ResizeObserver) {
     const observer = new view.ResizeObserver(scheduleFit);
