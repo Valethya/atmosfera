@@ -10,12 +10,13 @@
   --red: #111;
   --violet: #111;
 }
-.site-header { background: linear-gradient(to bottom, var(--paper), #f7f7f7ed 42%, #f7f7f700); }
-.menu-overlay { background: #f7f7f7f5; }
+.site-header { background: var(--paper); color: var(--ink); pointer-events: auto; }
+.menu-overlay { background: var(--paper); backdrop-filter: none; -webkit-backdrop-filter: none; }
 .brand-star { background: currentColor; mask: url('/favicon.svg') center / contain no-repeat; }
 .menu-link:is(:hover,:focus-visible) { color: #606060; }
-body.contact-header:not(.menu-open) .site-header {
-  background: linear-gradient(to bottom, #111, #111111ed 45%, #1110);
+body.contact-header:not(.menu-open) .site-header,
+body.contact-header.faq-header:not(.menu-open) .site-header {
+  background: #111;
   color: #fff;
 }
 body.contact-header:not(.menu-open) .site-header .brand-star { filter: none; }
