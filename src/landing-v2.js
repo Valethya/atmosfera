@@ -14,11 +14,14 @@ import './contact-closing.css';
 import './section-headlines.css';
 import './monochrome-motion.css';
 import './monochrome-motion.js';
+import './page-transition.css';
+import { initPageInterference } from './page-transition.js';
 import { initMenuTypography } from './menu-typography.js';
 import { initSectionHeadlines } from './section-headlines.js';
 import { initContactClosing } from './contact-closing.js';
 import { initProcessTimeline } from './process-timeline.js';
 
+initPageInterference();
 initProcessTimeline(document.querySelector('[data-process-timeline]'));
 initContactClosing();
 initSectionHeadlines();

@@ -3,8 +3,10 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 
-test('major titles and manifesto share the same entrance animation', () => {
-  assert.match(html, /class="hero-title-row headline-reveal"/);
+test('content titles and manifesto retain their entrance animation; the kinetic hero is independent', () => {
+  assert.match(html, /data-kinetic-hero/);
+  assert.match(html, /id="hero-title" class="kinetic-wordmark"/);
+  assert.equal((html.match(/class="kinetic-action"/g) || []).length, 3);
   assert.match(html, /id="offer-title" class="section-display-title headline-reveal"/);
   for (const id of ['process-title', 'projects-title', 'faq-title']) {
     assert.match(html, new RegExp('id="' + id + '">\\s*<strong class="headline-reveal section-display-title"'));

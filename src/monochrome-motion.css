@@ -150,11 +150,13 @@ main .section.kinetic-hero {
 
 /* Services: actual project imagery is the interaction target. The heading
    moves on one plane, the image on another; the disclosure is not scroll-gated. */
-.kinetic-services { display: grid; gap: clamp(48px, 10svh, 120px); }
+.kinetic-services { display: grid; width: 100%; min-width: 0; grid-template-columns: minmax(0,1fr); gap: clamp(48px, 10svh, 120px); }
 .kinetic-service {
   position: relative;
   isolation: isolate;
   min-width: 0;
+  width: 100%;
+  grid-template-columns: minmax(0,1fr);
   display: grid;
   min-height: clamp(380px, 76svh, 740px);
   align-items: center;
@@ -284,3 +286,45 @@ main .section.kinetic-hero {
 .kinetic-service-title { overflow-wrap: normal; }
 
 .kinetic-service-close[hidden] { display: none; }
+
+/* Selecting one of the three hero actions gathers the original silhouettes
+   at a common centre; the 12-point form is the last beat before scrolling. */
+.kinetic-navigation-assembly {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.kinetic-assembly-spark {
+  position: absolute;
+  width: var(--assembly-size);
+  aspect-ratio: 1;
+  transform: translate(-50%,-50%);
+  transform-origin: center;
+  animation: assembly-join 900ms cubic-bezier(.24,.74,.24,1) both;
+}
+.kinetic-assembly-spark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform-origin: center;
+  animation: assembly-form 900ms cubic-bezier(.24,.74,.24,1) both;
+}
+.kinetic-hero.motion-selecting .kinetic-actions { pointer-events: none; }
+.kinetic-hero.motion-selecting .kinetic-action { pointer-events: none; }
+.kinetic-hero.motion-selecting .kinetic-action > .motion-spark { visibility: hidden; }
+.kinetic-hero.motion-selecting .kinetic-label { opacity: 0; transition: opacity 140ms ease; }
+.kinetic-hero.motion-selecting:not(.motion-complete) .kinetic-wordmark { opacity: 0; transition: opacity 240ms ease; }
+@keyframes assembly-join {
+  0%, 8% { transform: translate(-50%,-50%) translate(0,0) scale(1); }
+  54%, 100% { transform: translate(-50%,-50%) translate(var(--assembly-x),var(--assembly-y)) scale(1.2); }
+}
+@keyframes assembly-form {
+  0% { transform: var(--assembly-start); }
+  54% { transform: rotate(180deg); }
+  78%, 100% { transform: rotate(calc(180deg + var(--assembly-angle))); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .kinetic-navigation-assembly { display: none; }
+}

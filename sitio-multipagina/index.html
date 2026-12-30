@@ -1,7 +1,20 @@
 <!doctype html>
 <html lang="es-CL">
 <head>
+
   <meta charset="UTF-8">
+    <style>html[data-interference-incoming]::before{content:"";position:fixed;inset:0;background:#111;z-index:2147483646;pointer-events:none}</style>
+    <script>
+      try {
+        const next = JSON.parse(sessionStorage.getItem('atmosfera:interference') || 'null');
+        const route = (location.pathname.replace(/\/+$/, '') || '/') + location.search + location.hash;
+        if (next && next.route === route && Date.now() - next.at < 15000 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.setAttribute('data-interference-incoming', '');
+          setTimeout(() => document.documentElement.removeAttribute('data-interference-incoming'), 2500);
+        }
+      } catch {}
+    </script>
+
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sitio multipágina · Atmósfera</title>
   <meta name="description" content="Organiza tu contenido en páginas conectadas por un menú para que tus clientes puedan ir directo a lo que buscan.">

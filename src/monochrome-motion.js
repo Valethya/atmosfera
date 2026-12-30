@@ -1,5 +1,7 @@
 /* A finite intro, with a static fallback and normal anchor navigation.
    No animation loop runs while the page is idle. */
+import { initHeroActionMotion } from './hero-action-motion.js';
+
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const hero = document.querySelector('[data-kinetic-hero]');
 if (hero) {
@@ -64,6 +66,7 @@ if (hero) {
   document.fonts?.ready.then(requestFit);
   document.fonts?.addEventListener?.('loadingdone', requestFit);
   start();
+  initHeroActionMotion(hero);
   requestFit();
 }
 

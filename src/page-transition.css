@@ -1,0 +1,36 @@
+/* Screen interference — a short, non-flashing, irregular monochrome mosaic. */
+.page-interference {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  overflow: hidden;
+  pointer-events: auto;
+  isolation: isolate;
+}
+.page-interference__block {
+  position: absolute;
+  background: #111;
+  transform-origin: var(--origin, left center);
+  transform: scaleX(0);
+  opacity: 0;
+}
+.page-interference[data-phase="cover"] .page-interference__block {
+  animation: interference-cover 245ms var(--delay) cubic-bezier(.16,.8,.24,1) both;
+}
+.page-interference[data-phase="reveal"] .page-interference__block {
+  animation: interference-reveal 290ms var(--reveal-delay) cubic-bezier(.65,0,.2,1) both;
+}
+@keyframes interference-cover {
+  0% { transform: scaleX(0); opacity: 0; background: var(--shade); }
+  12% { opacity: 1; }
+  67% { transform: scaleX(1); background: var(--shade); }
+  100% { transform: scaleX(1); opacity: 1; background: #111; }
+}
+@keyframes interference-reveal {
+  0% { transform: scaleX(1); opacity: 1; background: #111; }
+  28% { background: var(--shade); }
+  100% { transform: scaleX(0); opacity: 1; background: var(--shade); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-interference, html[data-interference-incoming]::before { display: none; }
+}
