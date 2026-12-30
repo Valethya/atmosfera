@@ -350,7 +350,7 @@ body { font-family: var(--type-support-face); }
   --manifesto-pad-bottom: clamp(20px, 4svh, 52px);
   width: 100%;
   min-height: 100vh;
-  min-height: 100dvh;
+  min-height: 100svh;
   display: grid;
   align-items: center;
   background: #242424;
@@ -375,7 +375,7 @@ body { font-family: var(--type-support-face); }
   justify-items: center;
   align-content: space-between;
   min-height: max(0px, calc(100vh - var(--manifesto-pad-top) - var(--manifesto-pad-bottom)));
-  min-height: max(0px, calc(100dvh - var(--manifesto-pad-top) - var(--manifesto-pad-bottom)));
+  min-height: max(0px, calc(100svh - var(--manifesto-pad-top) - var(--manifesto-pad-bottom)));
   gap: clamp(3px, .7svh, 8px);
 }
 .manifesto-line {

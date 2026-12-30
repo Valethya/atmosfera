@@ -1,5 +1,6 @@
 /* A finite intro, with a static fallback and normal anchor navigation.
    No animation loop runs while the page is idle. */
+import { onStableViewportResize, stableViewportSize } from './stable-viewport.js';
 import { initHeroActionMotion } from './hero-action-motion.js';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -62,7 +63,7 @@ if (hero) {
   reduced.addEventListener('change', () => {
     if (reduced.matches) staticMode();
   });
-  addEventListener('resize', requestFit, {passive:true});
+  onStableViewportResize(requestFit);
   document.fonts?.ready.then(requestFit);
   document.fonts?.addEventListener?.('loadingdone', requestFit);
   start();
@@ -159,7 +160,7 @@ function fitServiceTitles() {
 
 function renderServices() {
   scrollFrame = 0;
-  const h = innerHeight;
+  const h = stableViewportSize().height;
   const mobile = innerWidth < 760;
   const positions = serviceRows.map((row,i) => {
     const rect = row.getBoundingClientRect();
@@ -189,7 +190,7 @@ function renderServices() {
 function requestServices() { if (!scrollFrame) scrollFrame = requestAnimationFrame(renderServices); }
 function requestTitleFit() { if (!titleFrame) titleFrame = requestAnimationFrame(fitServiceTitles); }
 addEventListener('scroll', requestServices, {passive:true});
-addEventListener('resize', requestTitleFit, {passive:true});
+onStableViewportResize(requestTitleFit);
 document.fonts?.ready.then(requestTitleFit);
 document.fonts?.addEventListener?.('loadingdone', requestTitleFit);
 reduced.addEventListener('change', requestServices);

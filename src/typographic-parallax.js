@@ -1,3 +1,4 @@
+import { onStableViewportResize, stableViewportSize } from './stable-viewport.js';
 import { sectionWordOffset, fittedWordSize } from './typographic-motion.js';
 
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -12,7 +13,7 @@ let fitFrame = 0;
 
 function renderWords() {
   wordFrame = 0;
-  const viewport = innerHeight;
+  const viewport = stableViewportSize().height;
   // Batch geometry reads before style writes, even when accordions change height.
   const positions = words.map(({ section, word }) => {
     const rect = section.getBoundingClientRect();
@@ -35,7 +36,7 @@ function fitWords() {
       wordHeight: word.offsetHeight,
       sectionWidth: section.clientWidth,
       sectionHeight: section.clientHeight,
-      viewportHeight: innerHeight,
+      viewportHeight: stableViewportSize().height,
       stacked: mobile.matches,
     })];
   });
@@ -52,7 +53,7 @@ function requestFit() {
 document.fonts?.load('800 32px "Bricolage Grotesque Variable"', 'CREAR MATERIALIZAR ACLARAR').then(requestFit).catch(requestFit);
 
 addEventListener('scroll', requestWords, {passive:true});
-addEventListener('resize', requestFit, {passive:true});
+onStableViewportResize(requestFit);
 addEventListener('load', requestFit);
 mobile.addEventListener('change', requestFit);
 motion.addEventListener('change', requestWords);

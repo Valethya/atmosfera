@@ -9,7 +9,7 @@ main .section.contact-closing {
   --contact-inner: max(0px, calc(var(--page-pad) - var(--contact-edge)));
   padding: max(calc(var(--header-h) + 8px), clamp(60px, 7svh, 100px)) var(--contact-edge) clamp(20px, 4svh, 52px);
   min-height: 100vh;
-  min-height: 100dvh;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -141,10 +141,10 @@ body.contact-header:not(.menu-open) .site-header {
   .contact-headline-portrait { display: none; }
   .contact-headline-landscape { display: grid; }
   .contact-headline-landscape .contact-headline-line:nth-child(1) {
-    font-size: var(--line-fit, min(19cqi, 30dvh));
+    font-size: var(--line-fit, min(19cqi, 30svh));
   }
   .contact-headline-landscape .contact-headline-line:nth-child(2) {
-    font-size: var(--line-fit, min(24cqi, 34dvh));
+    font-size: var(--line-fit, min(24cqi, 34svh));
   }
   .contact-closing-bottom {
     flex-direction: row;
@@ -152,4 +152,9 @@ body.contact-header:not(.menu-open) .site-header {
     gap: 1rem;
     margin-inline-start: min(var(--contact-copy-inset, var(--contact-inner)), max(0px, calc(100% - 560px)));
   }
+}
+
+/* Keep the copy width independent of headline fitting in mobile portrait. */
+@media (max-width: 759px) and (max-aspect-ratio: 4/5) {
+  .contact-closing-bottom { margin-inline-start: var(--contact-inner); }
 }

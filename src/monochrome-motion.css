@@ -56,8 +56,8 @@ main .section.kinetic-hero {
   grid-template-rows: minmax(0,1fr) auto;
   gap: clamp(16px, 4svh, 40px);
   align-items: stretch;
+  min-height: 100vh;
   min-height: 100svh;
-  min-height: 100dvh;
   padding: calc(var(--header-h) + 12px) clamp(16px, 3vw, 50px) max(24px, 4svh);
   margin-bottom: 0;
   background: var(--paper);

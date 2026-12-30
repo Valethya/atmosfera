@@ -1,3 +1,5 @@
+import { onStableViewportResize, stableViewportSize } from './stable-viewport.js';
+
 export function createContactDraft({nombre, correo, mensaje}) {
   const subject = 'Consulta sobre mi proyecto — Atmósfera';
   const body = `Nombre: ${nombre.trim()}\nCorreo: ${correo.trim()}\n\n${mensaje.trim()}`;
@@ -41,7 +43,7 @@ export function headlineLeftInset(fits, availableWidth) {
 
 export function screenContentHeight(style, viewportHeight) {
   const px = value => parseFloat(value) || 0;
-  // The computed min-height resolves dvh to pixels in supporting browsers.
+  // The computed min-height resolves svh to pixels in supporting browsers.
   const target = String(style.minHeight).endsWith('px') ? px(style.minHeight) : viewportHeight;
   return Math.max(0, target - px(style.paddingTop) - px(style.paddingBottom));
 }
@@ -81,14 +83,17 @@ export function initContactClosing(doc = document) {
   const meta = section.querySelector('.contact-closing-meta');
   const bottom = section.querySelector('.contact-closing-bottom');
   let fitPending = false;
+  let measuredMetaHeight = -1, measuredBottomHeight = -1;
   function fitHeadline() {
     fitPending = false;
     const available = headline.clientWidth;
     // Reserve the heading's real vertical space after the meta and form CTA.
     const sectionStyle = view.getComputedStyle(section);
     const gap = parseFloat(sectionStyle.rowGap) || 0;
-    const reserved = meta.offsetHeight + bottom.offsetHeight + gap * 2 + 6;
-    const height = screenContentHeight(sectionStyle, view.innerHeight) - reserved;
+    measuredMetaHeight = meta.offsetHeight;
+    measuredBottomHeight = bottom.offsetHeight;
+    const reserved = measuredMetaHeight + measuredBottomHeight + gap * 2 + 6;
+    const height = screenContentHeight(sectionStyle, stableViewportSize(doc).height) - reserved;
     const widthFits = lines.flatMap(line => {
       const bounds = line.getBoundingClientRect();
       if (!bounds.width) return []; // The alternate orientation is hidden.
@@ -108,10 +113,13 @@ export function initContactClosing(doc = document) {
   function scheduleFit() {
     if (!fitPending) { fitPending = true; view.requestAnimationFrame(fitHeadline); }
   }
-  view.addEventListener('resize', scheduleFit, {passive:true});
-  view.visualViewport?.addEventListener('resize', scheduleFit, {passive:true});
+  onStableViewportResize(scheduleFit, doc);
   if (view.ResizeObserver) {
-    const observer = new view.ResizeObserver(scheduleFit);
+    const observer = new view.ResizeObserver(() => {
+      // Width-only changes (including the fitted copy inset) do not affect
+      // the vertical height budget. Do not trigger another fit for those.
+      if (measuredMetaHeight !== meta.offsetHeight || measuredBottomHeight !== bottom.offsetHeight) scheduleFit();
+    });
     observer.observe(meta);
     observer.observe(bottom);
   }

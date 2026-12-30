@@ -1,3 +1,4 @@
+import { onStableViewportResize, stableViewportSize } from './stable-viewport.js';
 import { fittedHeadlineSize, fitHeadlineBlockHeight, screenContentHeight } from './contact-closing.js';
 
 // Fit the visible text to the actual available width. On large layouts all
@@ -49,7 +50,7 @@ export function initSectionHeadlines(doc = document) {
     const section = manifesto?.closest('.principle-transition');
     const group = manifesto && [...manifesto.querySelectorAll('.manifesto-lines')].find(el => el.getBoundingClientRect().width > 0);
     const manifestoHeight = section && group
-      ? screenContentHeight(view.getComputedStyle(section), view.innerHeight)
+      ? screenContentHeight(view.getComputedStyle(section), stableViewportSize(doc).height)
         - (parseFloat(view.getComputedStyle(group).rowGap) || 0) * Math.max(0, manifestoWidthFits.length - 1) - 6
       : Infinity;
     const manifestoFits = fitHeadlineBlockHeight(manifestoWidthFits, manifestoHeight);
@@ -67,8 +68,7 @@ export function initSectionHeadlines(doc = document) {
   function schedule() {
     if (!frame) frame = view.requestAnimationFrame(fit);
   }
-  view.addEventListener('resize', schedule, {passive:true});
-  view.visualViewport?.addEventListener('resize', schedule, {passive:true});
+  onStableViewportResize(schedule, doc);
   compact.addEventListener('change', schedule);
   doc.fonts?.ready.then(schedule);
   doc.fonts?.addEventListener?.('loadingdone', schedule);
