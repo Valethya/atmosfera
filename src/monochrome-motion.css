@@ -328,3 +328,38 @@ main .section.kinetic-hero {
 @media (prefers-reduced-motion:reduce) {
   .kinetic-navigation-assembly { display: none; }
 }
+
+/* The twelve-point constellation is also the persistent return-to-hero control.
+   An outer paper stroke keeps it legible on both light and dark sections. */
+.back-to-top {
+  position: fixed;
+  z-index: 25;
+  right: max(16px, env(safe-area-inset-right, 0px));
+  bottom: calc(max(18px, env(safe-area-inset-bottom, 0px) + 12px) + var(--back-top-lift, 0px));
+  display: grid;
+  place-items: center;
+  width: clamp(54px, 5vw, 66px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  cursor: pointer;
+  color: var(--ink);
+  touch-action: manipulation;
+}
+.back-to-top[hidden] { display: none; }
+.back-to-top svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.back-top-symbol {
+  transform-box: view-box;
+  transform-origin: center;
+  transition: transform .65s cubic-bezier(.2,.8,.2,1);
+}
+body.menu-open .back-to-top { visibility: hidden; pointer-events: none; }
+.back-to-top:focus-visible { outline: 2px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 6px #111; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .back-to-top:hover .back-top-symbol { transform: rotate(120deg); }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .back-to-top:focus-visible .back-top-symbol { transform: rotate(120deg); }
+  .back-to-top:not([hidden]) { animation: top-control-enter .25s ease both; }
+  @keyframes top-control-enter { from {opacity:0;transform:translateY(7px)} to {opacity:1;transform:none} }
+}
+@media (prefers-reduced-motion:reduce) { .back-top-symbol { transition: none; } }

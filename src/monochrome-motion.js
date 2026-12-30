@@ -70,6 +70,48 @@ if (hero) {
   requestFit();
 }
 
+
+// Show the constellation only after the visitor has left the hero.
+// Use the existing stars in their resting navigation state when returning;
+// the first-run animation is deliberately not replayed.
+const backTop = document.querySelector('[data-back-top]');
+if (hero && backTop) {
+  const contactCTA = document.querySelector('.contact-closing-bottom .contact-start');
+  let topFrame = 0;
+  function fitBackTop() {
+    topFrame = 0;
+    const show = hero.getBoundingClientRect().bottom <= 0;
+    if (backTop.hidden === show) backTop.hidden = !show;
+    if (!show || !contactCTA) return;
+    // Lift only when the fixed button would overlap the contact CTA. This
+    // keeps the principal conversion action unobstructed on compact screens.
+    const button = backTop.getBoundingClientRect();
+    const cta = contactCTA.getBoundingClientRect();
+    const currentLift = parseFloat(backTop.style.getPropertyValue('--back-top-lift')) || 0;
+    const baseBottom = button.bottom + currentLift;
+    const overlapsX = button.left < cta.right + 8 && button.right > cta.left - 8;
+    const overlapsY = baseBottom > cta.top - 8 && baseBottom - button.height < cta.bottom + 8;
+    const lift = overlapsX && overlapsY ? Math.max(0,baseBottom - cta.top + 12) : 0;
+    backTop.style.setProperty('--back-top-lift',lift.toFixed(1)+'px');
+  }
+  function requestBackTop() { if (!topFrame) topFrame = requestAnimationFrame(fitBackTop); }
+  backTop.addEventListener('click', event => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (location.hash !== '#home') history.pushState(null,'','#home');
+    if (!hero.hasAttribute('tabindex')) {
+      hero.tabIndex = -1;
+      hero.addEventListener('blur', () => hero.removeAttribute('tabindex'), {once:true});
+    }
+    hero.focus({preventScroll:true});
+    scrollTo({top:0,behavior:reduced.matches?'instant':'smooth'});
+  });
+  addEventListener('scroll',requestBackTop,{passive:true});
+  addEventListener('resize',requestBackTop,{passive:true});
+  addEventListener('pageshow',requestBackTop);
+  requestBackTop();
+}
+
 // Service titles and their real website captures move on independent planes.
 // Native disclosures remain usable with JavaScript disabled.
 const serviceRows = [...document.querySelectorAll('[data-kinetic-service]')];
