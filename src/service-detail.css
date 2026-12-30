@@ -18,12 +18,12 @@
 }
 * { box-sizing: border-box; }
 body.detail { margin: 0 auto; width: min(100%, 1040px); padding: clamp(24px, 6vw, 72px); font-size: clamp(1rem, 1.5vw, 1.2rem); line-height: 1.6; }
-.detail.dam { --surface: #ff6200; --text: #171717; }
-.detail.menu { --surface: #dedbd3; --text: #171717; }
+.detail.dam { --surface: #111111; --text: #fff; }
+.detail.menu { --surface: #e4e4e4; --text: #171717; }
 .detail.inter { --surface: #292929; --text: #fff; }
 .detail nav { margin-bottom: clamp(24px, 5vw, 64px); }
 .detail a { color: inherit; font-weight: 700; text-underline-offset: 4px; overflow-wrap: anywhere; }
-.detail a:focus-visible { outline: 2px solid #075dff; outline-offset: 5px; }
+.detail a:focus-visible { outline: 2px solid #111111; outline-offset: 5px; }
 .detail header { background: var(--surface); color: var(--text); padding: clamp(24px, 6vw, 68px); border-radius: 3px; margin-bottom: clamp(36px, 7vw, 82px); }
 .detail h1, .detail h2 { font-family: 'Bricolage Grotesque Variable', Arial, sans-serif; font-weight: 750; letter-spacing: -.045em; line-height: 1; }
 .detail h1 { font-size: clamp(2.8rem, 8vw, 6rem); margin: 0 0 .4em; overflow-wrap: anywhere; }
@@ -33,3 +33,9 @@ body.detail { margin: 0 auto; width: min(100%, 1040px); padding: clamp(24px, 6vw
 .detail p { margin-block: 1em; }
 .detail section a { display: inline-block; padding: .85rem 1.15rem; border-radius: 999px; background: #171717; color: white; text-decoration: none; min-height: 48px; margin-block: 1rem; }
 .detail .menu-example { display: block; width: min(100%, 32rem); height: auto; margin: 3rem auto; }
+
+.detail.dam-case { width: min(100%, 1200px); background: #f7f7f7; }
+.dam-case .case-capture { margin: 0; background: #e5e5e5; padding: clamp(1rem,4vw,3rem); }
+.dam-case .case-capture img { display: block; max-width: min(100%, 680px); height: auto; margin: auto; }
+.dam-case .case-capture figcaption { text-align: center; font-size: .8rem; margin-top: 1rem; }
+.dam-case footer { border-top: 1px solid #1113; margin-top: 4rem; padding-top: 1.2rem; }

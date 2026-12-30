@@ -12,17 +12,16 @@ import './typographic-parallax.js';
 import './process-timeline.css';
 import './contact-closing.css';
 import './section-headlines.css';
-import './hero-layout.css';
+import './monochrome-motion.css';
+import './monochrome-motion.js';
 import { initMenuTypography } from './menu-typography.js';
 import { initSectionHeadlines } from './section-headlines.js';
 import { initContactClosing } from './contact-closing.js';
 import { initProcessTimeline } from './process-timeline.js';
-import { initHeroLayout } from './hero-layout.js';
 
 initProcessTimeline(document.querySelector('[data-process-timeline]'));
 initContactClosing();
 initSectionHeadlines();
-initHeroLayout();
 const fitMenu = initMenuTypography();
 
 const body = document.body;

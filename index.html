@@ -75,79 +75,74 @@
       </header>
 
       <main>
-        <section class="section hero" id="home" aria-labelledby="hero-title">
-          <div class="hero-center">
-            <div class="hero-title-row headline-reveal">
-              <span class="brand-star" aria-hidden="true"></span>
-              <h1 id="hero-title"><span class="hero-brand-name">Atmosfera</span> <span class="hero-brand-studio">Studio</span></h1>
-            </div>
+        <section class="section hero kinetic-hero" id="home" aria-labelledby="hero-title" data-kinetic-hero>
+          <div class="kinetic-stage">
+            <h1 id="hero-title" class="kinetic-wordmark"><span>Atmósfera</span><span>Studio.</span></h1>
+            <nav class="kinetic-actions" aria-label="Explorar Atmósfera">
+              <a class="kinetic-action" href="#construir" style="--slot: 16.667%; --turn: -30deg"><svg class="motion-spark" viewBox="0 0 78 78" aria-hidden="true" focusable="false"><path d="M0 39C10 39 28 35 31 31C35 27 39 10 39 0C39 10 43 27 47 31C50 35 68 39 78 39C68 39 51 43 47 47C43 51 39 68 39 78C39 68 35 51 31 47C27 43 10 39 0 39Z" fill="currentColor"/></svg><span class="kinetic-label">Servicios <span aria-hidden="true">↗</span></span></a>
+              <a class="kinetic-action" href="#proyectos" style="--slot: 50%; --turn: 0deg"><svg class="motion-spark" viewBox="0 0 78 78" aria-hidden="true" focusable="false"><path d="M0 39C10 39 28 35 31 31C35 27 39 10 39 0C39 10 43 27 47 31C50 35 68 39 78 39C68 39 51 43 47 47C43 51 39 68 39 78C39 68 35 51 31 47C27 43 10 39 0 39Z" fill="currentColor"/></svg><span class="kinetic-label">Proyectos <span aria-hidden="true">↗</span></span></a>
+              <a class="kinetic-action" href="#cierre" style="--slot: 83.333%; --turn: 30deg"><svg class="motion-spark" viewBox="0 0 78 78" aria-hidden="true" focusable="false"><path d="M0 39C10 39 28 35 31 31C35 27 39 10 39 0C39 10 43 27 47 31C50 35 68 39 78 39C68 39 51 43 47 47C43 51 39 68 39 78C39 68 35 51 31 47C27 43 10 39 0 39Z" fill="currentColor"/></svg><span class="kinetic-label">Contacto <span aria-hidden="true">↗</span></span></a>
+            </nav>
           </div>
-
-          <div class="hero-bottom">
-            <div class="hero-copy">
-              <p class="hero-kicker">Diseño y desarrollo web</p>
-              <p class="hero-claim">
-                Páginas web para tu negocio.
-                <small>Landing pages · menús digitales · sitios multipágina</small>
-              </p>
-              <p class="hero-description reading-veil reading-veil--message">
-                Presenta tu negocio y conecta con tus clientes.
-              </p>
-            </div>
-            <a class="cta" href="#cierre">conversemos</a>
+          <div class="kinetic-footer">
+            <span>Diseño y desarrollo digital</span>
+            <button type="button" class="kinetic-skip" hidden>Saltar animación <span aria-hidden="true">↓</span></button>
+            <a href="#construir" class="kinetic-scroll" aria-label="Explorar servicios"><span aria-hidden="true">↓</span></a>
           </div>
         </section>
 
         <section class="section content-section offer type-offer type-section" id="construir" aria-labelledby="offer-title">
-          <div class="type-backdrop" aria-hidden="true"><span class="type-word" style="--word-size: 34vw"><span class="type-word-line">CRE</span><span class="type-word-line">AR</span></span></div>
           <div class="type-offer-intro">
             <h2 id="offer-title" class="section-display-title headline-reveal" data-fit-section-title style="--title-wide: 10.38cqi"><span class="section-title-lines"><span class="section-title-line" style="--title-mobile: 17.64cqi">Qué podemos</span> <span class="section-title-line" style="--title-mobile: 26.22cqi">construir.</span></span></h2>
             <p>Una web clara, diseñada alrededor de lo que ofreces.</p>
           </div>
 
-          <div class="type-stage">
-            <div class="type-service-list">
-              <article class="type-service-row" id="ejemplo-dam">
-                <div class="type-service-card type-card-orange type-enter">
-                  <h3>Landing<br />page.</h3>
-                  <strong class="type-service-lead">Una sola página para una sola oferta</strong>
+          <div class="kinetic-services">
+            <article class="kinetic-service" id="ejemplo-dam" data-kinetic-service>
+              <h3 class="kinetic-service-title"><span>Landing</span> <span>page.</span></h3>
+              <details class="kinetic-service-details">
+                <summary class="kinetic-service-trigger" aria-label="Información: Landing page">
+                  <span class="kinetic-service-media"><img src="/img/dam-films.png" alt="Vista del diseño web de DAM Films" width="909" height="1080" loading="lazy" decoding="async" /></span>
+                  <span class="kinetic-service-plus" aria-hidden="true">+</span>
+                </summary>
+                <div class="kinetic-service-info">
+                  <strong>Una sola página para una sola oferta</strong>
                   <p>Presenta un servicio, producto o campaña y guía a tus clientes hacia el siguiente paso.</p>
-                  <a class="type-card-link" href="/landing-page/" aria-label="Ver detalles y precios de Landing page">Ver detalles y precios <span aria-hidden="true">↗</span></a>
+                  <a href="/landing-page/">Ver detalles y precios ↗</a>
+                  <button class="kinetic-service-close" type="button" hidden aria-label="Cerrar información de Landing page">×</button>
                 </div>
-                <figure class="type-service-visual type-visual-single type-enter type-enter-visual">
-                  <img src="/img/dam-films.png" alt="Vista del diseño web de DAM Films" width="909" height="1080" loading="lazy" decoding="async" />
-                </figure>
-              </article>
-
-              <article class="type-service-row type-service-row-reverse" id="ejemplo-menu">
-                <div class="type-service-card type-card-sand type-enter">
-                  <h3>Menú<br />digital.</h3>
-                  <strong class="type-service-lead">Tu carta en el celular, con un QR</strong>
+              </details>
+            </article>
+            <article class="kinetic-service kinetic-service-reverse" id="ejemplo-menu" data-kinetic-service>
+              <h3 class="kinetic-service-title"><span>Menú</span> <span>digital.</span></h3>
+              <details class="kinetic-service-details">
+                <summary class="kinetic-service-trigger" aria-label="Información: Menú digital">
+                  <span class="kinetic-service-media"><img src="/img/fuego-y-brasa-1.png" alt="Portada del menú digital Fuego y Mesa" width="743" height="1364" loading="lazy" decoding="async" /></span>
+                  <span class="kinetic-service-plus" aria-hidden="true">+</span>
+                </summary>
+                <div class="kinetic-service-info">
+                  <strong>Tu carta en el celular, con un QR</strong>
                   <p>Tus clientes escanean el código y recorren la carta por categorías, sin descargar un PDF ni ampliar una imagen.</p>
-                  <a class="type-card-link" href="/menu-digital/" aria-label="Ver detalles y precios de Menú digital">Ver detalles y precios <span aria-hidden="true">↗</span></a>
+                  <a href="/menu-digital/">Ver detalles y precios ↗</a><a class="service-demo" href="https://demo.atmosferastudio.cl/men%C3%BA/fuego-y-mesa/">Ver menú de ejemplo ↗</a>
+                  <button class="kinetic-service-close" type="button" hidden aria-label="Cerrar información de Menú digital">×</button>
                 </div>
-                <figure class="type-service-visual type-visual-menu type-enter type-enter-visual">
-                  <img class="menu-preview" src="/img/fuego-y-brasa-1.png" alt="Portada del menú digital Fuego y Mesa" width="743" height="1364" loading="lazy" decoding="async" />
-                  <a class="menu-qr-link" href="https://demo.atmosferastudio.cl/men%C3%BA/fuego-y-mesa/" aria-label="Abrir el menú de Fuego y Mesa">
-                    <img src="/servicios/qr.png" alt="Código QR de Fuego y Mesa" width="1440" height="1440" loading="lazy" decoding="async" />
-                    <span>Ver menú ↗</span>
-                  </a>
-                </figure>
-              </article>
-
-              <article class="type-service-row" id="ejemplo-inter">
-                <div class="type-service-card type-card-ink type-enter">
-                  <h3>Sitio<br />multipágina.</h3>
-                  <strong class="type-service-lead">Cada tema en su propia página</strong>
+              </details>
+            </article>
+            <article class="kinetic-service" id="ejemplo-inter" data-kinetic-service>
+              <h3 class="kinetic-service-title"><span>Sitio</span> <span>multipágina.</span></h3>
+              <details class="kinetic-service-details">
+                <summary class="kinetic-service-trigger" aria-label="Información: Sitio multipágina">
+                  <span class="kinetic-service-media kinetic-service-pair"><img src="/img/proyectos.png" alt="Portafolio de proyectos de arquitectura" width="744" height="1140" loading="lazy" decoding="async" /><img src="/img/casa-umbral.png" alt="Página de detalle del proyecto Casa Umbral" width="744" height="1368" loading="lazy" decoding="async" /></span>
+                  <span class="kinetic-service-plus" aria-hidden="true">+</span>
+                </summary>
+                <div class="kinetic-service-info">
+                  <strong>Cada tema en su propia página</strong>
                   <p>Organiza tu contenido en páginas conectadas por un menú para que tus clientes puedan ir directo a lo que buscan.</p>
-                  <a class="type-card-link" href="/sitio-multipagina/" aria-label="Ver detalles y precios de Sitio multipágina">Ver detalles y precios <span aria-hidden="true">↗</span></a>
+                  <a href="/sitio-multipagina/">Ver detalles y precios ↗</a>
+                  <button class="kinetic-service-close" type="button" hidden aria-label="Cerrar información de Sitio multipágina">×</button>
                 </div>
-                <figure class="type-service-visual type-visual-pair type-visual-architecture type-enter type-enter-visual">
-                  <img src="/img/proyectos.png" alt="Portafolio de proyectos de arquitectura" width="744" height="1140" loading="lazy" decoding="async" />
-                  <img src="/img/casa-umbral.png" alt="Página de detalle del proyecto Casa Umbral" width="744" height="1368" loading="lazy" decoding="async" />
-                </figure>
-              </article>
-            </div>
+              </details>
+            </article>
           </div>
         </section>
 
@@ -238,45 +233,24 @@
             <strong class="headline-reveal section-display-title" data-fit-section-title style="--title-wide: 20.54cqi"><span class="section-title-lines"><span class="section-title-line" style="--title-mobile: 20.54cqi">PROYECTOS</span></span></strong>
           </h2>
 
-          <article class="featured-project" aria-labelledby="dam-title">
-            <figure class="project-visual">
-              <div class="project-browser" aria-hidden="true">
-                <div class="project-browser-bar"><i></i><i></i><i></i><span>damfilms.cl</span></div>
-                <div class="project-desktop-screen">
-                  <img class="project-hero-image" src="/projects/dam/hero.webp" alt="" width="1620" height="1080" loading="lazy" decoding="async" />
-                  <img class="project-dam-logo" src="/projects/dam/logo.svg" alt="" width="610" height="850" loading="lazy" decoding="async" />
-                  <span class="project-preview-menu"></span>
-                </div>
-              </div>
-              <div class="project-phone" aria-hidden="true">
-                <div class="project-phone-bar"><span class="project-preview-menu"></span></div>
-                <img src="/projects/dam/wedding.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async" />
-                <div class="project-phone-active">
-                  <img src="/projects/dam/party.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async" />
-                  <span>Catalina &amp; Jason<small>Fiesta</small></span>
-                </div>
-                <img src="/projects/dam/chef.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async" />
-              </div>
-              <figcaption class="project-sr-only">Vista de la portada de DAM Films y su galería audiovisual en móvil.</figcaption>
-            </figure>
-
-            <div class="project-content">
-              <h3 class="project-name" id="dam-title">DAM Films</h3>
-              <p class="project-category">Portafolio audiovisual</p>
-              <p class="project-discipline">Diseño y desarrollo web</p>
-              <p class="project-headline">Una web que pone sus proyectos en primer plano.</p>
-              <p class="project-description">Videos integrados, una galería para explorar su trabajo y un contacto fácil de encontrar.</p>
-              <a class="cta project-link" href="https://www.damfilms.cl/" target="_blank" rel="noopener noreferrer">Ver sitio<span class="project-sr-only"> de DAM Films (abre en una pestaña nueva)</span></a>
+          <article class="dam-showcase" aria-labelledby="dam-title">
+            <div class="dam-showcase-head">
+              <h3 id="dam-title">DAM Films.</h3>
+              <p>Diseño y desarrollo web<br />Portafolio audiovisual</p>
+            </div>
+            <a class="dam-strip" href="/proyectos/dam/" aria-label="Ver caso de estudio de DAM Films">
+              <figure class="dam-frame" data-frame="start"><img src="/img/dam-films.png" width="909" height="1080" loading="lazy" decoding="async" alt="Captura del sitio DAM Films, recorte superior" /></figure>
+              <figure class="dam-frame" data-frame="middle"><img src="/img/dam-films.png" width="909" height="1080" loading="lazy" decoding="async" alt="Captura del sitio DAM Films, recorte central" /></figure>
+              <figure class="dam-frame" data-frame="end"><img src="/img/dam-films.png" width="909" height="1080" loading="lazy" decoding="async" alt="Captura del sitio DAM Films, recorte inferior" /></figure>
+            </a>
+            <div class="dam-showcase-foot">
+              <p>Una web que pone sus proyectos en primer plano.</p>
+              <a href="/proyectos/dam/">Ver proyecto ↗</a>
             </div>
           </article>
         </section>
 
-        <div class="type-marquee" data-type-marquee>
-          <p class="type-marquee-static"><span>Ideas que toman forma.</span> <span>Diseño y desarrollo web.</span></p>
-          <button class="type-marquee-toggle" type="button" aria-label="Pausar el movimiento de la franja" aria-pressed="false" hidden><span class="type-pause-icon" aria-hidden="true"></span></button>
-        </div>
-
-        <section class="section content-section faq type-section" id="preguntas" aria-labelledby="faq-title" data-dark-header="blue">
+        <section class="section content-section faq type-section" id="preguntas" aria-labelledby="faq-title">
           <h2 class="section-index" id="faq-title">
 
             <strong class="headline-reveal section-display-title" data-fit-section-title style="--title-wide: 9.6cqi"><span class="section-title-lines"><span class="section-title-line" style="--title-mobile: 20.23cqi">PREGUNTAS</span> <span class="section-title-line" style="--title-mobile: 18.78cqi">FRECUENTES</span></span></strong>
@@ -320,11 +294,6 @@
           </div>
         </section>
 
-        <div class="type-marquee" data-type-marquee>
-          <p class="type-marquee-static"><span>No necesitas llegar con todo resuelto.</span> <span>Aclaremos lo importante.</span></p>
-          <button class="type-marquee-toggle" type="button" aria-label="Pausar el movimiento de la franja" aria-pressed="false" hidden><span class="type-pause-icon" aria-hidden="true"></span></button>
-        </div>
-
         <section class="section content-section contact-closing" id="cierre" aria-labelledby="closing-title" data-dark-header>
           <div class="contact-closing-meta"><span>CONTACTO</span><span>Santiago, Chile</span></div>
           <h2 id="closing-title" class="contact-headline headline-reveal headline-reveal-alternate" aria-label="¿Cuál es tu proyecto?">
@@ -363,7 +332,7 @@
 
       <footer class="site-footer">
         <span class="brand-star" aria-hidden="true"></span>
-        <span>Atmosfera</span>
+        <span>Atmósfera Studio</span>
         <span>Todo debe sentirse parte de lo que haces</span>
         <span>© 2026</span>
       </footer>
