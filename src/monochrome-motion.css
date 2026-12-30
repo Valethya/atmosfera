@@ -34,7 +34,17 @@ body.contact-header:not(.menu-open) .site-header .brand-star { filter: none; }
 .type-marquee { background: var(--paper); }
 .type-marquee-toggle { background: var(--paper); }
 .process .step-copy h3 { color: var(--ink); }
+.process .timeline {
+  --timeline-rail: #bdbdbd;
+  --timeline-idle-node: #898989;
+  --timeline-idle-text: #646464;
+}
+.process .step-controls:not([hidden]) { border-bottom-color: var(--timeline-rail); }
 .process .step-controls button { --timeline-accent: #111; }
+.process .step-controls button:not([aria-pressed=true])::after { background-color: var(--timeline-idle-node); }
+.process .step-controls button:not([aria-pressed=true]):not(:hover):not(:focus-visible),
+.process .step-controls button:not([aria-pressed=true]):not(:hover):not(:focus-visible) b { color: var(--timeline-idle-text); }
+.process .step-controls button:not([aria-pressed=true]):is(:hover,:focus-visible)::after { background-color: #646464; }
 .site-footer { background: var(--paper); color: var(--ink); }
 
 /* Opening state: an editorial wordmark across the width with a single visual
