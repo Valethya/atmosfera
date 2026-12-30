@@ -86,26 +86,68 @@ for (const row of serviceRows) {
     }
   });
 }
-let scrollFrame = 0;
+// The sequence is controlled by scroll rather than by a timer:
+// readable title → image enters from below → title traverses the image plane.
+const clamp01 = n => Math.max(0,Math.min(1,n));
+const smooth = n => { const x = clamp01(n); return x*x*(3-2*x); };
+let scrollFrame = 0, titleFrame = 0;
+
+function fitServiceTitles() {
+  titleFrame = 0;
+  const mobile = innerWidth < 760;
+  const measures = serviceRows.map(row => {
+    const title = row.querySelector('.kinetic-service-title');
+    const fontSize = parseFloat(getComputedStyle(title).fontSize);
+    const textWidth = title.offsetWidth;
+    const available = row.clientWidth;
+    if (!(fontSize > 0 && textWidth > 0 && available > 0)) return null;
+    // Let each title fill the available width without cutting off the first state.
+    // The cap protects short titles from becoming disproportionately tall.
+    const cap = Math.min(available * (mobile ? .255 : .225), mobile ? 130 : 224);
+    return [title, Math.min(cap, fontSize * available * .98 / textWidth)];
+  }).filter(Boolean);
+  for (const [title,size] of measures) {
+    if (Number.isFinite(size)) title.style.setProperty('--service-title-fit',size.toFixed(2)+'px');
+  }
+  requestServices();
+}
+
 function renderServices() {
   scrollFrame = 0;
   const h = innerHeight;
+  const mobile = innerWidth < 760;
   const positions = serviceRows.map((row,i) => {
     const rect = row.getBoundingClientRect();
-    const progress = Math.max(-1,Math.min(1,((h * .5) - (rect.top + rect.height * .5)) / Math.max(h * .65,1)));
-    const mobile = innerWidth < 760;
-    const x = reduced.matches ? 0 : progress * (mobile ? 18 : 72) * (i % 2 ? -1 : 1);
-    const y = reduced.matches || row.querySelector('details').open ? 0 : progress * (mobile ? 10 : 30);
-    return [row,x,y];
+    const isOpen = row.querySelector('details').open;
+    const progress = clamp01((h * .94 - rect.top) / Math.max(h * .94 + rect.height * .65,1));
+    const titleReveal = smooth(progress / .075);
+    // The title has its own readable beat. Only then does the image arrive.
+    const imageReveal = smooth((progress - .22) / .21);
+    const traverse = smooth((progress - .31) / .61);
+    const direction = i % 2 ? -1 : 1;
+    const x = direction * rect.width * (mobile ? .53 : .40) * traverse;
+    const y = (1 - imageReveal) * (mobile ? 85 : 136) - traverse * (mobile ? 12 : 28);
+    return [row, reduced.matches ? 0 : x,
+      reduced.matches || isOpen ? 0 : y,
+      reduced.matches || isOpen ? 1 : titleReveal,
+      reduced.matches || isOpen ? 1 : imageReveal];
   });
-  for (const [row,x,y] of positions) {
+  for (const [row,x,y,titleOpacity,imageOpacity] of positions) {
+    row.toggleAttribute('data-service-motion', !reduced.matches);
+    row.toggleAttribute('data-service-waiting', !reduced.matches && imageOpacity < .01);
     row.style.setProperty('--service-word-x', x.toFixed(2) + 'px');
     row.style.setProperty('--service-image-y', y.toFixed(2) + 'px');
+    row.style.setProperty('--service-word-opacity', titleOpacity.toFixed(3));
+    row.style.setProperty('--service-image-opacity', imageOpacity.toFixed(3));
   }
 }
 function requestServices() { if (!scrollFrame) scrollFrame = requestAnimationFrame(renderServices); }
+function requestTitleFit() { if (!titleFrame) titleFrame = requestAnimationFrame(fitServiceTitles); }
 addEventListener('scroll', requestServices, {passive:true});
-addEventListener('resize', requestServices, {passive:true});
+addEventListener('resize', requestTitleFit, {passive:true});
+document.fonts?.ready.then(requestTitleFit);
+document.fonts?.addEventListener?.('loadingdone', requestTitleFit);
 reduced.addEventListener('change', requestServices);
 serviceRows.forEach(row => row.querySelector('details').addEventListener('toggle', requestServices));
+requestTitleFit();
 requestServices();
