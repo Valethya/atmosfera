@@ -52,7 +52,7 @@ if (hero) {
     links.forEach(link => link.tabIndex = -1);
     skip.hidden = false;
     requestFit();
-    timer = setTimeout(() => finish(), 5750);
+    timer = setTimeout(() => finish(), 3500);
   }
   skip.addEventListener('click', () => finish(true));
   // Leaving the first screen early must not replay an intro when scrolling back.

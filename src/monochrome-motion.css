@@ -120,28 +120,28 @@ main .section.kinetic-hero {
 }
 .motion-enhanced .kinetic-label { position: absolute; top: calc(100% + clamp(.8rem,2.1vw,1.7rem)); left: 50%; transform: translateX(-50%); }
 .motion-playing .kinetic-actions { pointer-events: none; }
-.motion-playing .kinetic-action { pointer-events: none; animation: spark-travel 5.15s cubic-bezier(.35,0,.2,1) both; }
-.motion-playing .motion-spark { animation: spark-form 5.15s cubic-bezier(.35,0,.2,1) both; }
-.motion-playing .kinetic-wordmark { animation: wordmark-exit 5.15s ease both; }
-.motion-playing .kinetic-label { animation: action-reveal .45s 5.15s both; }
+.motion-playing .kinetic-action { pointer-events: none; animation: spark-travel 3.1s cubic-bezier(.35,0,.2,1) both; }
+.motion-playing .motion-spark { animation: spark-form 3.1s cubic-bezier(.35,0,.2,1) both; }
+.motion-playing .kinetic-wordmark { animation: wordmark-exit 3.1s ease both; }
+.motion-playing .kinetic-label { animation: action-reveal .32s 3.1s both; }
 .motion-complete .kinetic-wordmark {
   /* Keep the h1 in the accessibility tree after the visual transformation. */
   opacity: 0; pointer-events: none;
 }
 @keyframes spark-travel {
-  0%, 60% { left: 50%; top: 23%; }
-  79% { left: 50%; top: 46%; }
+  0%, 37% { left: 50%; top: 23%; }
+  60% { left: 50%; top: 46%; }
   100% { left: var(--slot); top: 46%; }
 }
 @keyframes spark-form {
   0% { transform: rotate(0deg) scale(1.20); }
-  30%, 60% { transform: rotate(calc(180deg + var(--turn))) scale(1.20); }
-  79% { transform: rotate(0deg) scale(1.20); }
+  33%, 37% { transform: rotate(calc(180deg + var(--turn))) scale(1.20); }
+  60% { transform: rotate(0deg) scale(1.20); }
   100% { transform: rotate(0deg) scale(1); }
 }
 @keyframes wordmark-exit {
-  0%, 60% { opacity: 1; transform: translateY(0); }
-  79%, 100% { opacity: 0; transform: translateY(1.2rem); }
+  0%, 37% { opacity: 1; transform: translateY(0); }
+  60%, 100% { opacity: 0; transform: translateY(1.2rem); }
 }
 @keyframes action-reveal {
   from { opacity: 0; transform: translate(-50%, .55rem); }
