@@ -15,6 +15,8 @@ import './section-headlines.css';
 import './monochrome-motion.css';
 import './monochrome-motion.js';
 import './page-transition.css';
+import './kinetic-cursor.css';
+import { initKineticCursor } from './kinetic-cursor.js';
 import { initPageInterference } from './page-transition.js';
 import { initMenuTypography } from './menu-typography.js';
 import { initSectionHeadlines } from './section-headlines.js';
@@ -22,6 +24,7 @@ import { initContactClosing } from './contact-closing.js';
 import { initProcessTimeline } from './process-timeline.js';
 
 initPageInterference();
+initKineticCursor();
 initProcessTimeline(document.querySelector('[data-process-timeline]'));
 initContactClosing();
 initSectionHeadlines();
